@@ -18,6 +18,14 @@
 
 行李勾選和行程修改只存在你自己的那台裝置，不會同步給別人。
 
+## 加到主畫面、沒網路也能用
+
+1. iPhone 用 Safari 打開網站，按「分享」（看不到就先按「⋯」），選「加入主畫面」，再按「加入」。Android 用 Chrome 打開，按網頁上的「加到主畫面」。
+2. 要離線翻譯，就在主畫面版的翻譯頁按「先下載」（約 140 MB，請用 Wi-Fi）。
+3. 沒網路時，行李、單字、景點、行程和開源翻譯都能用；「說話」靠手機的語音轉文字，離線不一定能用，可以改用打字。匯率顯示上次讀到的；「我的」、Gemini、ChatGPT、Claude 要有網路。
+
+主畫面版和瀏覽器的資料是分開的，行李勾選、改過的行程和 Face ID 鎖不會帶過去，請固定用同一個。從主畫面打開時如果 Google 登入沒反應，改用 Safari 登入。
+
 ## 怎麼用「我的」
 
 1. 用 iPhone 的 Safari 或電腦瀏覽器打開網站。從 LINE 點進來不能登入，要按「我的」裡的「用瀏覽器打開」。
@@ -49,7 +57,7 @@
 | 本頁直接翻（開源） | 在網頁裡直接翻，不用帳號 | Mozilla 的 Firefox 翻譯模型；照片文字辨識用 Tesseract | 文字和照片不離開手機 |
 
 - 照片不能從網頁帶到 Gemini、ChatGPT、Claude，要在它們的 App 裡拍或選。
-- 開源翻譯第一次使用要下載約 125 MB，建議出國前用 Wi-Fi 在翻譯頁先下載。iPhone 要 iOS 16.4 以上。
+- 開源翻譯第一次使用要下載約 125 MB，連離線用的引擎和文字辨識約 140 MB，建議出國前用 Wi-Fi 在翻譯頁先下載。iPhone 要 iOS 16.4 以上。
 - 開源翻譯會先翻成英文再翻成目標語言，短句大致可用，但會翻錯。畫面會附英文對照。過敏、藥、金額請用「單字」頁籤的句子或另外三個選項。
 - 開源翻譯的「說話」用手機瀏覽器內建的語音轉文字：iPhone 由 Apple 處理，Android 的 Chrome 由 Google 處理，錄音可能會送到它們的伺服器。
 
@@ -72,11 +80,12 @@
 # 給維護的人
 
 - `index.html`：整個網頁，沒有打包步驟，推上 `main` 就會更新網站。
+- `manifest.webmanifest`、`icons/`、`sw.js`：主畫面圖示和離線功能。每次改版，把 `sw.js` 的 `VERSION` 和 `index.html` 的 `<meta name="version">` 改成同一個新版本，已經打開的舊畫面才會提醒更新。`sw.js` 只存這個網站自己的檔案，不存個人資料、登入和匯率。
 - `firestore.rules`：個人資料的存取規則，要貼到 Firebase 按 Publish 才有效。
 - 匯率由瀏覽器直接讀 `https://api.frankfurter.dev/v2/rate/TWD/THB`，免費、不用金鑰，同一台裝置一小時內不重複讀。沒有用 Yahoo 財經，因為它沒有公開 API，服務條款也禁止未經許可用程式抓資料。
 - 圖片轉成 base64，每 90 萬字切一段存進 Firestore（單一文件上限 1 MiB）。全部存完才會出現在那筆資料裡，打開時會核對 SHA-256。
 - 選圖欄位用 `accept="image/*"`，不要加 `image/heic`，否則 iPhone 的 Safari 會把截圖轉成 HEIC。
-- `translate/`：開源翻譯的引擎、模型和文字辨識，約 135 MB，原始下載位置在 `translate/NOTICE.md`。來源和授權：[Firefox 翻譯模型](https://github.com/mozilla/translations)（Mozilla，MPL 2.0）、[Bergamot 引擎](https://github.com/browsermt/bergamot-translator)（MPL 2.0）、[Tesseract.js](https://github.com/naptha/tesseract.js) 和[辨識資料](https://github.com/tesseract-ocr/tessdata_best)（Apache 2.0）。這些是固定的檔案，平常改版不用動。改了 `worker.js` 要把 `index.html` 裡 `worker.js?v=` 的版本一起改；換模型要改 `worker.js` 裡的 `CACHE` 和檔案大小。
+- `translate/`：開源翻譯的引擎、模型和文字辨識，約 135 MB，原始下載位置在 `translate/NOTICE.md`。來源和授權：[Firefox 翻譯模型](https://github.com/mozilla/translations)（Mozilla，MPL 2.0）、[Bergamot 引擎](https://github.com/browsermt/bergamot-translator)（MPL 2.0）、[Tesseract.js](https://github.com/naptha/tesseract.js) 和[辨識資料](https://github.com/tesseract-ocr/tessdata_best)（Apache 2.0）。這些是固定的檔案，平常改版不用動。改了 `worker.js` 要把 `index.html` 裡兩處 `worker.js?v=` 的版本一起改；換引擎或文字辨識檔要改 `sw.js` 的 `ENG`；換模型要改 `worker.js` 裡的 `CACHE` 和檔案大小。
 - 翻譯不需要金鑰，也不要在網頁裡放任何 AI 服務的金鑰，因為網站是公開的。
 - ChatGPT 和 Claude 網址裡的 `?q=` 不是正式保證的功能，哪天失效時還有複製的提示詞可以貼。Gemini 沒有這種網址。
 - 沒有用 Firebase Storage，因為它需要綁信用卡的方案。
@@ -93,6 +102,7 @@
 
 ## 版本紀錄
 
+- v3.5（2026-12-30）：可以加到手機主畫面，沒網路也能打開；翻譯檔先下載後可以離線翻譯；有新版會提醒更新。
 - v3.4（2026-12-30）：翻譯頁可以用了。口說和拍照翻譯先選 Gemini、ChatGPT、Claude 或開源模型，並標明來源。
 - v3.3（2026-12-30）：換匯頁每天自動更新台幣換泰銖的國際匯率，試算自動帶入。
 - v3.2（2026-12-30）：說明加上網站連結和使用方式。

@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="3.5">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b5c63">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#082b31">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="曼谷旅行">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>曼谷行李清單</title>
 <meta name="claude:search" content="曼谷 8 天 7 夜旅行小幫手，分成七個頁籤：行李勾選清單、換匯所與匯率計算、拍照和口說即時翻譯（中泰互譯、會念出泰文）、附注音的常用單字與點餐小抄、主要景點的時間門票，並依現在時間建議交通方式、連到 Google 地圖路線、可編輯的每日行程。頁面上有深淺色切換，個人資料用 Google 登入後才看得到。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +38,10 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;font-weight:900
 .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .ticket{background:#fff7e6;color:#18323a;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;position:relative}
 .ticket::after{content:"";position:absolute;right:76px;top:10px;bottom:10px;border-left:2px dashed #e2cfa8}
-.mego{margin-top:4px}
+.mego{margin:4px 6px 0 0}
+#pwa .pwn{list-style:disc;margin:14px 0 0;padding-left:22px;font-size:15px;color:var(--soft);display:grid;gap:6px}
+#pwa .btn{width:100%;margin-top:12px}
+.newv{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:480px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--hero);color:var(--heroInk);border-radius:16px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .me{max-width:760px;margin:16px auto 0;display:grid;gap:14px}
 .me h3{margin:0 0 8px}.me p{margin:4px 0}
 .mebar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
@@ -164,14 +176,14 @@ ul.items{list-style:none;margin:0;padding:0}
 .tsrc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 6px}
 .srcd summary,#ch summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}
 .srcd dl{margin:0}.srcd dt{font-weight:700;margin-top:10px}.srcd dd{margin:2px 0 0}
-#ch{border:0;border-radius:20px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--ink)}
-#ch::backdrop{background:rgba(0,0,0,.55)}
-#ch h2{margin:0 0 12px;font-size:22px;outline:0}
+#ch,#pwa{border:0;border-radius:20px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--ink)}
+#ch::backdrop,#pwa::backdrop{background:rgba(0,0,0,.55)}
+#ch h2,#pwa h2{margin:0 0 12px;font-size:22px;outline:0}
 .chl{display:grid;gap:10px}
 .chl button{font:inherit;text-align:left;border:2px solid var(--teal);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 16px;min-height:72px;cursor:pointer}
 .chl button:disabled{opacity:.6;border-color:var(--line);cursor:default}
 .chl b{display:block;font-size:20px}.chl span{display:block;font-size:15px;color:var(--soft);line-height:1.45}
-#chSteps{margin:0;padding-left:24px;font-size:17px;display:grid;gap:8px}
+#chSteps,#pwSteps{margin:0;padding-left:24px;font-size:17px;display:grid;gap:8px}
 .chp{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;user-select:text;-webkit-user-select:text}
 #chBack{margin-top:6px}#chClose{display:block;width:100%;margin-top:14px}
 .vres .sub,.overlay .zh{white-space:pre-line}
@@ -258,7 +270,7 @@ ul.items{list-style:none;margin:0;padding:0}
   <div class="wrap">
     <h1>曼谷 8 天 7 夜</h1>
     <p class="sub">2027 年 3 月 13 日到 20 日，8 人同行。白天約 35°C，很少下雨。</p>
-    <button class="btn mego" id="meGo" type="button">🔒 航班和個人資料</button>
+    <button class="btn mego" id="meGo" type="button">🔒 航班和個人資料</button><button class="btn mego" id="pwGo" type="button" hidden>📲 加到主畫面</button>
   </div>
 </header>
 
@@ -388,8 +400,8 @@ ul.items{list-style:none;margin:0;padding:0}
   </div>
   <div class="card" id="dlCard" style="max-width:1180px;margin:16px auto 0" hidden>
     <h3>先下載開源翻譯</h3>
-    <p class="note" id="dlMsg">第一次使用要下載翻譯檔：中翻泰約 63 MB，泰翻中約 62 MB。建議出國前用 Wi-Fi 先下載好，之後不用再下載。</p>
-    <button class="btn" type="button" id="dl">用 Wi-Fi 先下載（約 125 MB）</button>
+    <p class="note" id="dlMsg">第一次使用要下載翻譯檔：中翻泰約 63 MB，泰翻中約 62 MB。建議出國前用 Wi-Fi 先下載好，之後不用再下載，沒網路也能翻。</p>
+    <button class="btn" type="button" id="dl">用 Wi-Fi 先下載（約 140 MB）</button>
   </div>
   <details class="card srcd" style="max-width:1180px;margin:16px auto 0">
     <summary>翻譯的來源，和資料會送到哪裡</summary>
@@ -475,6 +487,7 @@ ul.items{list-style:none;margin:0;padding:0}
       <h3>登入後才看得到</h3>
       <p>用 Google 帳號登入，就能存自己的資料，也能看到別人分享給你的。</p>
       <p id="meInApp" hidden>你現在是在 App 裡面打開的，Google 不讓這種畫面登入。請改用 Safari 或 Chrome 打開。<br><a id="meExt" href="#">用瀏覽器打開</a></p>
+      <p class="note" id="mePwa" hidden>從主畫面打開時，如果登入視窗沒有出現，或登入後沒有反應，請改用 Safari 打開這個網站，在那裡登入。</p>
       <div class="mebtns"><button class="btn pri" id="meIn" type="button">用 Google 帳號登入</button></div>
     </div>
     <div class="card" id="meAcct" hidden>
@@ -520,6 +533,19 @@ ul.items{list-style:none;margin:0;padding:0}
   <div class="acts"><button class="btn" type="button" id="ovSay">🔊 再聽一次</button><button class="btn pri" type="button" id="ovClose">關閉</button></div>
 </div>
 
+<dialog id="pwa" aria-labelledby="pwT">
+  <h2 id="pwT" tabindex="-1">加到手機主畫面</h2>
+  <ol id="pwSteps"></ol>
+  <button class="btn pri" type="button" id="pwAsk" hidden>加到主畫面</button>
+  <ul class="pwn">
+    <li>沒網路也能看行李、單字、景點和行程。開源翻譯要先在翻譯頁下載；離線時「說話」不一定能用，可以改用打字。</li>
+    <li>匯率更新、「我的」、Gemini、ChatGPT 和 Claude 還是要有網路。</li>
+    <li>主畫面版和瀏覽器的資料是分開的。行李勾選、改過的行程和 Face ID 鎖不會帶過去，請固定用同一個。</li>
+  </ul>
+  <button class="btn" type="button" id="pwX">關閉</button>
+</dialog>
+<div class="newv" id="newv" role="status" hidden><span>網頁有新版</span><button class="btn" type="button" id="newvGo">更新</button></div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -536,6 +562,26 @@ const applyTheme=()=>{mine=true;if(mode==="auto"){hostTheme?root.setAttribute("d
 new MutationObserver(()=>{if(mine)return;const v=root.getAttribute("data-theme");if(mode==="auto"){hostTheme=v}else if(v!==mode){hostTheme=v;applyTheme()}}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 document.querySelectorAll(".theme button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;try{localStorage.setItem(TK,mode)}catch(e){}applyTheme()}));
 applyTheme();
+
+/* ---------- 加到主畫面、離線、改版 ---------- */
+const HOMEAPP=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const pwUa=navigator.userAgent,pwIos=/iPhone|iPad|iPod/.test(pwUa)||(/Macintosh/.test(pwUa)&&navigator.maxTouchPoints>1),pwIn=/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(pwUa);
+let pwEvt=null;
+const pwSteps=()=>{$("pwSteps").innerHTML=(pwIn?["你現在是在別的 App 裡打開的，請先改用 Safari 或 Chrome 打開這個網頁。","打開後再按一次「加到主畫面」。"]:
+ pwIos?["用 Safari 打開這個網頁，按「分享」按鈕。看不到的話，先按「⋯」。","往下滑，選「加入主畫面」。","如果有「網頁 App」的開關，保持打開。","按「加入」，之後從主畫面的「曼谷旅行」打開。"]:
+ pwEvt?["按下面的按鈕，再按「安裝」。"]:["打開瀏覽器的選單。","選「加到主畫面」或「安裝應用程式」。"]).map(t=>`<li>${t}</li>`).join("");$("pwAsk").hidden=!pwEvt};
+if(!HOMEAPP)$("pwGo").hidden=false;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pwEvt=e;pwSteps()});
+window.addEventListener("appinstalled",()=>{$("pwGo").hidden=true;$("pwa").close()});
+$("pwGo").addEventListener("click",()=>{pwSteps();$("pwa").showModal();$("pwT").focus()});
+$("pwAsk").addEventListener("click",async()=>{const e=pwEvt;if(!e)return;pwEvt=null;$("pwa").close();try{await e.prompt()}catch(x){}});
+$("pwX").addEventListener("click",()=>$("pwa").close());$("pwa").addEventListener("click",e=>{if(e.target===$("pwa"))$("pwa").close()});
+$("newvGo").addEventListener("click",()=>location.reload());
+const APPV=document.querySelector('meta[name="version"]').content;
+if("serviceWorker" in navigator&&window.isSecureContext&&!window.claude){const sw=navigator.serviceWorker;
+ /* 新版在背景裝好時，如果畫面還是舊的，就提醒按「更新」，不自動重新整理 */
+ sw.addEventListener("controllerchange",()=>{const c=new MessageChannel();c.port1.onmessage=e=>{$("newv").hidden=e.data===APPV};sw.controller?.postMessage("version",[c.port2])});
+ window.addEventListener("load",()=>{sw.register("sw.js",{updateViaCache:"none"}).then(r=>{let at=Date.now();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-at>6e5){at=Date.now();r.update().catch(()=>{})}})}).catch(()=>{})})}
 
 /* ---------- tabs ---------- */
 const TABS=["pack","fx","menu","word","go","plan","me"],TABK="bkk-tab-v1";
@@ -764,16 +810,20 @@ $("ch").addEventListener("click",e=>{if(e.target===$("ch"))$("ch").close()});
 let wk=null,wn=0;const wq=new Map();
 const wkStop=code=>{if(wk){wk.terminate();wk=null}for(const p of wq.values())p.rej(Object.assign(new Error(code),{code}));wq.clear()};
 const wkCall=(type,arg,on)=>new Promise((res,rej)=>{const id=++wn;
- if(!wk){try{wk=new Worker("translate/worker.js?v=3.4",{type:"module"})}catch(e){rej(Object.assign(e,{code:"engine"}));return}
+ if(!wk){try{wk=new Worker("translate/worker.js?v=3.5",{type:"module"})}catch(e){rej(Object.assign(e,{code:"engine"}));return}
   wk.onmessage=({data:d})=>{const p=wq.get(d.id);if(!p)return;if(d.ok){wq.delete(d.id);p.res(d)}else if(d.error){wq.delete(d.id);if(d.error==="engine")wkStop("engine");p.rej(Object.assign(new Error(d.error),{code:d.error}))}else p.on?.(d)};
   wk.onerror=()=>wkStop(navigator.onLine===false?"offline":"engine")}
  wq.set(id,{res,rej,on});wk.postMessage({id,type,...arg})});
+/* 離線翻譯還需要的引擎和文字辨識檔，讓 service worker 存起來 */
+const ENGF=["worker.js?v=3.5","bergamot.js","bergamot.wasm","ocr/tesseract.min.js","ocr/worker.min.js","ocr/tesseract-core-simd-lstm.wasm.js","ocr/tha.traineddata.gz","ocr/eng.traineddata.gz"];
 const MB=n=>Math.round(n/1e6);
 const trMsg=el=>d=>{el.textContent=d.busy?"翻譯中…":d.p<d.t?`下載翻譯檔 ${MB(d.p)} / ${MB(d.t)} MB，下載過就不用再等`:"準備中…"};
 const trErr=c=>c==="offline"?"翻譯檔下載不完整，請確認網路後再按一次。":c==="stopped"?"已停止。":"這支手機跑不動開源翻譯，請按「換一個翻譯」。";
-const dlCheck=async()=>{try{const r=await wkCall("has",{});if(r.all){$("dl").hidden=true;$("dlMsg").textContent="翻譯檔已經下載在這支手機，可以直接用。超過一星期沒打開這個網頁，iPhone 可能會自動清掉，出發前再看一次這裡。"}}catch(e){}};
+const dlCheck=async()=>{try{const r=await wkCall("has",{});const eng=(await Promise.all(ENGF.map(f=>caches.match(new URL("translate/"+f,location.href).href)))).every(Boolean);if(r.all&&(eng||!navigator.serviceWorker?.controller)){$("dl").hidden=true;$("dlMsg").textContent="翻譯檔已經下載在這支手機，"+(eng?"沒網路也能翻。":"可以直接用。")+(HOMEAPP?"出發前再打開看一次這裡。":"在 Safari 裡超過一星期沒打開這個網頁，iPhone 可能會自動清掉，加到主畫面比較不會。出發前再看一次這裡。")}}catch(e){}};
 const toolOpen=k=>{$(k==="v"?"vOn":"aiOn").hidden=false;$(k==="v"?"vGo":"pGo").hidden=true;$("dlCard").hidden=false;$(k==="v"?"vOn":"aiOn").scrollIntoView({block:"start"});dlCheck()};
-$("dl").addEventListener("click",async()=>{$("dl").disabled=true;try{navigator.storage?.persist?.()?.catch?.(()=>{});await wkCall("get",{},d=>{$("dlMsg").textContent=`下載中 ${MB(d.p)} / ${MB(d.t)} MB，先不要關掉這個畫面。`});await dlCheck();if(!$("dl").hidden)$("dlMsg").textContent="下載好了，但這支手機沒有空間存起來，下次還要再下載。"}
+$("dl").addEventListener("click",async()=>{$("dl").disabled=true;try{navigator.storage?.persist?.()?.catch?.(()=>{});await Promise.race([navigator.serviceWorker?.ready,new Promise(ok=>setTimeout(ok,3000))]);
+ for(const f of ENGF){const x=await fetch("translate/"+f).catch(()=>null);if(!x||!x.ok)throw Object.assign(new Error("offline"),{code:"offline"});await x.arrayBuffer()}
+ await wkCall("get",{},d=>{$("dlMsg").textContent=`下載中 ${MB(d.p)} / ${MB(d.t)} MB，先不要關掉這個畫面。`});await dlCheck();if(!$("dl").hidden)$("dlMsg").textContent="下載好了，但這支手機沒有空間存起來，下次還要再下載。"}
  catch(e){$("dlMsg").textContent=trErr(e.code)}$("dl").disabled=false});
 /* 切到別的 App 時放掉記憶體 */
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&wk&&!wq.size)wkStop("stopped")});
@@ -803,7 +853,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let mic=null;
 const micBtn=d=>$(d==="zh"?"micZh":"micTh");
 const micReset=()=>{["micZh","micTh"].forEach(id=>$(id).setAttribute("aria-pressed","false"));$("micZh").firstChild.textContent="🎤 我說中文";$("micTh").firstChild.textContent="🎤 對方說泰文"};
-const MICERR={"not-allowed":"麥克風沒有開放。請允許這個網站用麥克風，或用打字的。","service-not-allowed":"語音轉文字沒有打開。iPhone 請到「設定 → 一般 → 鍵盤」打開「啟用聽寫」，或用打字的。","language-not-supported":"這支手機聽不懂這個語言，請用打字的。","network":"語音轉文字要連網路，請確認網路後再試。","audio-capture":"找不到麥克風，請用打字的。"};
+const MICERR={"not-allowed":"麥克風沒有開放。請允許這個網站用麥克風，或用打字的。","service-not-allowed":"語音轉文字沒有打開。iPhone 請到「設定 → 一般 → 鍵盤」打開「啟用聽寫」。還是不行就改用 Safari 打開，或用鍵盤上的麥克風。","language-not-supported":"這支手機聽不懂這個語言，請用打字的。","network":"語音轉文字現在連不上網路，請用打字的。","audio-capture":"找不到麥克風，請用打字的。"};
 const micEnd=m=>{if(mic!==m)return;mic=null;clearTimeout(m.t);micReset();const t=m.text.trim();
  if(t){$("vText").value=t;$("heard").textContent=(m.dir==="zh"?"你說：":"對方說：")+t;vTranslate(m.dir,t)}else $("heard").textContent=MICERR[m.err]||"沒有聽到內容，再按一次試試。"};
 const micStop=()=>{const m=mic;if(!m)return;voiceOn();try{m.rec.stop()}catch(e){}m.t=setTimeout(()=>{try{m.rec.abort()}catch(e){}micEnd(m)},2000)};
@@ -1176,6 +1226,7 @@ $("meLockOff").addEventListener("click",()=>{setLock(null);msg("這台裝置的�
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&open&&!busy&&lockId())setOpen(false)});
 
 const ua=navigator.userAgent;
+$("mePwa").hidden=!(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches);
 if(/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua)){$("meInApp").hidden=false;$("meIn").hidden=true;
  if(/\bLine\//i.test(ua)){const u=new URL(location.href);u.searchParams.set("openExternalBrowser","1");$("meExt").href=u.href}else $("meExt").hidden=true}
 
