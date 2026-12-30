@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 🧳 行李 | 出發前的規定、可以勾選的行李清單、打包進度 | 不用 |
 | 💱 換匯 | 換匯所資訊、每天自動更新的國際匯率、換匯試算 | 不用 |
-| 🌐 翻譯 | 拍照和口說翻譯，只有在 Claude 裡打開的版本能用 | 這個網站不能用 |
+| 🌐 翻譯 | 口說和拍照翻譯，可以選 Gemini、ChatGPT、Claude，或直接在網頁裡用開源模型翻 | 開源翻譯不用；另外三個用你自己的帳號 |
 | 📖 單字 | 點餐、按摩、購物、問路的泰文，附注音，可以放大給店員看 | 不用 |
 | 🛕 景點 | 開放時間、門票，依現在時間建議怎麼去，連到 Google 地圖 | 不用 |
 | 🗓️ 行程 | 每天的行程，可以直接改、新增、刪除 | 不用 |
@@ -37,6 +37,22 @@
 - 網頁會向 Frankfurter 讀取匯率，只送出「台幣換泰銖」這個查詢，不含個人資料。
 - 任何人都能用自己的 Google 帳號登入並存自己的資料，但看不到別人的。
 
+## 翻譯
+
+按「開始口說翻譯」或「開始拍照翻譯」，再選用哪一個：
+
+| 選項 | 怎麼運作 | 來源 | 內容送到哪裡 |
+| --- | --- | --- | --- |
+| Gemini | 複製提示詞並打開 Gemini，要自己貼上 | Google 的 Gemini 模型 | Google |
+| ChatGPT | 打開 ChatGPT，提示詞先填好，也會複製一份 | OpenAI 的 GPT 模型 | OpenAI |
+| Claude | 打開 Claude，提示詞先填好，也會複製一份 | Anthropic 的 Claude 模型 | Anthropic |
+| 本頁直接翻（開源） | 在網頁裡直接翻，不用帳號 | Mozilla 的 Firefox 翻譯模型；照片文字辨識用 Tesseract | 文字和照片不離開手機 |
+
+- 照片不能從網頁帶到 Gemini、ChatGPT、Claude，要在它們的 App 裡拍或選。
+- 開源翻譯第一次使用要下載約 125 MB，建議出國前用 Wi-Fi 在翻譯頁先下載。iPhone 要 iOS 16.4 以上。
+- 開源翻譯會先翻成英文再翻成目標語言，短句大致可用，但會翻錯。畫面會附英文對照。過敏、藥、金額請用「單字」頁籤的句子或另外三個選項。
+- 開源翻譯的「說話」用手機瀏覽器內建的語音轉文字：iPhone 由 Apple 處理，Android 的 Chrome 由 Google 處理，錄音可能會送到它們的伺服器。
+
 ## 圖片
 
 - 每筆最多 5 張，每張最大 13.5 MB。
@@ -60,6 +76,9 @@
 - 匯率由瀏覽器直接讀 `https://api.frankfurter.dev/v2/rate/TWD/THB`，免費、不用金鑰，同一台裝置一小時內不重複讀。沒有用 Yahoo 財經，因為它沒有公開 API，服務條款也禁止未經許可用程式抓資料。
 - 圖片轉成 base64，每 90 萬字切一段存進 Firestore（單一文件上限 1 MiB）。全部存完才會出現在那筆資料裡，打開時會核對 SHA-256。
 - 選圖欄位用 `accept="image/*"`，不要加 `image/heic`，否則 iPhone 的 Safari 會把截圖轉成 HEIC。
+- `translate/`：開源翻譯的引擎、模型和文字辨識，約 135 MB，原始下載位置在 `translate/NOTICE.md`。來源和授權：[Firefox 翻譯模型](https://github.com/mozilla/translations)（Mozilla，MPL 2.0）、[Bergamot 引擎](https://github.com/browsermt/bergamot-translator)（MPL 2.0）、[Tesseract.js](https://github.com/naptha/tesseract.js) 和[辨識資料](https://github.com/tesseract-ocr/tessdata_best)（Apache 2.0）。這些是固定的檔案，平常改版不用動。改了 `worker.js` 要把 `index.html` 裡 `worker.js?v=` 的版本一起改；換模型要改 `worker.js` 裡的 `CACHE` 和檔案大小。
+- 翻譯不需要金鑰，也不要在網頁裡放任何 AI 服務的金鑰，因為網站是公開的。
+- ChatGPT 和 Claude 網址裡的 `?q=` 不是正式保證的功能，哪天失效時還有複製的提示詞可以貼。Gemini 沒有這種網址。
 - 沒有用 Firebase Storage，因為它需要綁信用卡的方案。
 
 ## 開通 Firebase（免費的 Spark 方案，不用綁信用卡）
@@ -74,6 +93,7 @@
 
 ## 版本紀錄
 
+- v3.4（2026-12-30）：翻譯頁可以用了。口說和拍照翻譯先選 Gemini、ChatGPT、Claude 或開源模型，並標明來源。
 - v3.3（2026-12-30）：換匯頁每天自動更新台幣換泰銖的國際匯率，試算自動帶入。
 - v3.2（2026-12-30）：說明加上網站連結和使用方式。
 - v3.1（2026-12-30）：填入 Firebase 設定，「我的」頁籤可以登入。

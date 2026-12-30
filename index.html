@@ -158,7 +158,25 @@ ul.items{list-style:none;margin:0;padding:0}
 .vres{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 .vres .big{font-size:26px;font-weight:700;line-height:1.4;margin:0}
 .vres .sub{font-size:15px;color:var(--soft);margin:6px 0 0}
-.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:16px;line-height:1.75}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:16px;line-height:1.75}
+.trgo{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:56px;font-size:18px;margin-top:8px;text-decoration:none;text-align:center}
+.tool{margin-top:10px;scroll-margin-top:90px}
+.tsrc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.srcd summary,#ch summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}
+.srcd dl{margin:0}.srcd dt{font-weight:700;margin-top:10px}.srcd dd{margin:2px 0 0}
+#ch{border:0;border-radius:20px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--ink)}
+#ch::backdrop{background:rgba(0,0,0,.55)}
+#ch h2{margin:0 0 12px;font-size:22px;outline:0}
+.chl{display:grid;gap:10px}
+.chl button{font:inherit;text-align:left;border:2px solid var(--teal);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 16px;min-height:72px;cursor:pointer}
+.chl button:disabled{opacity:.6;border-color:var(--line);cursor:default}
+.chl b{display:block;font-size:20px}.chl span{display:block;font-size:15px;color:var(--soft);line-height:1.45}
+#chSteps{margin:0;padding-left:24px;font-size:17px;display:grid;gap:8px}
+.chp{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;user-select:text;-webkit-user-select:text}
+#chBack{margin-top:6px}#chClose{display:block;width:100%;margin-top:14px}
+.vres .sub,.overlay .zh{white-space:pre-line}
+.out p{margin:0;padding:10px 0;border-top:1px dashed var(--line);white-space:pre-line}.out p:first-child{border-top:0}
+.out b{display:block;font-size:18px}.out small{display:block;font-size:14px;color:var(--soft)}
 .scene{display:flex;flex-wrap:wrap;gap:8px;max-width:1180px;margin:16px auto 0}
 .scene button{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .scene button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#062126);font-weight:700}
@@ -316,21 +334,23 @@ ul.items{list-style:none;margin:0;padding:0}
     <p>標「第三方」的營業時間來自 2026 年的整理文章，官網沒寫；假日可能調整，出發前再看一次。</p></div>
 </section>
 
-<!-- 菜單 -->
+<!-- 翻譯 -->
 <section class="band" role="tabpanel" id="p-menu" aria-labelledby="tab-menu" hidden>
-  <div class="lead"><h2>即時翻譯</h2><p>拍照翻譯菜單和招牌，或用說的，中文和泰文互翻。</p></div>
+  <div class="lead"><h2>即時翻譯</h2><p>中文和泰文互翻。先按要用說的還是用拍的，再選用哪一個翻譯。</p></div>
   <div class="card ai" style="max-width:1180px;margin:16px auto 0">
     <h3>🎤 口說翻譯</h3>
-    <div id="vOff"><p class="note">這個功能要在 Claude 裡打開這個頁面並登入才能用。</p></div>
-    <div id="vOn" hidden>
-      <p class="note" id="vHint">按一個按鈕開始說話，說完再按一次，就會自動翻譯。翻成泰文時會放大並念出來，可以直接給對方看或聽。</p>
+    <p class="note">你說中文、對方說泰文，翻給彼此聽。</p>
+    <button class="btn pri trgo" type="button" id="vGo">🎤 開始口說翻譯</button>
+    <div id="vOn" class="tool" hidden>
+      <p class="tsrc"><b>本頁直接翻（開源）</b><button class="btn" type="button" data-again="v">換一個翻譯</button></p>
+      <p class="note" id="vHint">按一個按鈕開始說話，說完再按一次，就會自動翻譯。短句、一次說一件事，翻得比較準。</p>
       <div class="mic" id="mic">
         <button type="button" id="micZh" aria-pressed="false">🎤 我說中文<small>翻成泰文給對方</small></button>
         <button type="button" id="micTh" aria-pressed="false">🎤 對方說泰文<small>翻成中文給我看</small></button>
       </div>
       <p class="heard" id="heard" aria-live="polite"></p>
-      <p class="note" id="vType" style="margin-top:12px">也可以直接打字（手機鍵盤上的麥克風也能用）：</p>
-      <textarea id="vText" placeholder="例如：請問這附近有藥局嗎？ 或 ร้านขายยาอยู่ที่ไหน"></textarea>
+      <p class="note" id="vType" style="margin-top:12px">也可以直接打字，或用手機鍵盤上的麥克風：</p>
+      <textarea id="vText" aria-label="要翻譯的句子" placeholder="例如：請問這附近有藥局嗎？ 或 ร้านขายยาอยู่ที่ไหน"></textarea>
       <div class="acts">
         <button class="btn pri" type="button" id="vZh">中文 → 泰文</button>
         <button class="btn" type="button" id="vTh">泰文 → 中文</button>
@@ -340,31 +360,65 @@ ul.items{list-style:none;margin:0;padding:0}
         <p class="big" id="vBig"></p><p class="sub" id="vSub"></p>
         <div class="acts" id="vActs" hidden><button class="btn pri" type="button" id="vShow">🔊 放大念給對方聽</button></div>
       </div>
-      <p class="note">翻譯是 Claude 做的，重要的事（過敏、藥、金額、地址）請再跟對方確認一次。</p>
+      <p class="note">這個翻譯會翻錯。英文對照看起來不對，就換個說法再翻一次。過敏、藥、金額這類重要的事，請用「單字」頁籤的句子，或換成 Gemini、ChatGPT、Claude。</p>
     </div>
   </div>
   <div class="card ai" style="max-width:1180px;margin:16px auto 0">
     <h3>📷 拍照翻譯</h3>
-    <div id="aiOff"><p class="note">這個功能要在 Claude 裡打開這個頁面並登入才能用。現在可以先用「單字」頁籤的點餐小抄和泰國菜對照表。</p></div>
-    <div id="aiOn" hidden>
-      <p class="note" id="aiHint">拍菜單、招牌、告示或包裝，或把泰文、英文貼在下面，按「翻譯」。菜單會一道一道列出辣度和要注意的食材。第一次使用會先問你是否同意。</p>
+    <p class="note">拍菜單、招牌、告示或包裝，翻成中文。</p>
+    <button class="btn pri trgo" type="button" id="pGo">📷 開始拍照翻譯</button>
+    <div id="aiOn" class="tool" hidden>
+      <p class="tsrc"><b>本頁直接翻（開源）</b><button class="btn" type="button" data-again="p">換一個翻譯</button></p>
+      <p class="note" id="aiHint">讓文字佔滿畫面、拍正、不要反光。手寫字和花體字多半讀不出來，請換成 Gemini、ChatGPT 或 Claude。</p>
       <div class="acts">
-        <label class="btn pick" id="pickWrap">📷 拍照或選照片<input type="file" id="pick" accept="image/*" capture="environment"></label>
+        <label class="btn pick" id="pickWrap">📷 拍照或選照片<input type="file" id="pick" accept="image/*"></label>
         <button class="btn" type="button" id="clearImg" hidden>拿掉照片</button>
       </div>
       <div class="preview" id="preview" hidden><img id="previewImg" alt="要翻譯的照片"><span class="note">已選好照片</span></div>
       <p class="note" style="margin-top:12px">或貼上文字（泰文或英文都可以）：</p>
-      <textarea id="menuText" placeholder="例如：ผัดกะเพราหมู 60 บาท"></textarea>
+      <textarea id="menuText" aria-label="要翻譯的文字" placeholder="例如：ผัดกะเพราหมู 60 บาท"></textarea>
       <div class="acts">
         <button class="btn pri" type="button" id="go">翻譯</button>
         <button class="btn" type="button" id="stop" hidden>停止</button>
         <span class="note" id="aiMsg" role="status"></span>
       </div>
       <div class="out" id="out" hidden aria-live="polite"></div>
-      <p class="note">翻譯是 Claude 依照片判斷的，辣度和食材以店家為準；過敏或不吃牛肉，點餐時再用「單字」頁籤的句子跟店員確認。</p>
+      <p class="note">菜名和食材以店家為準。過敏或不吃牛肉，點餐時再用「單字」頁籤的句子跟店員確認。</p>
     </div>
   </div>
+  <div class="card" id="dlCard" style="max-width:1180px;margin:16px auto 0" hidden>
+    <h3>先下載開源翻譯</h3>
+    <p class="note" id="dlMsg">第一次使用要下載翻譯檔：中翻泰約 63 MB，泰翻中約 62 MB。建議出國前用 Wi-Fi 先下載好，之後不用再下載。</p>
+    <button class="btn" type="button" id="dl">用 Wi-Fi 先下載（約 125 MB）</button>
+  </div>
+  <details class="card srcd" style="max-width:1180px;margin:16px auto 0">
+    <summary>翻譯的來源，和資料會送到哪裡</summary>
+    <dl>
+      <dt>Gemini</dt><dd>翻譯來自 Google 的 Gemini 模型。你說的話、打的字和照片會送到 Google。</dd>
+      <dt>ChatGPT</dt><dd>翻譯來自 OpenAI 的 GPT 模型。你說的話、打的字和照片會送到 OpenAI。</dd>
+      <dt>Claude</dt><dd>翻譯來自 Anthropic 的 Claude 模型。你說的話、打的字和照片會送到 Anthropic。</dd>
+      <dt>本頁直接翻（開源）</dt><dd>翻譯來自 Mozilla 為 Firefox 訓練的<a href="https://github.com/mozilla/translations" target="_blank" rel="noopener">開源翻譯模型</a>，用 Bergamot 引擎執行。照片的文字辨識來自開源的 <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract</a>。文字和照片只在這支手機裡處理，不會送出去。中文和泰文會先經過英文，所以比上面三個容易翻錯。</dd>
+      <dt>本頁的「說話」</dt><dd>語音轉文字用的是手機瀏覽器內建的功能，不是開源的。iPhone 由 Apple 處理，Android 的 Chrome 由 Google 處理，錄音可能會送到它們的伺服器。念出泰文用的是手機內建的聲音。</dd>
+    </dl>
+    <p class="note">Gemini、ChatGPT、Claude 用的是你自己的帳號和方案，資料怎麼保存依各家的規定。這個網站不會收到你翻譯的內容。</p>
+  </details>
 </section>
+
+<dialog id="ch" aria-labelledby="chT">
+  <div id="chPick">
+    <h2 id="chT"></h2>
+    <div class="chl" id="chList"></div>
+  </div>
+  <div id="chHow" hidden>
+    <h2 id="chN" tabindex="-1"></h2>
+    <ol id="chSteps"></ol>
+    <a class="btn pri trgo" id="chOpen" target="_blank" rel="noopener"></a>
+    <p class="note" id="chMsg" role="status"></p>
+    <details><summary>看要帶過去的提示詞</summary><p class="chp" id="chP"></p><button class="btn" type="button" id="chCopy">只複製提示詞</button></details>
+    <button class="btn" type="button" id="chBack">← 選別的翻譯</button>
+  </div>
+  <button class="btn" type="button" id="chClose">關閉</button>
+</dialog>
 
 <!-- 單字 -->
 <section class="band" role="tabpanel" id="p-word" aria-labelledby="tab-word" hidden>
@@ -665,82 +719,135 @@ const DISH=[
 ];
 $("dish").innerHTML=DISH.map(d=>`<tr><td><b>${d[0]}</b><span class="ro">${d[2]}</span></td><td class="th" lang="th">${d[1]}</td><td class="chili" aria-label="辣度 ${d[3]}">${d[3]?"🌶".repeat(d[3]):"不辣"}</td><td class="n">${d[4]}</td></tr>`).join("");
 
-let sample=null,imgBlob=null,ctrl=null;
-const shrink=file=>new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error("no blob")),"image/jpeg",.85)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"))};im.src=url});
-$("pick").addEventListener("change",async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;$("aiMsg").textContent="處理照片中…";
- try{imgBlob=await shrink(f);$("previewImg").src=URL.createObjectURL(imgBlob);$("preview").hidden=false;$("clearImg").hidden=false;$("aiMsg").textContent=""}catch(err){$("aiMsg").textContent="這張照片讀不到，換一張試試。"}});
-$("clearImg").addEventListener("click",()=>{imgBlob=null;$("preview").hidden=true;$("clearImg").hidden=true});
-const PROMPT=`你是曼谷旅遊的翻譯助理，翻給 8 位台灣旅客看，其中 4 位是 70 歲左右的長輩。
-如果內容是菜單，把它翻成繁體中文，每道菜寫一行，格式：
-中文菜名（菜單原文）｜價格（菜單有寫才寫）｜一句話說主要食材和做法｜辣度：不辣、小辣、辣或很辣｜注意：有牛肉、花生、海鮮、生食、內臟或血就寫出來，沒有就寫「無」
-看不清楚的字寫「看不清楚」，不要猜。只輸出清單，不要用 Markdown 符號或表格。
-最後另起一行寫：辣度與食材以店家為準，過敏或不吃牛肉請再跟店員確認。
-如果不是菜單（招牌、告示、包裝、說明、收據等），就把上面的文字逐段翻成繁體中文，最後用一句話說這是什麼、要注意什麼。`;
-$("go").addEventListener("click",async()=>{if(!sample)return;const text=$("menuText").value.trim();if(!imgBlob&&!text){$("aiMsg").textContent="先拍照或貼上文字。";return}
- ctrl=new AbortController();$("go").disabled=true;$("stop").hidden=false;$("aiMsg").textContent="翻譯中…";$("out").hidden=false;$("out").textContent="";
- const input=PROMPT+(text?"\n\n要翻譯的文字：\n"+text:"\n\n要翻譯的內容在附上的照片裡。");
- try{const opts={signal:ctrl.signal,cache:false,onText:({text})=>{$("out").textContent=text}};if(imgBlob)opts.images=[imgBlob];const r=await sample(input,opts);
-  $("out").textContent=r.text||"沒有翻譯結果，換一張清楚一點的照片再試。";$("aiMsg").textContent=r.truncated?"內容太長，只翻了前面一部分，可以分段拍。":""}
- catch(err){const c=err&&err.code;
-  if(c==="not_granted"){$("aiOn").hidden=true;$("aiOff").hidden=false}
-  else if(c==="rate_limited")$("aiMsg").textContent="用得太頻繁了，等一兩分鐘再按。";
-  else if(ctrl.signal.aborted)$("aiMsg").textContent="已停止。";
-  else $("aiMsg").textContent="這次沒有翻譯成功，可以再按一次。";
-  if(err&&err.text)$("out").textContent=err.text}
- finally{$("go").disabled=false;$("stop").hidden=true;ctrl=null}});
-$("stop").addEventListener("click",()=>ctrl?.abort());
+/* ================= 翻譯：先選用哪一個 =================
+   Gemini、ChatGPT、Claude 都是打開它們自己的 App 或網頁，照片沒辦法從網頁帶過去。
+   ChatGPT 和 Claude 的 ?q= 會先填好提示詞，但不是正式保證的功能；Gemini 沒有這種網址。所以三個都會同時複製提示詞。 */
+const PV=`請當我的中文和泰文口譯，我在曼谷旅遊。
+我說中文時，翻成自然、有禮貌的泰文，念出來，並附上羅馬拼音。
+對方說泰文時，翻成台灣用的繁體中文。
+只給翻譯，不要解釋。提到過敏、藥、金額、時間或地址時，最後用一句中文讓我確認意思。`;
+const PP=`你是曼谷旅遊的翻譯助理，翻給台灣旅客看，其中有 70 歲左右的長輩。請翻譯我傳的照片；如果還沒收到照片，先只回答「請傳照片」。
+如果是菜單，翻成繁體中文，每道菜一行：中文菜名（菜單原文）｜價格｜主要食材和做法｜辣度｜注意（牛肉、花生、海鮮、生食、內臟或血）。
+如果是招牌、告示、包裝或收據，逐段翻成繁體中文，最後用一句話說這是什麼、要注意什麼。
+看不清楚的字寫「看不清楚」，不要猜。`;
+const AIS={
+ gemini:{n:"Gemini",by:"Google 的 AI。要登入 Google 帳號，提示詞要自己貼上。",url:()=>"https://gemini.google.com/app",fill:false,add:"按輸入框旁的加號，選「相機」或「相片」"},
+ gpt:{n:"ChatGPT",by:"OpenAI 的 GPT。提示詞會先填好。",url:q=>"https://chatgpt.com/?q="+encodeURIComponent(q),fill:true,add:"按輸入框旁的加號，拍照或選照片"},
+ claude:{n:"Claude",by:"Anthropic 的 AI。要登入帳號，提示詞會先填好。",url:q=>"https://claude.ai/new?q="+encodeURIComponent(q),fill:true,add:"按輸入框旁的加號，拍照或選照片"}};
+const canOpen="DecompressionStream" in window&&"Worker" in window&&"WebAssembly" in window;
+let chK="v";
+const chShow=k=>{chK=k;$("chT").textContent=(k==="v"?"口說翻譯":"拍照翻譯")+"要用哪一個？";$("chPick").hidden=false;$("chHow").hidden=true;
+ $("chList").innerHTML=Object.entries(AIS).map(([id,a])=>`<button type="button" data-ai="${id}"><b>${a.n}</b><span>${a.by}</span></button>`).join("")+
+ `<button type="button" data-ai="open"${canOpen?"":" disabled"}><b>本頁直接翻（開源）</b><span>${canOpen?`Firefox 的開源翻譯模型。不用帳號、不用離開這裡，${k==="v"?"文字":"照片"}不會送出去，但比較容易翻錯。`:"這支手機的系統太舊，iPhone 要 iOS 16.4 以上。"}</span></button>`;
+ const d=$("ch");if(!d.open)d.showModal()};
+const chPrompt=()=>{const t=chK==="v"?$("vText").value.trim():$("menuText").value.trim();return (chK==="v"?PV:PP)+(t?`\n\n先翻這段：\n${t}`:"")};
+const chPickAi=id=>{
+ if(id==="open"){$("ch").close();toolOpen(chK);return}
+ const a=AIS[id],q=chPrompt();$("chPick").hidden=true;$("chHow").hidden=false;$("chN").textContent=(chK==="v"?"用 "+a.n+" 口說翻譯":"用 "+a.n+" 拍照翻譯");
+ const st=[a.fill?`按下面的按鈕打開 ${a.n}，提示詞會先填好。`:`按下面的按鈕，會複製提示詞並打開 ${a.n}。`,a.fill?"輸入框如果是空的，長按輸入框選「貼上」。":"長按輸入框，選「貼上」。"];
+ if(chK==="v")st.push("送出後，按語音或麥克風按鈕，你說中文、對方說泰文。");else st.push(a.add+"。照片不會自動帶過去。","送出，等它翻好。");
+ $("chSteps").innerHTML=st.map(x=>`<li>${x}</li>`).join("");$("chP").textContent=q;$("chMsg").textContent="手機有裝它的 App 就可能直接打開 App，沒有就開網頁版。";
+ $("chOpen").textContent=`複製提示詞並打開 ${a.n}`;$("chOpen").href=a.url(q);$("chN").focus()};
+/* 先用同步的方式複製，因為按下去馬上就會跳到別的 App */
+const copyText=async t=>{let ok=false;try{const e=document.createElement("textarea");e.value=t;e.readOnly=true;e.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";$("ch").append(e);e.focus();e.setSelectionRange(0,t.length);ok=document.execCommand("copy");e.remove()}catch(e){}
+ if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ $("chMsg").textContent=ok?"提示詞已複製，到輸入框長按就能貼上。":"這裡不能自動複製，請打開下面的提示詞，長按選取後複製。"};
+$("vGo").addEventListener("click",()=>chShow("v"));$("pGo").addEventListener("click",()=>chShow("p"));
+document.querySelectorAll("[data-again]").forEach(b=>b.addEventListener("click",()=>chShow(b.dataset.again)));
+$("chList").addEventListener("click",e=>{const b=e.target.closest("[data-ai]");if(b)chPickAi(b.dataset.ai)});
+$("chOpen").addEventListener("click",()=>{copyText($("chP").textContent)});
+$("chCopy").addEventListener("click",()=>copyText($("chP").textContent));
+$("chBack").addEventListener("click",()=>chShow(chK));$("chClose").addEventListener("click",()=>$("ch").close());
+$("ch").addEventListener("click",e=>{if(e.target===$("ch"))$("ch").close()});
+
+/* ---------- 開源翻譯：在 translate/worker.js 裡執行 ---------- */
+let wk=null,wn=0;const wq=new Map();
+const wkStop=code=>{if(wk){wk.terminate();wk=null}for(const p of wq.values())p.rej(Object.assign(new Error(code),{code}));wq.clear()};
+const wkCall=(type,arg,on)=>new Promise((res,rej)=>{const id=++wn;
+ if(!wk){try{wk=new Worker("translate/worker.js?v=3.4",{type:"module"})}catch(e){rej(Object.assign(e,{code:"engine"}));return}
+  wk.onmessage=({data:d})=>{const p=wq.get(d.id);if(!p)return;if(d.ok){wq.delete(d.id);p.res(d)}else if(d.error){wq.delete(d.id);if(d.error==="engine")wkStop("engine");p.rej(Object.assign(new Error(d.error),{code:d.error}))}else p.on?.(d)};
+  wk.onerror=()=>wkStop(navigator.onLine===false?"offline":"engine")}
+ wq.set(id,{res,rej,on});wk.postMessage({id,type,...arg})});
+const MB=n=>Math.round(n/1e6);
+const trMsg=el=>d=>{el.textContent=d.busy?"翻譯中…":d.p<d.t?`下載翻譯檔 ${MB(d.p)} / ${MB(d.t)} MB，下載過就不用再等`:"準備中…"};
+const trErr=c=>c==="offline"?"翻譯檔下載不完整，請確認網路後再按一次。":c==="stopped"?"已停止。":"這支手機跑不動開源翻譯，請按「換一個翻譯」。";
+const dlCheck=async()=>{try{const r=await wkCall("has",{});if(r.all){$("dl").hidden=true;$("dlMsg").textContent="翻譯檔已經下載在這支手機，可以直接用。超過一星期沒打開這個網頁，iPhone 可能會自動清掉，出發前再看一次這裡。"}}catch(e){}};
+const toolOpen=k=>{$(k==="v"?"vOn":"aiOn").hidden=false;$(k==="v"?"vGo":"pGo").hidden=true;$("dlCard").hidden=false;$(k==="v"?"vOn":"aiOn").scrollIntoView({block:"start"});dlCheck()};
+$("dl").addEventListener("click",async()=>{$("dl").disabled=true;try{navigator.storage?.persist?.()?.catch?.(()=>{});await wkCall("get",{},d=>{$("dlMsg").textContent=`下載中 ${MB(d.p)} / ${MB(d.t)} MB，先不要關掉這個畫面。`});await dlCheck();if(!$("dl").hidden)$("dlMsg").textContent="下載好了，但這支手機沒有空間存起來，下次還要再下載。"}
+ catch(e){$("dlMsg").textContent=trErr(e.code)}$("dl").disabled=false});
+/* 切到別的 App 時放掉記憶體 */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&wk&&!wq.size)wkStop("stopped")});
+
 /* ---------- 口說翻譯 ---------- */
-const VZ=`你是曼谷旅遊的口譯員。把下面這句中文翻成自然、有禮貌的泰文，讓泰國店員、司機或路人聽得懂。
-只輸出三行，不要其他文字：
-TH: 泰文（說話的人有男有女，句尾不要加 ครับ 或 ค่ะ）
-RO: 泰文的羅馬拼音
-ZH: 把你的泰文再翻回中文，讓說話的人確認意思`;
-const VT=`你是曼谷旅遊的口譯員。下面是泰國人說的話（語音辨識可能有錯字），翻成繁體中文給台灣旅客看。
-只輸出兩行，不要其他文字：
-ZH: 中文翻譯
-NOTE: 如果有聽不清楚、意思不確定，或提到金額、時間、地點，用一句話提醒；沒有就寫「無」`;
-let vCtrl=null,vLast=null;
-const pick=(t,k)=>{const m=t.match(new RegExp("^\\s*"+k+"\\s*[:：]\\s*(.*)$","mi"));return m?m[1].trim():""};
-const vTranslate=async(dir,text)=>{text=(text||"").trim();if(!text){$("vMsg").textContent="先說一句話或打字。";return}
- if(!sample){$("vMsg").textContent="這裡不能翻譯，要在 Claude 裡打開這個頁面。";return}
- vCtrl?.abort();vCtrl=new AbortController();const my=vCtrl;$("vMsg").textContent="翻譯中…";$("vZh").disabled=$("vTh").disabled=true;
- try{const r=await sample((dir==="zh"?VZ:VT)+"\n\n"+text,{signal:my.signal,cache:false,modelTier:"quick"});const t=r.text||"";$("vRes").hidden=false;
-  if(dir==="zh"){const th=pick(t,"TH")||t.trim(),ro=pick(t,"RO"),back=pick(t,"ZH");vLast={th,zh:back||text,ro};$("vBig").lang="th";$("vBig").textContent=th;$("vSub").textContent=(ro?ro+"\n":"")+"意思："+(back||text);$("vActs").hidden=false;big(th,back||text,ro,true)}
-  else{const zh=pick(t,"ZH")||t.trim(),note=pick(t,"NOTE");vLast=null;$("vBig").lang="zh-Hant";$("vBig").textContent=zh;$("vSub").textContent="對方說："+text+(note&&note!=="無"?"\n⚠️ "+note:"");$("vActs").hidden=true}
-  $("vSub").style.whiteSpace="pre-wrap";$("vMsg").textContent=""}
- catch(err){const c=err&&err.code;if(my.signal.aborted)return;
-  $("vMsg").textContent=c==="rate_limited"?"用得太頻繁了，等一兩分鐘再試。":c==="not_granted"?"你沒有同意讓這個頁面使用 Claude，所以不能翻譯。":"這次沒有翻譯成功，可以再試一次。"}
- finally{if(vCtrl===my){vCtrl=null;$("vZh").disabled=$("vTh").disabled=false}}};
-$("vZh").addEventListener("click",()=>vTranslate("zh",$("vText").value));
+const plain=s=>s.replace(/[\s，。！？、；：,.!?;:~～]/g,"");
+const SAME={"買單":["結帳","我要買單","我要結帳","請幫我買單","請幫我結帳"],"外帶":["可以外帶嗎","我要外帶","這個可以外帶嗎"],"小辣就好":["小辣","微辣"],"不要辣":["不辣","請不要辣"],"不要冰塊":["去冰","不要冰","不要加冰塊","飲料不要冰"]};
+const book=t=>{const k=plain(t).replace(/^請問/,"").replace(/(.)謝謝$/,"$1");return [...PH,...SPA,...SHOP,...WAY].find(p=>{const z=plain(p[0]);return z===k||(SAME[p[0]]||[]).includes(k)})};
+/* 模型不懂的說法，先換成它看得懂的 */
+const easy=t=>t.replace(/(按|打|照)?跳[表錶]|打表/g,"使用計價器").replace(/去冰|不要冰(?!塊)/g,"不要加冰塊").replace(/買單/g,"付錢").replace(/([0-9一二兩三四五六七八九十百千萬]+)\s*(元|塊錢|塊)(?!錢)/g,"$1泰銖");
+let vLast=null,vBusy=false;
+const vTranslate=async(dir,text)=>{text=(text||"").trim();if(vBusy)return;if(!text){$("vMsg").textContent="先說一句話或打字。";return}
+ const done=(big1,sub,last)=>{$("vRes").hidden=false;$("vBig").lang=dir==="zh"?"th":"zh-Hant";$("vBig").textContent=big1;$("vSub").textContent=sub;$("vActs").hidden=!last;vLast=last;$("vMsg").textContent="";if(last)big(last.th,last.zh,last.zy,true)};
+ const p=dir==="zh"&&book(text);if(p){done(p[1],`你說：${text}\n用的是「單字」頁籤的句子：${p[0]}`,{th:p[1],zh:p[0],zy:p[3]});return}
+ vBusy=true;$("vZh").disabled=$("vTh").disabled=true;$("vMsg").textContent="準備中…";
+ try{const r=await wkCall("tr",{dir,lines:[dir==="zh"?easy(text):text]},trMsg($("vMsg")));const out=r.out[0],en=r.en[0].trim();if(!out)throw Object.assign(new Error("empty"),{code:"empty"});
+  if(dir==="zh")done(out,`你說：${text}\n英文對照：${en}`,{th:out,zh:text+"\n"+en});else done(out,`對方說：${text}\n英文對照：${en}`,null)}
+ catch(e){$("vMsg").textContent=e.code==="empty"?"翻不出來，換個說法再試一次。":trErr(e.code)}
+ vBusy=false;$("vZh").disabled=$("vTh").disabled=false};
+/* iPhone 要在按下按鈕的當下先出過聲，之後才能自動念 */
+const voiceOn=()=>{try{if(SS&&!SS.speaking){const u=new SpeechSynthesisUtterance(" ");u.volume=0;SS.speak(u)}}catch(e){}};
+$("vZh").addEventListener("click",()=>{voiceOn();vTranslate("zh",$("vText").value)});
 $("vTh").addEventListener("click",()=>vTranslate("th",$("vText").value));
-$("vShow").addEventListener("click",()=>{if(vLast)big(vLast.th,vLast.zh,vLast.ro,true)});
-/* dictation: the platform's speech-to-text, Chromium and the desktop app only */
-let dict=null,dDir=null,dText="",thOk=true;
+$("vShow").addEventListener("click",()=>{if(vLast)big(vLast.th,vLast.zh,vLast.zy,true)});
+/* 語音轉文字：瀏覽器內建（iPhone 是 Apple，Android Chrome 是 Google） */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let mic=null;
 const micBtn=d=>$(d==="zh"?"micZh":"micTh");
 const micReset=()=>{["micZh","micTh"].forEach(id=>$(id).setAttribute("aria-pressed","false"));$("micZh").firstChild.textContent="🎤 我說中文";$("micTh").firstChild.textContent="🎤 對方說泰文"};
-const micEnd=reason=>{const dir=dDir;dDir=null;micReset();const text=dText.trim();
- if(reason==="unavailable"&&dir==="th"&&!text){thOk=false;$("micTh").hidden=true;$("mic").style.gridTemplateColumns="1fr";$("heard").textContent="這裡聽不懂泰文語音，可以請對方用手機鍵盤的泰文語音輸入，或打字貼在下面。";return}
- if(reason==="unavailable"&&!text){$("mic").hidden=true;$("heard").textContent="這個帳號或裝置不能用語音，請用打字。";return}
- if(reason==="not_granted"){$("mic").hidden=true;$("heard").textContent="麥克風沒有開放，請用打字，或用手機鍵盤上的麥克風。";return}
- if(reason==="rate_limited"){$("heard").textContent="語音暫時忙碌，稍等一下再按。";return}
- if(reason==="upstream_error"&&!text){$("heard").textContent="沒有聽到聲音，再按一次試試。";return}
- if(text&&dir){$("vText").value=text;$("heard").textContent=(dir==="zh"?"你說：":"對方說：")+text;vTranslate(dir,text)}else if(dir)$("heard").textContent="沒有聽到內容，再按一次試試。"};
-const micGo=dir=>{if(!dict)return;
- if(dDir){dict.stop().catch(()=>{});return}
- dDir=dir;dText="";$("heard").textContent=dir==="zh"?"聽你說中文中…說完再按一次":"請對方說泰文…說完再按一次";
- micBtn(dir).setAttribute("aria-pressed","true");micBtn(dir).firstChild.textContent="⏹ 說完了";
- const p=dir==="th"?dict.start({language:"th"}):dict.start();p.catch(e=>{if(dDir===dir)micEnd(e&&e.code)})};
-$("micZh").addEventListener("click",()=>micGo("zh"));$("micTh").addEventListener("click",()=>micGo("th"));
-const vReady=()=>{$("vOff").hidden=true;$("vOn").hidden=false};
-Promise.resolve(window.claude?.use?.("sample")).then(s=>{if(s)vReady()}).catch(()=>{});
-$("mic").hidden=true;
-Promise.resolve(window.claude?.use?.("dictation")).then(d=>{if(!d){$("heard").textContent="";$("vType").textContent="這個裝置不能直接用語音（Claude 手機 App 和 Safari 不支援），請用手機鍵盤上的麥克風說話，或直接打字：";return}
- dict=d;$("mic").hidden=false;
- d.onPartial(({text})=>{if(dDir&&text)$("heard").textContent=(dDir==="zh"?"你說：":"對方說：")+dText+text});
- d.onFinal(({text})=>{if(!dDir)return;dText+=dText?text:text.replace(/^\s+/,"");$("heard").textContent=(dDir==="zh"?"你說：":"對方說：")+dText});
- d.onState(({state,reason})=>{if(state==="idle"&&dDir)micEnd(reason)})}).catch(()=>{});
-Promise.resolve(window.claude?.use?.("sample")).then(async s=>{if(!s)return;sample=s;let img=false;try{img=!!(await s.limits?.())?.images}catch(e){}
- $("aiOff").hidden=true;$("aiOn").hidden=false;if(!img){$("pickWrap").hidden=true;$("aiHint").textContent="把泰文或英文貼在下面，按「翻譯」。這裡暫時不能傳照片。第一次使用會先問你是否同意。"}}).catch(()=>{});
+const MICERR={"not-allowed":"麥克風沒有開放。請允許這個網站用麥克風，或用打字的。","service-not-allowed":"語音轉文字沒有打開。iPhone 請到「設定 → 一般 → 鍵盤」打開「啟用聽寫」，或用打字的。","language-not-supported":"這支手機聽不懂這個語言，請用打字的。","network":"語音轉文字要連網路，請確認網路後再試。","audio-capture":"找不到麥克風，請用打字的。"};
+const micEnd=m=>{if(mic!==m)return;mic=null;clearTimeout(m.t);micReset();const t=m.text.trim();
+ if(t){$("vText").value=t;$("heard").textContent=(m.dir==="zh"?"你說：":"對方說：")+t;vTranslate(m.dir,t)}else $("heard").textContent=MICERR[m.err]||"沒有聽到內容，再按一次試試。"};
+const micStop=()=>{const m=mic;if(!m)return;voiceOn();try{m.rec.stop()}catch(e){}m.t=setTimeout(()=>{try{m.rec.abort()}catch(e){}micEnd(m)},2000)};
+const micGo=dir=>{if(mic){micStop();return}if(vBusy)return;const m=mic={dir,text:"",err:"",t:0,rec:new SR()},r=m.rec;stopSay();
+ r.lang=dir==="zh"?"zh-TW":"th-TH";r.interimResults=true;r.continuous=false;
+ r.onresult=e=>{if(mic!==m)return;m.text=Array.from(e.results,x=>x[0].transcript).join("");$("heard").textContent=(dir==="zh"?"你說：":"對方說：")+m.text};
+ r.onerror=e=>{m.err=e.error};r.onend=()=>micEnd(m);
+ $("heard").textContent=dir==="zh"?"聽你說中文…說完再按一次":"請對方說泰文…說完再按一次";micBtn(dir).setAttribute("aria-pressed","true");micBtn(dir).firstChild.textContent="⏹ 說完了";
+ try{r.start()}catch(e){m.err="start";micEnd(m)}};
+if(SR){$("micZh").addEventListener("click",()=>micGo("zh"));$("micTh").addEventListener("click",()=>micGo("th"))}
+else{$("mic").hidden=true;$("vHint").textContent="這個瀏覽器不能直接用說的。iPhone 請用 Safari 打開，或用手機鍵盤上的麥克風說話。短句、一次說一件事，翻得比較準。";$("vType").textContent="打字或用鍵盤上的麥克風："}
+
+/* ---------- 拍照翻譯 ---------- */
+let imgBlob=null,pRun=0,ocr=null;
+const shrink=file=>new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=2000,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error("no blob")),"image/jpeg",.92)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"))};im.src=url});
+$("pick").addEventListener("change",async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;$("aiMsg").textContent="處理照片中…";
+ try{imgBlob=await shrink(f);const old=$("previewImg").src;$("previewImg").src=URL.createObjectURL(imgBlob);if(old.startsWith("blob:"))URL.revokeObjectURL(old);$("preview").hidden=false;$("clearImg").hidden=false;$("aiMsg").textContent=""}catch(err){$("aiMsg").textContent="這張照片讀不到，換一張試試。"}});
+$("clearImg").addEventListener("click",()=>{imgBlob=null;$("preview").hidden=true;$("clearImg").hidden=true});
+const loadJs=src=>new Promise((res,rej)=>{if(window.Tesseract){res();return}const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej(Object.assign(new Error("offline"),{code:"offline"}))};document.head.append(s)});
+/* 文字辨識（Tesseract，泰文＋英文），做完就關掉，把記憶體留給翻譯 */
+const readPhoto=async(blob,tell)=>{wkStop("stopped");await loadJs("translate/ocr/tesseract.min.js");const at=new URL("translate/ocr/",location.href).href;
+ const w=ocr=await window.Tesseract.createWorker(["tha","eng"],1,{workerPath:at+"worker.min.js",corePath:at+"tesseract-core-simd-lstm.wasm.js",langPath:at.slice(0,-1),workerBlobURL:false,logger:m=>tell(m.status==="recognizing text"?`讀照片上的字 ${Math.round(m.progress*100)}%`:"準備文字辨識…")});
+ try{await w.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"});const r=await w.recognize(blob,{},{blocks:true,text:true});
+  return (r.data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines)).filter(l=>l.confidence>=45).map(l=>l.text.replace(/\s+/g," ").trim())}
+ finally{ocr=null;w.terminate().catch(()=>{})}};
+const hasWord=t=>/[\u0e00-\u0e7f]{2}|[A-Za-z]{3}/.test(t);
+/* 菜名對照：去掉聲調和上下母音再比，辨識錯一點也對得上 */
+const bare=t=>t.replace(/\u0e4d\u0e32|\u0e33/g,"\u0e32").replace(/[\s\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g,"");
+const DB=DISH.map(d=>({d,k:bare(d[1])})).sort((a,b)=>b.k.length-a.k.length);
+const dishOf=t=>{const k=bare(t);return DB.find(x=>k.includes(x.k))?.d};
+const PR=/[\s.·…]*(?:฿\s*)?(\d[\d,]*(?:\.\d\d)?)\s*(บาท|฿|THB|baht|\.-)?\s*$/i;
+const priceOf=(t,bareOk)=>{const m=t.match(PR);if(!m||!(m[2]||/฿/.test(m[0])||bareOk))return [t,""];const rest=t.slice(0,m.index).trim();return hasWord(rest)?[rest,m[1]]:[t,""]};
+$("go").addEventListener("click",async()=>{const text=$("menuText").value.trim();if(!imgBlob&&!text){$("aiMsg").textContent="先拍照或貼上文字。";return}
+ const my=++pRun,on=()=>my===pRun,out=$("out"),say1=t=>{if(on())$("aiMsg").textContent=t};$("go").disabled=true;$("stop").hidden=false;out.hidden=true;out.textContent="";say1("準備中…");
+ try{let raw=text?text.split(/\n+/).map(t=>t.trim()):await readPhoto(imgBlob,say1);if(!on())return;raw=raw.filter(hasWord);const cut=raw.length>60;raw=raw.slice(0,60);
+  if(!raw.length){say1("照片上讀不到泰文或英文字。靠近一點、拍正再試，或按「換一個翻譯」。");return}
+  const menu=raw.filter(t=>/[^\d.,:]\s+\d{2,4}$/.test(t)).length>=3,rows=raw.map(t=>{const [w,p]=priceOf(t,menu);return {w,p,d:dishOf(w)}});
+  const r=await wkCall("tr",{dir:"th",lines:rows.map(x=>x.w)},d=>trMsg({set textContent(v){say1(v)}})(d));if(!on())return;
+  rows.forEach((x,i)=>{const el=document.createElement("p"),b=document.createElement("b"),s=document.createElement("small");b.textContent=(x.d?x.d[0]:r.out[i]||"翻不出來")+(x.p?`　${x.p} 泰銖`:"");
+   s.textContent=x.w+(x.d?`\n直接翻譯：${r.out[i]}${x.d[3]?"　通常"+["","小辣","辣","很辣"][x.d[3]]:""}${x.d[4]?"　"+x.d[4]:""}`:`\n英文對照：${r.en[i]}`);el.append(b,s);out.append(el)});
+  out.hidden=false;say1(cut?"字太多，只翻了前面 60 行，可以分段拍。":"")}
+ catch(e){if(on())say1(trErr(e.code))}
+ finally{if(on()){$("go").disabled=false;$("stop").hidden=true}}});
+$("stop").addEventListener("click",()=>{pRun++;const w=ocr;ocr=null;w?.terminate().catch(()=>{});wkStop("stopped");$("go").disabled=false;$("stop").hidden=true;$("aiMsg").textContent="已停止。"});
 
 /* ================= 景點 ================= */
 const PL=[
