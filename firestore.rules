@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // 個人資料：只有上傳的人能改，只有上傳的人和被分享的帳號能看
+    match /items/{id} {
+      function google() {
+        return request.auth != null
+          && request.auth.token.email_verified == true
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function email() { return request.auth.token.email.lower(); }
+      function owner() { return resource.data.owner == request.auth.uid; }
+      function short(v) { return v is string && v.size() <= 100; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['owner','ownerEmail','kind','title','date','no','from','dep','to','arr','note','shared','images','updatedAt'])
+          && d.owner == request.auth.uid
+          && d.ownerEmail == email()
+          && d.kind in ['flight','stay','ticket','other']
+          && short(d.title) && short(d.date) && short(d.no)
+          && short(d.from) && short(d.dep) && short(d.to) && short(d.arr)
+          && d.note is string && d.note.size() <= 2000
+          && d.shared is list && d.shared.size() <= 20
+          && d.shared.join(',').size() <= 2000
+          && d.images is list && d.images.size() <= 5
+          && d.images.join(',').size() <= 200
+          && d.updatedAt == request.time;
+      }
+      allow read: if google() && (owner() || email() in resource.data.shared);
+      allow create: if google() && valid();
+      allow update: if google() && owner() && valid();
+      allow delete: if google() && owner();
+
+      // 圖片：權限跟著上面那筆資料；存完（寫進 images）之後就不能改內容，只能刪
+      match /images/{img} {
+        function item() { return get(/databases/$(db)/documents/items/$(id)).data; }
+        function mine() { return google() && item().owner == request.auth.uid; }
+        function seen() {
+          return google() && (item().owner == request.auth.uid
+            || (email() in item().shared && img in item().images));
+        }
+        function meta(d) {
+          return d.keys().hasOnly(['type','size','parts','hash','createdAt'])
+            && d.type in ['image/jpeg','image/png','image/gif','image/webp','image/heic']
+            && d.size is int && d.size > 0 && d.size <= 13500000
+            && d.parts is int && d.parts > 0 && d.parts <= 20
+            && d.hash is string && d.hash.size() == 64
+            && d.createdAt == request.time;
+        }
+        allow read: if seen();
+        allow create, update: if mine() && !(img in item().images) && meta(request.resource.data);
+        allow delete: if mine();
+
+        // 每段是 base64 文字，第一段的開頭要符合圖片格式
+        match /parts/{n} {
+          function info() { return get(/databases/$(db)/documents/items/$(id)/images/$(img)).data; }
+          function head(t, s) {
+            return (t == 'image/jpeg' && s[0:4] == '/9j/')
+              || (t == 'image/png' && s[0:8] == 'iVBORw0K')
+              || (t == 'image/gif' && s[0:4] == 'R0lG')
+              || (t == 'image/webp' && s[0:4] == 'UklG')
+              || (t == 'image/heic' && s[8:11] == 'eXB');
+          }
+          function part(d) {
+            return d.keys().hasOnly(['data'])
+              && d.data is string && d.data.size() > 0 && d.data.size() <= 900000
+              && n.matches('0|[1-9][0-9]?') && int(n) < info().parts
+              && (n != '0' || head(info().type, d.data));
+          }
+          allow read: if seen();
+          allow create, update: if mine() && !(img in item().images) && part(request.resource.data);
+          allow delete: if mine();
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曼谷行李清單</title>
+<meta name="claude:search" content="曼谷 8 天 7 夜旅行小幫手，分成七個頁籤：行李勾選清單、換匯所與匯率計算、拍照和口說即時翻譯（中泰互譯、會念出泰文）、附注音的常用單字與點餐小抄、主要景點的時間門票，並依現在時間建議交通方式、連到 Google 地圖路線、可編輯的每日行程。頁面上有深淺色切換，個人資料用 Google 登入後才看得到。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf1,#0d1a1f);--panel:light-dark(#ffffff,#15262c);--ink:light-dark(#18323a,#eaf3f1);--soft:light-dark(#5d7176,#9db3b3);
+--line:light-dark(#eadfcc,#24393f);--hero:light-dark(#0b5c63,#082b31);--heroInk:#fff7e6;--gold:#f4b13a;--coral:light-dark(#d8472c,#ff7a5c);--teal:light-dark(#0b7a7f,#4cc6bf);--chip:light-dark(#fff1d6,#1e3237);--warnBg:light-dark(#fff0ea,#2a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--hero);color:var(--heroInk);padding-top:16px;padding-bottom:20px}
+.top{display:flex;justify-content:flex-end;gap:8px;max-width:1180px;margin:0 auto 6px}
+.theme{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.theme button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--heroInk);padding:8px 12px;border-radius:999px;min-height:40px;cursor:pointer}
+.theme button[aria-pressed=true]{background:var(--gold);color:#3a2600;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.sub{margin:0 0 16px;opacity:.85}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ticket{background:#fff7e6;color:#18323a;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;position:relative}
+.ticket::after{content:"";position:absolute;right:76px;top:10px;bottom:10px;border-left:2px dashed #e2cfa8}
+.mego{margin-top:4px}
+.me{max-width:760px;margin:16px auto 0;display:grid;gap:14px}
+.me h3{margin:0 0 8px}.me p{margin:4px 0}
+.mebar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.mebar span{overflow-wrap:anywhere}
+.mebtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.melist{display:grid;gap:12px}
+.melist .ticket{border:1px solid #e2cfa8}
+.menote{white-space:pre-wrap;overflow-wrap:anywhere}
+.me form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.me form>*{grid-column:1/-1}.me form>.half{grid-column:auto}
+.me label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.me input,.me select,.me textarea{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.mewho{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mewho li{display:flex;gap:10px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
+#meMsg:empty{display:none}
+.mepics{display:grid;gap:12px;margin-top:10px}
+.mepics figure{margin:0;display:grid;gap:6px;justify-items:start}
+.mepics img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.ticket small{color:#7a6a4a;font-size:13px}
+.ticket b{font-size:17px}
+.ticket .no{grid-row:1/3;grid-column:2;align-self:center;font-weight:900;color:#c4442b;font-size:15px;width:60px;text-align:center}
+
+/* tabs */
+.tabbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,8px)}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:860px;margin:0 auto}
+.tabs button{font:inherit;border:1px solid transparent;background:transparent;color:var(--soft);border-radius:14px;padding:6px 2px;min-height:56px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.25}
+.tabs button .i{font-size:22px}
+.tabs button .l{font-size:14px;font-weight:500;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.tabs button[aria-selected=true] .l{font-weight:700}
+@media(max-width:380px){.tabs{gap:3px}.tabs button .l{font-size:13px}}
+@media(min-width:620px){.tabs button{flex-direction:row;gap:8px;min-height:48px}.tabs button .l{font-size:15px}}
+
+h2{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0}
+h3{font-size:19px;margin:0}
+.lead{max-width:1180px;margin:0 auto}
+.lead p{color:var(--soft);margin:6px 0 0}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;border-radius:999px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#062126);font-weight:700}
+.btn.warn{border-color:var(--coral);color:var(--coral)}
+.btn:disabled{opacity:.55;cursor:default}
+a{color:var(--teal)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.note{color:var(--soft);font-size:14px;margin:4px 0 6px}
+.alert{background:var(--warnBg);border:1px solid var(--coral);border-radius:16px;padding:14px 16px;max-width:1180px;margin:16px auto 0}
+.alert b{color:var(--coral)}
+.alert p{margin:4px 0 0}
+.srcs{max-width:1180px;margin:24px auto 0;font-size:14px;color:var(--soft)}
+.srcs ul{margin:6px 0 0;padding-left:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;max-width:1180px;margin:16px auto 0}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:15px}
+dl.kv dt{color:var(--soft);white-space:nowrap}
+dl.kv dd{margin:0}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--chip);margin:6px 6px 0 0}
+.tag.ok{color:var(--teal);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font-size:14px;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:7px 14px;min-height:40px;display:inline-flex;align-items:center}
+
+/* packing */
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:1180px;margin:0 auto 16px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prog strong{font-size:28px;color:var(--teal)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width .3s}
+.save{font-size:13px;color:var(--soft);margin:8px 0 0}
+.scroll{display:flex;gap:8px;overflow-x:auto;max-width:1180px;margin:0 auto 16px;scrollbar-width:thin;padding-bottom:4px}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+.scroll a span{color:var(--soft);margin-left:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1180px;margin:16px auto}
+.tools label{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
+.tools input{width:20px;height:20px;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;max-width:1180px;margin:0 auto}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 10px;scroll-margin-top:96px}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.count{font-size:13px;color:var(--soft);white-space:nowrap}
+.pcard.done .count{color:var(--teal);font-weight:700}
+.mini{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 8px}
+.mini i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+ul.items{list-style:none;margin:0;padding:0}
+.items label{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;border-top:1px dashed var(--line);cursor:pointer;min-height:44px}
+.items li:first-child label{border-top:0}
+.items input{flex:none;appearance:none;width:24px;height:24px;border:2px solid var(--teal);border-radius:7px;margin:1px 0 0;display:grid;place-content:center;cursor:pointer;background:transparent}
+.items input:checked{background:var(--teal)}
+.items input:checked::after{content:"";width:6px;height:11px;border:solid var(--panel);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.items input:checked+span{color:var(--soft);text-decoration:line-through}
+.hideDone .items li.on{display:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;max-width:1180px;margin:16px auto 0}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;scroll-margin-top:96px}
+.rule b{display:block;font-size:16px;margin-bottom:4px;color:var(--teal)}
+.rule p{margin:0;font-size:15px}
+.rule p+p{color:var(--soft);font-size:14px;margin-top:6px}
+.dont{background:var(--warnBg);border:1px solid var(--coral);border-radius:18px;padding:18px;max-width:1180px;margin:16px auto 0;scroll-margin-top:96px}
+.dont h3{margin:0 0 6px;color:var(--coral)}
+.dont ul{margin:0;padding-left:20px;columns:2 280px;column-gap:28px}
+.dont li{margin:4px 0;break-inside:avoid}
+
+/* exchange */
+.calc{max-width:1180px;margin:16px auto 0}
+.calc .row{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:10px;align-items:flex-end}
+.calc .field{flex:none}
+.field label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.field input{font:inherit;font-size:20px;width:8ch;max-width:100%;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;-moz-appearance:textfield;appearance:textfield}
+.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field .u{margin-left:6px;color:var(--soft);font-size:15px}
+.eq{align-self:center;color:var(--soft);font-size:20px;padding-bottom:2px}
+.maplink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:3px}
+.maplink::after{content:" 📍"}
+.big{font-size:clamp(24px,4vw,32px);font-weight:900;color:var(--teal);margin:12px 0 0}
+.ref{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ref span{background:var(--chip);border-radius:12px;padding:6px 12px;font-size:14px}
+.ref b{color:var(--teal)}
+
+/* menu */
+.ai textarea{font:inherit;width:100%;min-height:96px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.ai .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.pick{position:relative;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.preview{display:flex;gap:10px;align-items:center;margin-top:12px}
+.preview img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.mic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mic button{font:inherit;font-size:16px;font-weight:700;min-height:64px;border-radius:16px;border:2px solid var(--teal);background:var(--panel);color:var(--ink);cursor:pointer;padding:8px}
+.mic button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.mic button[aria-pressed=true]{background:var(--teal);color:light-dark(#fff,#062126)}
+.mic button[aria-pressed=true] small{color:inherit}
+.heard{font-size:14px;color:var(--soft);min-height:1.5em;margin:8px 0 0}
+.vres{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.vres .big{font-size:26px;font-weight:700;line-height:1.4;margin:0}
+.vres .sub{font-size:15px;color:var(--soft);margin:6px 0 0}
+.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:16px;line-height:1.75}
+.scene{display:flex;flex-wrap:wrap;gap:8px;max-width:1180px;margin:16px auto 0}
+.scene button{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.scene button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#062126);font-weight:700}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.phr button{font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}
+.phr .zh{display:block;font-weight:700}
+.phr .th{display:block;font-size:20px;color:var(--teal);margin-top:2px}
+.phr .ro{display:block;font-size:13px;color:var(--soft)}
+.phr .zy{display:block;font-size:16px;color:var(--ink);margin-top:2px;letter-spacing:.04em}
+.phr .zy::before{content:"🔊 ";font-size:13px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.tbl th{text-align:left;font-size:13px;color:var(--soft);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.tbl .th{font-size:18px;color:var(--teal)}
+.tbl .ro{display:block;font-size:13px;color:var(--soft)}
+.chili{white-space:nowrap}
+.tblwrap{overflow-x:auto}
+@media(max-width:560px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px dashed var(--line);padding:8px 0}.tbl td{border:0;padding:2px 4px}.tbl td.n{grid-column:1/-1;color:var(--soft);font-size:14px}}
+.overlay{position:fixed;inset:0;background:var(--panel);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px}
+.overlay .bigth{font-size:clamp(40px,12vw,96px);line-height:1.2;color:var(--ink);font-weight:700;word-break:break-word}
+.overlay .zh{font-size:20px;color:var(--soft)}
+.overlay .zy{font-size:clamp(22px,6vw,34px);letter-spacing:.06em}
+.overlay .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.overlay .hint{font-size:14px;color:var(--soft);max-width:420px;margin:0}
+
+/* places */
+.place h3 small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.place .elder{background:var(--chip);border-radius:12px;padding:8px 12px;margin-top:10px;font-size:15px}
+.how{border:1px solid var(--teal);border-radius:14px;padding:12px 14px;margin-top:12px;background:var(--bg)}
+.how .now{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.how .st{font-weight:700;color:var(--teal)}.how .st.off{color:var(--coral)}
+.how .best{font-size:17px;font-weight:700;margin:4px 0 2px}
+.how .why{font-size:14px;color:var(--soft);margin:0}
+.how a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 14px;border-radius:999px;background:var(--teal);color:light-dark(#fff,#062126);font-weight:700;text-decoration:none;font-size:15px}
+.clock{max-width:1180px;margin:10px auto 0;font-size:14px;color:var(--soft)}
+.thname{font:inherit;font-size:15px;margin-top:12px;background:transparent;border:1px dashed var(--teal);color:var(--teal);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px;text-align:left}
+
+/* plan */
+.days{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;max-width:900px;margin:12px auto 0;padding-bottom:4px}
+.days::-webkit-scrollbar{display:none}
+.days>.day{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.dnav{display:flex;align-items:center;gap:8px;max-width:900px;margin:16px auto 0}
+.dnav .arrow{flex:none;width:44px;height:44px;padding:0;font-size:20px}
+.dchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.dchips::-webkit-scrollbar{display:none}
+.dchips button{flex:none;font:inherit;font-size:14px;line-height:1.25;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:6px 10px;min-height:44px;cursor:pointer;text-align:center}
+.dchips button small{display:block;font-size:12px;color:var(--soft)}
+.dchips button[aria-current=true]{background:var(--hero);border-color:var(--hero);color:var(--heroInk)}
+.dchips button[aria-current=true] small{color:var(--heroInk);opacity:.8}
+.swipe{max-width:900px;margin:6px auto 0;font-size:13px;color:var(--soft);text-align:center}
+.day header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.day .dn{font-weight:900;color:var(--heroInk);background:var(--hero);border-radius:12px;padding:4px 10px;font-size:15px;white-space:nowrap}
+.day .dt{color:var(--soft);font-size:14px;white-space:nowrap}
+.day input.title{font:inherit;font-size:18px;font-weight:700;flex:1 1 200px;border:1px solid transparent;border-radius:10px;padding:6px 8px;background:transparent;color:var(--ink);min-height:44px}
+.day input.title:hover,.day input.title:focus{border-color:var(--line);background:var(--bg)}
+.slot{display:grid;grid-template-columns:76px 1fr 44px;gap:8px;align-items:start;border-top:1px dashed var(--line);padding:8px 0}
+.slot:first-of-type{border-top:0}
+.slot input,.slot textarea{font:inherit;font-size:16px;border:1px solid transparent;border-radius:10px;padding:8px;background:transparent;color:var(--ink);width:100%;min-height:44px}
+.slot textarea{resize:none;overflow:hidden;line-height:1.5}
+.slot input:hover,.slot textarea:hover,.slot input:focus,.slot textarea:focus{border-color:var(--line);background:var(--bg)}
+.slot input{font-weight:700;color:var(--teal)}
+.slot .del{border:0;background:transparent;color:var(--soft);font-size:20px;border-radius:10px;min-height:44px;cursor:pointer}
+.slot .del:hover{color:var(--coral)}
+.day .add{margin-top:6px}
+.leg{padding:0 0 8px 84px}
+.leg a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px dashed var(--teal);border-radius:999px;font-size:14px;color:var(--teal);text-decoration:none;font-weight:700}
+.leg a small{font-weight:400;color:var(--soft)}
+@media(max-width:520px){.leg{padding-left:0}}
+.plantools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:900px;margin:16px auto 0}
+.plantools .save{margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top"><div class="theme" role="group" aria-label="背景深淺">
+    <button id="t-auto" data-m="auto">跟隨系統</button><button id="t-light" data-m="light">淺色</button><button id="t-dark" data-m="dark">深色</button>
+  </div></div>
+  <div class="wrap">
+    <h1>曼谷 8 天 7 夜</h1>
+    <p class="sub">2027 年 3 月 13 日到 20 日，8 人同行。白天約 35°C，很少下雨。</p>
+    <button class="btn mego" id="meGo" type="button">🔒 航班和個人資料</button>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="功能">
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-pack" aria-controls="p-pack" data-t="pack"><span class="i" aria-hidden="true">🧳</span><span class="l">行李</span></button>
+    <button role="tab" id="tab-fx" aria-controls="p-fx" data-t="fx"><span class="i" aria-hidden="true">💱</span><span class="l">換匯</span></button>
+    <button role="tab" id="tab-menu" aria-controls="p-menu" data-t="menu"><span class="i" aria-hidden="true">🌐</span><span class="l">翻譯</span></button>
+    <button role="tab" id="tab-word" aria-controls="p-word" data-t="word"><span class="i" aria-hidden="true">📖</span><span class="l">單字</span></button>
+    <button role="tab" id="tab-go" aria-controls="p-go" data-t="go"><span class="i" aria-hidden="true">🛕</span><span class="l">景點</span></button>
+    <button role="tab" id="tab-plan" aria-controls="p-plan" data-t="plan"><span class="i" aria-hidden="true">🗓️</span><span class="l">行程</span></button>
+    <button role="tab" id="tab-me" aria-controls="p-me" data-t="me"><span class="i" aria-hidden="true">👤</span><span class="l">我的</span></button>
+  </div>
+</nav>
+
+<main>
+<!-- 行李 -->
+<section class="band" role="tabpanel" id="p-pack" aria-labelledby="tab-pack">
+  <div class="prog"><div class="row"><span>打包進度</span><span><strong id="pct">0%</strong> <span id="cnt"></span></span></div><div class="bar"><i id="pbar"></i></div>
+    <p class="save" id="save">勾選會存在這台裝置。</p></div>
+  <div class="scroll" id="nav"></div>
+  <div class="lead" id="rules"><h2>出發前要知道的規定</h2><p>這幾條會影響你怎麼打包，尤其是行動電源和現金。</p></div>
+  <div class="rules" id="ruleList"></div>
+  <div class="tools">
+    <label><input type="checkbox" id="hide"> 只看還沒勾的</label>
+    <button class="btn warn" id="reset" type="button">全部清除</button>
+  </div>
+  <div class="grid" id="list"></div>
+  <div class="dont" id="dont"><h3>🚫 不要帶</h3><ul id="dontList"></ul></div>
+  <div class="srcs"><b>資料來源</b>（2026 年 12 月查詢）<ul id="src"></ul>
+    <p>星宇官網的行李頁無法讀取，行李額度來自第三方 2026 年 11 月的整理；托運 1 件還是 2 件要看訂位紀錄上的票種。</p></div>
+</section>
+
+<!-- 換匯 -->
+<section class="band" role="tabpanel" id="p-fx" aria-labelledby="tab-fx" hidden>
+  <div class="lead"><h2>在哪裡換泰銖最划算</h2><p>曼谷市區的民間換匯所通常比機場和銀行划算。每天匯率都會變，出門前點各家「看今天匯率」比較一下。</p></div>
+  <div class="alert"><b>匯率不是即時的</b><p>這個頁面沒辦法自動抓匯率。下面的參考價是 2026 年 12 月 13 日查到的，出發時一定不一樣，請以各家官網或櫃台牌價為準。</p></div>
+  <div class="card calc">
+    <h3>台幣換泰銖試算</h3>
+    <p class="note">「匯率」填牌價上新台幣（TWD）的「買入 Buying」價，也就是 1 台幣可換幾泰銖。</p>
+    <div class="ref" aria-label="參考匯率"><span>SuperRich 綠標 <b>1.02</b></span><span>VASU <b>1.01</b></span><span>X-ONE <b>1.005</b></span><span style="background:transparent;color:var(--soft)">2026/12/13 官網</span></div>
+    <div class="row">
+      <div class="field"><label for="fxRate">匯率</label><input id="fxRate" type="number" inputmode="decimal" step="0.001" min="0" value="1.02"></div>
+      <div class="field"><label for="fxTwd">換多少台幣</label><input id="fxTwd" type="number" inputmode="numeric" min="0" step="1000" value="20000"></div>
+      <div class="field"><label for="fxThb">或：想要的泰銖</label><input id="fxThb" type="number" inputmode="numeric" min="0" step="1000" placeholder="20000"></div>
+    </div>
+    <p class="big" id="fxOut"></p>
+  </div>
+  <div class="card" style="max-width:1180px;margin:16px auto 0"><h3>🗺️ 換匯所在哪裡</h3>
+    <p class="note">這個頁面不能直接嵌入 Google 地圖，按下面的按鈕會在 Google 地圖開啟。每間換匯所的地址也都可以點，直接開導航。</p>
+    <div class="links" id="mapAll"></div></div>
+  <div class="cols" id="shops"></div>
+  <div class="cols">
+    <div class="card"><h3>💡 換匯小提醒</h3><ul style="margin:8px 0 0;padding-left:20px">
+      <li>帶<b>護照正本</b>，多數換匯所會登記證件。</li>
+      <li>鈔票要新、不要有摺痕或破損，舊鈔可能不收或匯率較差。</li>
+      <li>大面額鈔票匯率通常比較好。</li>
+      <li>入境可能被抽查每人 2 萬泰銖現金，可以在台灣先換一部分，其餘到曼谷市區換。</li>
+      <li>機場入境大廳的銀行匯率差，要在機場換就到 B 樓機場快線旁的 SuperRich 橘標。</li>
+      <li>泰銖回台灣再換回台幣很虧，最後一兩天盡量花完。</li>
+    </ul></div>
+  </div>
+  <div class="srcs"><b>資料來源</b>（2026 年 12 月 13 日查詢）<ul id="srcFx"></ul>
+    <p>標「第三方」的營業時間來自 2026 年的整理文章，官網沒寫；假日可能調整，出發前再看一次。</p></div>
+</section>
+
+<!-- 菜單 -->
+<section class="band" role="tabpanel" id="p-menu" aria-labelledby="tab-menu" hidden>
+  <div class="lead"><h2>即時翻譯</h2><p>拍照翻譯菜單和招牌，或用說的，中文和泰文互翻。</p></div>
+  <div class="card ai" style="max-width:1180px;margin:16px auto 0">
+    <h3>🎤 口說翻譯</h3>
+    <div id="vOff"><p class="note">這個功能要在 Claude 裡打開這個頁面並登入才能用。</p></div>
+    <div id="vOn" hidden>
+      <p class="note" id="vHint">按一個按鈕開始說話，說完再按一次，就會自動翻譯。翻成泰文時會放大並念出來，可以直接給對方看或聽。</p>
+      <div class="mic" id="mic">
+        <button type="button" id="micZh" aria-pressed="false">🎤 我說中文<small>翻成泰文給對方</small></button>
+        <button type="button" id="micTh" aria-pressed="false">🎤 對方說泰文<small>翻成中文給我看</small></button>
+      </div>
+      <p class="heard" id="heard" aria-live="polite"></p>
+      <p class="note" id="vType" style="margin-top:12px">也可以直接打字（手機鍵盤上的麥克風也能用）：</p>
+      <textarea id="vText" placeholder="例如：請問這附近有藥局嗎？ 或 ร้านขายยาอยู่ที่ไหน"></textarea>
+      <div class="acts">
+        <button class="btn pri" type="button" id="vZh">中文 → 泰文</button>
+        <button class="btn" type="button" id="vTh">泰文 → 中文</button>
+        <span class="note" id="vMsg" role="status"></span>
+      </div>
+      <div class="vres" id="vRes" hidden aria-live="polite">
+        <p class="big" id="vBig"></p><p class="sub" id="vSub"></p>
+        <div class="acts" id="vActs" hidden><button class="btn pri" type="button" id="vShow">🔊 放大念給對方聽</button></div>
+      </div>
+      <p class="note">翻譯是 Claude 做的，重要的事（過敏、藥、金額、地址）請再跟對方確認一次。</p>
+    </div>
+  </div>
+  <div class="card ai" style="max-width:1180px;margin:16px auto 0">
+    <h3>📷 拍照翻譯</h3>
+    <div id="aiOff"><p class="note">這個功能要在 Claude 裡打開這個頁面並登入才能用。現在可以先用「單字」頁籤的點餐小抄和泰國菜對照表。</p></div>
+    <div id="aiOn" hidden>
+      <p class="note" id="aiHint">拍菜單、招牌、告示或包裝，或把泰文、英文貼在下面，按「翻譯」。菜單會一道一道列出辣度和要注意的食材。第一次使用會先問你是否同意。</p>
+      <div class="acts">
+        <label class="btn pick" id="pickWrap">📷 拍照或選照片<input type="file" id="pick" accept="image/*" capture="environment"></label>
+        <button class="btn" type="button" id="clearImg" hidden>拿掉照片</button>
+      </div>
+      <div class="preview" id="preview" hidden><img id="previewImg" alt="要翻譯的照片"><span class="note">已選好照片</span></div>
+      <p class="note" style="margin-top:12px">或貼上文字（泰文或英文都可以）：</p>
+      <textarea id="menuText" placeholder="例如：ผัดกะเพราหมู 60 บาท"></textarea>
+      <div class="acts">
+        <button class="btn pri" type="button" id="go">翻譯</button>
+        <button class="btn" type="button" id="stop" hidden>停止</button>
+        <span class="note" id="aiMsg" role="status"></span>
+      </div>
+      <div class="out" id="out" hidden aria-live="polite"></div>
+      <p class="note">翻譯是 Claude 依照片判斷的，辣度和食材以店家為準；過敏或不吃牛肉，點餐時再用「單字」頁籤的句子跟店員確認。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 單字 -->
+<section class="band" role="tabpanel" id="p-word" aria-labelledby="tab-word" hidden>
+  <div class="lead"><h2>常用單字</h2><p>先選情境，點一句會念出泰文並放大，可以直接把手機拿給對方看。</p></div>
+  <div class="scene" id="scene" role="group" aria-label="選情境">
+    <button type="button" data-s="food">🍜 點餐</button><button type="button" data-s="spa">💆 按摩</button><button type="button" data-s="shop">🛍️ 購物</button><button type="button" data-s="way">📍 問路</button>
+  </div>
+  <div class="card" style="max-width:1180px;margin:16px auto 0">
+    <h3 id="phrT">🗣️ 點餐小抄</h3>
+    <p class="note">注音是近似發音，泰語有聲調，聽一次再跟著念比較準。</p>
+    <div class="phr" id="phr"></div>
+  </div>
+  <div class="card" id="dishCard" style="max-width:1180px;margin:16px auto 0">
+    <h3>🍛 常見泰國菜對照</h3>
+    <p class="note">🌶 越多越辣。「注意」欄列出常見的牛肉、花生、海鮮、生食。</p>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>中文</th><th>泰文</th><th>辣度</th><th>注意</th></tr></thead><tbody id="dish"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 景點 -->
+<section class="band" role="tabpanel" id="p-go" aria-labelledby="tab-go" hidden>
+  <div class="lead"><h2>曼谷主要景點</h2><p>時間和門票是 2026 年 12 月查到的外國人價格，到時候可能調整。點景點的泰文名稱可以放大給司機看。</p></div>
+  <p class="clock" id="clock"></p>
+  <div class="cols" id="places"></div>
+  <div class="cols">
+    <div class="card"><h3>🚕 交通小提醒</h3><ul style="margin:8px 0 0;padding-left:20px">
+      <li>8 個人用 Grab 要叫 2 台車，或選大車；去水上市場、大城這類遠的地方，包 1 台 10 人座車比較省事。</li>
+      <li>計程車上車先說「請跳表」，嘟嘟車要先講好價錢。</li>
+      <li>大皇宮、臥佛寺、鄭王廟在河邊，可以搭昭披耶河的船，比塞車快。</li>
+      <li>中午 12 點到 3 點最熱，長輩安排回飯店休息或待在有冷氣的地方。</li>
+    </ul></div>
+    <div class="card"><h3>🗣️ 交通用語</h3><div class="phr" id="phrGo"></div></div>
+  </div>
+  <div class="srcs"><b>資料來源</b>（2026 年 12 月 13 日查詢）<ul id="srcGo"></ul></div>
+</section>
+
+<!-- 行程 -->
+<section class="band" role="tabpanel" id="p-plan" aria-labelledby="tab-plan" hidden>
+  <div class="lead"><h2>每日行程</h2><p>先放了一個適合長輩步調的建議版本，每一格都可以直接點進去改，也可以新增或刪除。</p></div>
+  <div class="plantools">
+    <button class="btn warn" type="button" id="planReset">恢復建議版本</button>
+    <p class="save" id="planSave">修改會存在這台裝置。</p>
+  </div>
+  <div class="dnav"><button class="btn arrow" type="button" id="dPrev" aria-label="前一天">‹</button><div class="dchips" id="dchips" role="group" aria-label="選擇哪一天"></div><button class="btn arrow" type="button" id="dNext" aria-label="後一天">›</button></div>
+  <div class="days" id="days" aria-label="每日行程，左右滑動換一天"></div>
+  <p class="swipe">左右滑動或按上面的日期換一天</p>
+</section>
+<!-- 個人資料 -->
+<section class="band" role="tabpanel" id="p-me" aria-labelledby="tab-me" hidden>
+  <div class="lead"><h2>我的個人資料</h2><p>航班、住宿、票券都可以放，也能存圖片。只有你和你分享的 Google 帳號看得到，其他頁籤不登入也能用。</p></div>
+  <div class="me">
+    <p class="card" id="meMsg" role="status"></p>
+    <div class="card" id="meOut" hidden>
+      <h3>登入後才看得到</h3>
+      <p>用 Google 帳號登入，就能存自己的資料，也能看到別人分享給你的。</p>
+      <p id="meInApp" hidden>你現在是在 App 裡面打開的，Google 不讓這種畫面登入。請改用 Safari 或 Chrome 打開。<br><a id="meExt" href="#">用瀏覽器打開</a></p>
+      <div class="mebtns"><button class="btn pri" id="meIn" type="button">用 Google 帳號登入</button></div>
+    </div>
+    <div class="card" id="meAcct" hidden>
+      <div class="mebar"><span>登入中：<b id="meEmail"></b></span><button class="btn" id="meBye" type="button">登出</button></div>
+      <p class="note" id="meLockTxt"></p>
+      <div class="mebtns"><button class="btn pri" id="meUnlock" type="button">用 Face ID 打開</button><button class="btn" id="meLockOn" type="button">開啟 Face ID 鎖</button><button class="btn" id="meLockNow" type="button">現在鎖起來</button><button class="btn" id="meLockOff" type="button">關掉 Face ID 鎖</button></div>
+    </div>
+    <input id="mePick" type="file" accept="image/*" multiple hidden aria-label="選擇圖片">
+    <div id="meOpen" class="melist" hidden>
+      <div><h3>我上傳的</h3><div class="melist" id="meMine"></div><div class="mebtns"><button class="btn pri" id="meAdd" type="button">新增一筆</button></div><p class="note">圖片照原畫質保存，每張最大 13.5 MB、每筆最多 5 張。照片裡的拍攝地點也會一起存，分享的人看得到。</p></div>
+      <form class="card" id="meForm" hidden autocomplete="off">
+        <h3 id="meFormT">新增一筆</h3>
+        <label>種類<select id="f-kind"><option value="flight">航班</option><option value="stay">住宿</option><option value="ticket">票券</option><option value="other">其他</option></select></label>
+        <label>名稱<input id="f-title" maxlength="100" required placeholder="例如 去程"></label>
+        <label>日期<input id="f-date" type="date"></label>
+        <label data-fl>班機號碼<input id="f-no" maxlength="100" autocapitalize="characters"></label>
+        <label data-fl class="half">從哪裡<input id="f-from" maxlength="100"></label>
+        <label data-fl class="half">起飛時間<input id="f-dep" type="time"></label>
+        <label data-fl class="half">到哪裡<input id="f-to" maxlength="100"></label>
+        <label data-fl class="half">抵達時間<input id="f-arr" type="time"></label>
+        <label>備註<textarea id="f-note" rows="3" maxlength="2000"></textarea></label>
+        <p class="note">管理這個網頁資料庫的人在後台看得到內容，圖片也一樣，請不要放護照、信用卡或密碼。</p>
+        <div class="mebtns"><button class="btn pri" type="submit">儲存</button><button class="btn" id="meCancel" type="button">取消</button></div>
+      </form>
+      <form class="card" id="meShare" hidden autocomplete="off">
+        <h3 id="meShareT">分享</h3>
+        <ul class="mewho" id="meWho"></ul>
+        <label>對方的 Google 帳號<input id="s-email" type="email" maxlength="100" required placeholder="name@gmail.com"></label>
+        <p class="note">對方用這個帳號登入本頁就看得到，只能看、不能改，也不能再分享。分享到同一筆的人會看到彼此的帳號。</p>
+        <div class="mebtns"><button class="btn pri" type="submit">分享</button><button class="btn" id="meShareX" type="button">完成</button></div>
+      </form>
+      <div><h3>別人分享給我的</h3><div class="melist" id="meTheirs"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="overlay" id="ov" hidden role="dialog" aria-modal="true" aria-label="放大給店員看">
+  <div class="bigth" id="ovTh" lang="th"></div>
+  <div class="zy" id="ovZy"></div>
+  <div class="zh" id="ovZh"></div>
+  <p class="hint" id="ovHint" role="status"></p>
+  <div class="acts"><button class="btn" type="button" id="ovSay">🔊 再聽一次</button><button class="btn pri" type="button" id="ovClose">關閉</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const root=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- theme ---------- */
+const TK="bkk-theme-v1";
+let hostTheme=root.getAttribute("data-theme"),mine=false,mode="auto";
+try{mode=localStorage.getItem(TK)||"auto"}catch(e){}
+const applyTheme=()=>{mine=true;if(mode==="auto"){hostTheme?root.setAttribute("data-theme",hostTheme):root.removeAttribute("data-theme")}else root.setAttribute("data-theme",mode);mine=false;
+ document.querySelectorAll(".theme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode))};
+new MutationObserver(()=>{if(mine)return;const v=root.getAttribute("data-theme");if(mode==="auto"){hostTheme=v}else if(v!==mode){hostTheme=v;applyTheme()}}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+document.querySelectorAll(".theme button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;try{localStorage.setItem(TK,mode)}catch(e){}applyTheme()}));
+applyTheme();
+
+/* ---------- tabs ---------- */
+const TABS=["pack","fx","menu","word","go","plan","me"],TABK="bkk-tab-v1";
+const showTab=(t,focus)=>{TABS.forEach(x=>{const on=x===t;$("tab-"+x).setAttribute("aria-selected",on);$("tab-"+x).tabIndex=on?0:-1;$("p-"+x).hidden=!on});
+ store.set(TABK,t);if(focus)$("tab-"+t).focus();if(t==="plan")window.__onPlan?.();
+ const bar=document.querySelector(".tabbar");if(bar.getBoundingClientRect().top<=0)window.scrollTo({top:bar.offsetTop,behavior:"auto"})};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)showTab(b.dataset.t)});
+$("tabs").addEventListener("keydown",e=>{const i=TABS.indexOf(document.activeElement?.dataset?.t);if(i<0)return;let n=null;
+ if(e.key==="ArrowRight")n=(i+1)%TABS.length;else if(e.key==="ArrowLeft")n=(i+TABS.length-1)%TABS.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=TABS.length-1;if(n!=null){e.preventDefault();showTab(TABS[n],true)}});
+let startTab=store.get(TABK,"pack");if(!TABS.includes(startTab))startTab="pack";
+showTab(startTab);
+
+/* ---------- big text overlay ---------- */
+let lastFocus=null;
+/* Thai speech: device Thai voice first, then Claude voice, else a hint */
+let thVoice=null,tts=null,curTh="";
+const SS="speechSynthesis" in window?window.speechSynthesis:null;
+const findVoice=()=>{try{thVoice=(SS.getVoices()||[]).find(v=>/^th/i.test(v.lang))||null}catch(e){}};
+if(SS){findVoice();try{SS.addEventListener("voiceschanged",findVoice)}catch(e){}}
+Promise.resolve(window.claude?.use?.("tts")).then(t=>{tts=t||null}).catch(()=>{});
+const NOVOICE="這台裝置沒有泰語語音，聽不到聲音的話，直接把畫面給店員看就好。";
+const say=th=>{const text=th.replace(/\s*\/\s*/g," ");$("ovHint").textContent="";
+ if(SS&&thVoice){try{SS.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=thVoice;u.lang=thVoice.lang;u.rate=.85;u.onerror=()=>{$("ovHint").textContent=NOVOICE};SS.speak(u);return}catch(e){}}
+ if(tts){tts.speak(text,{language:"th",rate:.85}).catch(err=>{const c=err&&err.code;if(c==="not_granted")tts=null;if(c!=="viewer_stopped"&&c!=="busy")$("ovHint").textContent=c==="rate_limited"?"念太多次了，稍等一下再按。":NOVOICE});return}
+ if(SS){try{SS.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="th-TH";u.rate=.85;u.onerror=()=>{$("ovHint").textContent=NOVOICE};SS.speak(u);$("ovHint").textContent="如果沒有聲音，表示這台裝置沒有泰語語音，直接給店員看畫面就好。";return}catch(e){}}
+ $("ovHint").textContent=NOVOICE};
+const stopSay=()=>{try{SS&&SS.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}};
+const big=(th,zh,zy,speak)=>{lastFocus=document.activeElement;curTh=th;$("ovTh").textContent=th;$("ovZh").textContent=zh;$("ovZy").textContent=zy||"";$("ovZy").hidden=!zy;$("ovSay").hidden=!speak;$("ovHint").textContent="";$("ov").hidden=false;$("ovClose").focus();if(speak)say(th)};
+const closeBig=()=>{stopSay();$("ov").hidden=true;lastFocus?.focus?.()};
+$("ovSay").addEventListener("click",()=>say(curTh));
+$("ovClose").addEventListener("click",closeBig);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeBig()});
+const phrHtml=list=>list.map((p,i)=>`<button type="button" data-i="${i}"><span class="zh">${p[0]}</span><span class="th" lang="th">${p[1]}</span><span class="zy">${p[3]}</span><span class="ro">${p[2]}</span></button>`).join("");
+const wirePhr=(el,list)=>{el.innerHTML=phrHtml(list);el.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const p=list[+b.dataset.i];big(p[1],p[0],p[3],true)})};
+
+/* ================= 行李 ================= */
+const S=[
+{id:"doc",ic:"🛂",t:"證件與錢",items:["護照（效期到 2027 年 9 月 20 日以後）","護照影本或手機照片，和正本分開放","泰國入境卡 TDAC（抵達前 3 天內填好，截圖存手機）","回程電子機票截圖","住宿確認單（截圖或紙本）","泰銖現金每人 2 萬以上（入境可能被查）","小額泰銖零錢（小費、攤販、廁所）","信用卡 2 張，分開放","旅遊平安險、不便險資料","健保卡（回台就醫用）","全員護照影本、緊急聯絡資料一份（全團共用）","公費零錢包（小費、交通，全團共用）"]},
+{id:"carry",ic:"🎒",t:"隨身行李（帶上飛機）",n:"每人 1 件 7 公斤加 1 件小包。行動電源和當天要吃的藥一定放這裡。",items:["手機、充電線","行動電源最多 2 顆（標示 Wh，20,000mAh 以下）","耳機","眼鏡、老花眼鏡","每日用藥（至少 3 天份，其餘放托運）","英文藥單或處方影本","液體夾鏈袋（乾洗手、護唇膏、保養品小瓶）","薄外套（機上和室內冷氣很冷）","一套換洗衣物（防托運行李延誤）","口罩","面紙、濕紙巾","小零食","原子筆"]},
+{id:"cloth",ic:"🧳",t:"托運行李：衣物",n:"以 8 天、可在飯店洗小件衣物來算。進寺廟和大皇宮要遮肩、穿長褲或長裙，進殿要脫鞋。",items:["透氣短袖上衣 5 到 6 件","有袖、可遮肩的上衣 1 到 2 件（參觀寺廟用）","長褲或過膝長裙 2 件（寺廟、大皇宮用，不要破洞或緊身）","短褲或輕薄褲 2 件","內衣褲、襪子 8 套","睡衣 1 套","輕薄外套或披肩 1 件（商場、捷運冷氣強）","好走的鞋 1 雙（已穿慣的）","好穿脫的涼鞋或拖鞋 1 雙（寺廟脫鞋方便）","帽子或陽傘","太陽眼鏡","洗衣袋、髒衣袋","摺疊購物袋（回程裝伴手禮）","輕便雨衣或雨傘","塑膠袋、夾鏈袋","手提行李秤（回程秤 23 公斤，全團帶 1 到 2 個）"]},
+{id:"wash",ic:"🧴",t:"盥洗與健康",items:["牙刷、牙膏（環保旅館可能不提供）","洗髮精、沐浴乳旅行瓶","洗面乳、保養品","防曬乳 SPF50（大罐放托運）","防蚊液","止汗劑或爽身粉","刮鬍刀","個人常備藥：腸胃藥、止瀉藥、感冒藥、止痛退燒藥、暈車藥","電解質粉或口服電解質","OK 繃、蚊蟲咬傷藥膏","個人慢性病藥（帶滿 8 天再多 3 天份）","生理用品","急救包（全團帶 1 組）"]},
+{id:"elec",ic:"🔌",t:"電子用品",n:"泰國電壓 230V，出發前看一下每個充電器上是否標示 100–240V。",items:["手機充電器（確認標示 100–240V）","萬國轉接頭 1 個（大多插座可直插，備用）","多孔 USB 充電器（每房 1 個）","網卡或 eSIM（每人一張，或 Wi-Fi 分享器）","相機、記憶卡、相機充電器","延長線（有過載保護，全團帶 1 到 2 條）"]},
+{id:"opt",ic:"🏝️",t:"選配：海邊、泳池、水上市場",n:"行程確定後再勾。",items:["泳衣、泳鏡（飯店泳池或海邊）","防水手機袋","快乾毛巾","防曬袖套、帽子（水上市場日照強）","零錢（水上市場船家、攤販多收現金）","防蚊液（水邊蚊子多）"]}
+];
+const R=[
+["托運行李","經濟艙每件上限 23 公斤，依票種 1 件或 2 件；建議三邊和 158 公分以內。","29 吋箱常見約 162 公分，出發前量一下；空箱約 5 公斤。"],
+["隨身行李","1 件 7 公斤（56×36×23 公分），加 1 件個人物品（40×30×10 公分）。","背包或小登機箱都可以。"],
+["行動電源","每人最多 2 顆，只能手提；機上不能使用或充電，不能放頭頂置物櫃。","2027 年起據報導每顆限 100Wh 以下，帶 20,000mAh 以下最安心。"],
+["液體","每瓶 100 毫升以內，全部裝進 1 公升透明夾鏈袋。","大罐保養品、防曬放托運。"],
+["入境泰國","台灣護照免簽 30 天；護照效期 6 個月以上；要有回程機票和住宿資料。","每人現金 2 萬泰銖（一家 4 萬），信用卡不算。"],
+["泰國入境卡","抵達前 3 天內上官網 tdac.immigration.go.th 免費填寫。","小心收費的假網站。"],
+["藥品","個人用藥最多 30 天份；身心科類藥品要帶醫師證明；保健食品每人最多 15 項。","慢性病藥帶醫院英文藥單。"],
+["電子菸、香菸","電子菸在泰國違法，可能被罰款或逮捕；香菸免稅上限 200 支。","電子菸完全不要帶。"],
+["插座","230V／50Hz，大多數插座可直接插台灣扁腳插頭。","只標 110V 的吹風機、電棒不要帶。"],
+["大皇宮服裝","不可穿無袖、短版或透明上衣、短褲、破洞或緊身褲、迷你裙。","每人準備一套遮肩長褲或長裙。"]
+];
+const D=["電子菸、加熱菸和菸油：泰國違法","超過 200 支香菸","超過 2 顆行動電源，或放進托運的行動電源","外殼看不到 Wh 的行動電源","大麻、含大麻成分的食品","只標 110V 的電器","超過 30 天份的個人藥品","回台灣時：肉製品（肉乾、香腸、含肉泡麵等），台灣禁止從非洲豬瘟疫區帶入"];
+const SRC=[["外交部領事事務局：泰國入境規定","https://www.boca.gov.tw/sp-foof-countrycp-01-24-dec45-1.html"],["泰國政府：數位入境卡 TDAC","https://www.thailand.go.th/guide-book-detail/thailand-digital-arrival-card--tdac---2-2"],["星宇航空：行動電源攜帶規定公告","https://latestnews.starlux-airlines.com/en-TH/about-us/travel-advisories/advisories/latest-news/safety-regulations"],["聯合報：民航局行動電源新制","https://udn.com/news/story/7266/9428049"],["watabi：星宇經濟艙行李額度（第三方）","https://watabi.org/articles/starlux-airlines-review"],["泰國 FDA：旅客攜帶藥品與保健食品","https://en.fda.moph.go.th/import-inspection-service/bringing-of-health-products-02"],["泰國駐倫敦大使館：現金攜帶規定","https://london.thaiembassy.org/en/publicservice/84708-bringing-currency-in-and-out-of-thailand"],["泰國觀光局：電子菸違法","https://www.tatnews.org/2017/09/electronic-cigarettes-are-illegal-in-thailand/"],["大皇宮官網：參觀須知","https://royalgrandpalace.th/en/visit/practical-information"],["WorldStandards：泰國插座與電壓","https://www.worldstandards.eu/electricity/plug-voltage-by-country/thailand/"],["Weather and Climate：曼谷 3 月氣候","https://weather-and-climate.com/Bangkok-March-averages"]];
+const srcHtml=a=>a.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join("");
+
+const KEY="bkk-pack-v1";
+let done=store.get(KEY,{})||{};
+let db=null,uid=null;
+const total=S.reduce((a,s)=>a+s.items.length,0);
+$("nav").innerHTML='<a href="#rules">📌 規定</a>'+S.map(s=>`<a href="#${s.id}">${s.ic} ${s.t.replace(/（.*）/,"")}<span id="nv-${s.id}"></span></a>`).join("")+'<a href="#dont">🚫 不要帶</a>';
+$("ruleList").innerHTML=R.map(r=>`<div class="rule"><b>${r[0]}</b><p>${r[1]}</p><p>${r[2]}</p></div>`).join("");
+$("list").innerHTML=S.map(s=>`<article class="pcard" id="${s.id}"><header><h3>${s.ic} ${s.t}</h3><span class="count" id="c-${s.id}"></span></header>${s.n?`<p class="note">${s.n}</p>`:""}<div class="mini"><i id="m-${s.id}"></i></div><ul class="items">${s.items.map((it,i)=>`<li id="li-${s.id}-${i+1}"><label><input type="checkbox" id="${s.id}-${i+1}"><span>${it}</span></label></li>`).join("")}</ul></article>`).join("");
+$("dontList").innerHTML=D.map(d=>`<li>${d}</li>`).join("");
+$("src").innerHTML=srcHtml(SRC);
+$("nav").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();$(a.getAttribute("href").slice(1))?.scrollIntoView({behavior:"smooth",block:"start"})});
+
+const update=()=>{let n=0;for(const s of S){let k=0;s.items.forEach((_,i)=>{const id=s.id+"-"+(i+1),on=!!done[id];const el=$(id);if(el.checked!==on)el.checked=on;$("li-"+id).classList.toggle("on",on);if(on)k++});n+=k;
+ $("c-"+s.id).textContent=`${k} / ${s.items.length}`;$("m-"+s.id).style.width=(k/s.items.length*100)+"%";$("nv-"+s.id).textContent=` ${k}/${s.items.length}`;$(s.id).classList.toggle("done",k===s.items.length)}
+ const p=Math.round(n/total*100);$("pct").textContent=p+"%";$("cnt").textContent=`${n} / ${total} 項`;$("pbar").style.width=p+"%"};
+const saveLocal=()=>store.set(KEY,done);
+const col=()=>db.collection("data/users/"+uid);
+$("list").addEventListener("change",e=>{const el=e.target;if(!el.matches("input[type=checkbox]"))return;const id=el.id;if(el.checked)done[id]=true;else delete done[id];saveLocal();update();
+ if(db&&uid){const d=col().doc(id);(el.checked?d.set({on:true}):d.delete()).catch(()=>{})}});
+$("hide").addEventListener("change",e=>document.body.classList.toggle("hideDone",e.target.checked));
+let armed=0;
+$("reset").addEventListener("click",()=>{const b=$("reset");if(!armed){armed=1;b.textContent="再按一次確認清除";setTimeout(()=>{armed=0;b.textContent="全部清除"},4000);return}
+ armed=0;b.textContent="全部清除";const ids=Object.keys(done);done={};saveLocal();update();if(db&&uid)ids.forEach(id=>col().doc(id).delete().catch(()=>{}))});
+update();
+
+/* ================= 換匯 ================= */
+const gmap=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const SHOPS=[
+{q:"SuperRich Thailand Ratchadamri Bangkok",n:"SuperRich 綠標（SuperRich Thailand）",d:"老牌，匯率常是市區最好的幾家之一，新台幣有牌價。",a:"45 Rajdamri 1, Rajdamri Rd., Lumpini, Pathumwan（水門市場附近）",go:"BTS Chit Lom 站，走路約 10 分鐘",h:"週一到五 9:00–18:00，週六日 9:30–17:00（第三方）",twd:true,l:[["看今天匯率","https://www.superrichthailand.com/exchange-rate"]]},
+{q:"SuperRich 1965 Silom Plaza 491 Silom Road Bangkok",n:"SuperRich 1965 橘標",d:"分店最多，捷運站、百貨和機場都有；可以和綠標的 App 比價。",a:"總店：491/5-491/7 Silom Rd., Bang Rak（Silom Plaza）",go:"BTS Chong Nonsi 站，走路約 5 分鐘",h:"總店週一到五 9:00–20:00，週日 9:00–18:00（第三方，週六到現場確認）",twd:null,l:[["官網","https://www.superrich1965.com/cn/"]]},
+{q:"Vasu Exchange 133 Sukhumvit Soi 7/1 Bangkok",n:"VASU Exchange",d:"老字號，部分幣別比 SuperRich 好；在 Nana 站出口旁。",a:"133-133/1 Sukhumvit Rd. Soi 7/1",go:"BTS Nana 站 1 號出口",h:"週一到五 9:00–18:00，週六和國定假日 9:00–17:00，週日休息（官網）",twd:true,l:[["看今天匯率","https://www.vasuexchange.co.th"]]},
+{q:"X-ONE Currency 149/7 Surawong Road Bangkok",n:"X-ONE Currency",d:"營業到晚上，全年無休，晚上要換錢可以來這裡。",a:"149/7 Surawong Rd., Bang Rak",go:"BTS Sala Daeng 站，走路約 11 分鐘",h:"週一到五 8:30–21:00，週六日 8:30–20:30（第三方）",twd:true,l:[["看今天匯率","https://www.x-one.co.th"]]},
+{q:"Siam Exchange 422 Phayathai Road Bangkok",n:"Siam Exchange",d:"排隊通常比較少；一定要帶護照，舊鈔或有污損的鈔票不收。",a:"422/1-5 Phayathai Rd., Pathumwan",go:"BTS National Stadium 站 3 號出口，走路約 5 分鐘",h:"週一到五 9:30–18:00，週六日 9:30–16:00（第三方）",twd:true,twdNote:"可換新台幣（第三方）",l:[]},
+{q:"SuperRich 1965 Suvarnabhumi Airport",n:"機場：SuperRich 橘標（蘇凡納布 B 樓）",d:"一下飛機想先換一點，就到這裡；入境大廳的銀行匯率差很多。",a:"入境大廳往下兩層 B 樓，機場快線（Airport Rail Link）車站左邊",go:"出關後搭電梯到 B 樓",h:"每天 5:30–23:30（第三方，2025 年 10 月）",twd:null,l:[]}
+];
+$("shops").innerHTML=SHOPS.map(s=>`<article class="card"><h3>${s.n}</h3><p class="note">${s.d}</p>
+ <dl class="kv"><dt>地址</dt><dd><a class="maplink" href="${gmap(s.q)}" target="_blank" rel="noopener">${s.a}</a></dd><dt>怎麼去</dt><dd>${s.go}</dd><dt>營業</dt><dd>${s.h}</dd></dl>
+ <span class="tag ${s.twd?"ok":""}">${s.twd?(s.twdNote||"✓ 官網有新台幣牌價"):"新台幣牌價：到現場或 App 確認"}</span><span class="tag">要帶護照正本</span>
+ ${s.l.length?`<div class="links">${s.l.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("")}</div>`:""}</article>`).join("");
+{const city=SHOPS.filter(x=>!x.n.startsWith("機場"));const wp=city.slice(1,-1).map(x=>x.q).join("|");
+ const all="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(city[0].q)+"&destination="+encodeURIComponent(city[city.length-1].q)+"&waypoints="+encodeURIComponent(wp);
+ $("mapAll").innerHTML=`<a href="${all}" target="_blank" rel="noopener">在 Google 地圖看市區 ${city.length} 間的位置 ↗</a>`+city.map(x=>`<a href="${gmap(x.q)}" target="_blank" rel="noopener">${x.n.replace(/（.*）/,"")} ↗</a>`).join("")}
+$("srcFx").innerHTML=srcHtml([["SuperRich Thailand 官網匯率","https://www.superrichthailand.com/exchange-rate"],["VASU Exchange 官網","https://www.vasuexchange.co.th"],["X-ONE Currency 官網","https://www.x-one.co.th"],["Funliday：2026 曼谷換錢攻略（第三方）","https://www.funliday.com/posts/?p=140508"],["Thaiest：蘇凡納布機場 SuperRich（第三方）","https://thaiest.com/en/blog/super-rich-suvarnabhumi-airport-exchange-rates"]]);
+const FXK="bkk-fx-v1";
+const fxSaved=store.get(FXK,null);if(fxSaved){if(fxSaved.r)$("fxRate").value=fxSaved.r;if(fxSaved.t!=null)$("fxTwd").value=fxSaved.t}
+const fmt=n=>Math.round(n).toLocaleString("zh-TW");
+let fxMode="twd";
+const fx=()=>{const r=parseFloat($("fxRate").value);const out=$("fxOut");if(!(r>0)){out.textContent="請先填匯率";return}
+ if(fxMode==="thb"){const b=parseFloat($("fxThb").value);out.textContent=b>0?`要 ${fmt(b)} 泰銖，大約準備 ${fmt(Math.ceil(b/r))} 台幣`:""}
+ else{const t=parseFloat($("fxTwd").value);out.textContent=t>0?`${fmt(t)} 台幣 ≈ ${fmt(t*r)} 泰銖`:""}
+ store.set(FXK,{r:$("fxRate").value,t:$("fxTwd").value})};
+const sz=el=>{el.style.width=`calc(${Math.max(String(el.value||el.placeholder).length,4)+1}ch + 22px)`};
+["fxRate","fxTwd","fxThb"].forEach(id=>{const el=$(id);sz(el);el.addEventListener("input",()=>sz(el))});
+$("fxRate").addEventListener("input",fx);
+$("fxTwd").addEventListener("input",()=>{fxMode="twd";$("fxThb").value="";sz($("fxThb"));fx()});
+$("fxThb").addEventListener("input",()=>{fxMode="thb";fx()});
+fx();
+
+/* ================= 菜單 ================= */
+const PH=[
+["不要辣","ไม่เผ็ด","mai phet","ㄇㄞˋ ㄆㄝˋ"],["小辣就好","เผ็ดน้อย","phet noi","ㄆㄝˋ ㄋㄛㄧˊ"],["不要香菜","ไม่ใส่ผักชี","mai sai phak chi","ㄇㄞˋ ㄙㄞˋ ㄆㄚˋ ㄑㄧ"],["我不吃牛肉","ไม่กินเนื้อวัว","mai kin nuea wua","ㄇㄞˋ ㄍㄧㄣ ㄋㄨㄜˊ ㄨㄚ"],
+["我對花生過敏","แพ้ถั่วลิสง","phae thua lisong","ㄆㄝˊ ㄊㄨㄚˋ ㄌㄧˊ ㄙㄨㄥˇ"],["我對海鮮過敏","แพ้อาหารทะเล","phae ahan thale","ㄆㄝˊ ㄚ ㄏㄢˇ ㄊㄚˊ ㄌㄟ"],["我吃素","กินเจ","kin je","ㄍㄧㄣ ㄐㄟ"],["少甜","หวานน้อย","wan noi","ㄨㄢˇ ㄋㄛㄧˊ"],
+["不要冰塊","ไม่ใส่น้ำแข็ง","mai sai nam khaeng","ㄇㄞˋ ㄙㄞˋ ㄋㄢˊ ㄎㄝㄥˇ"],["我要這個","เอาอันนี้","ao an ni","ㄠ ㄢ ㄋㄧˊ"],["請給我英文菜單","ขอเมนูภาษาอังกฤษ","kho menu phasa angkrit","ㄎㄛˇ ㄇㄟ ㄋㄨ ㄆㄚ ㄙㄚˇ ㄤ ㄍㄧˋ"],["我們 8 位","แปดคน","paet khon","ㄅㄝˋ ㄎㄨㄣ"],
+["請給我白開水","ขอน้ำเปล่า","kho nam plao","ㄎㄛˇ ㄋㄢˊ ㄅㄌㄠˋ"],["多少錢？","เท่าไหร่","thao rai","ㄊㄠˋ ㄌㄞˋ"],["買單","เก็บเงินด้วย","kep ngoen duai","ㄍㄝˋ ㄣ ㄉㄨㄞˋ"],["外帶","ใส่ถุงกลับบ้าน","sai thung klap ban","ㄙㄞˋ ㄊㄨㄥˇ ㄍㄌㄚˋ ㄅㄢˋ"],
+["很好吃","อร่อยมาก","aroi mak","ㄚ ㄌㄛㄧˋ ㄇㄚˋ"],["謝謝","ขอบคุณครับ / ค่ะ","khop khun khrap（男）/ kha（女）","ㄎㄛˋ ㄎㄨㄣ ㄎㄚˊ（男）／ㄎㄚˋ（女）"]
+];
+const SPA=[
+["我要泰式按摩","ขอนวดแผนไทย","kho nuat phaen thai","ㄎㄛˇ ㄋㄨㄚˋ ㄆㄝㄣˇ ㄊㄞ"],["我要腳底按摩","ขอนวดเท้า","kho nuat thao","ㄎㄛˇ ㄋㄨㄚˋ ㄊㄠˊ"],["一小時多少錢？","ชั่วโมงละเท่าไหร่","chua mong la thao rai","ㄑㄨㄚˋ ㄇㄨㄥ ㄌㄚˊ ㄊㄠˋ ㄌㄞˋ"],["兩個小時","สองชั่วโมง","song chua mong","ㄙㄨㄥˇ ㄑㄨㄚˋ ㄇㄨㄥ"],
+["我們 8 個人，有位子嗎？","แปดคน มีที่ว่างไหม","paet khon mi thi wang mai","ㄅㄝˋ ㄎㄨㄣ ㄇㄧ ㄊㄧˋ ㄨㄤˋ ㄇㄞˇ"],["輕一點","เบาๆ หน่อย","bao bao noi","ㄅㄠ ㄅㄠ ㄋㄛㄧˋ"],["大力一點","แรงๆ หน่อย","raeng raeng noi","ㄌㄝㄥ ㄌㄝㄥ ㄋㄛㄧˋ"],["會痛","เจ็บ","jep","ㄐㄝˋ"],
+["這裡不要按","ตรงนี้ไม่ต้องนวด","trong ni mai tong nuat","ㄉㄨㄥ ㄋㄧˊ ㄇㄞˋ ㄉㄨㄥˋ ㄋㄨㄚˋ"],["長輩年紀大，請輕一點","ท่านอายุมากแล้ว ขอเบาๆ นะ","than ayu mak laeo kho bao bao na","ㄊㄢˋ ㄚ ㄧㄡˊ ㄇㄚˋ ㄌㄧㄠˊ ㄎㄛˇ ㄅㄠ ㄅㄠ ㄋㄚˊ"],["不要用油","ไม่เอาน้ำมัน","mai ao nam man","ㄇㄞˋ ㄠ ㄋㄢˊ ㄇㄢ"],["很舒服","สบายมาก","sabai mak","ㄙㄚ ㄅㄞ ㄇㄚˋ"]
+];
+const SHOP=[
+["這個多少錢？","อันนี้เท่าไหร่","an ni thao rai","ㄢ ㄋㄧˊ ㄊㄠˋ ㄌㄞˋ"],["太貴了","แพงไป","phaeng pai","ㄆㄝㄥ ㄅㄞ"],["可以便宜一點嗎？","ลดหน่อยได้ไหม","lot noi dai mai","ㄌㄛˊ ㄋㄛㄧˋ ㄉㄞˋ ㄇㄞˇ"],["買兩個，算便宜一點","ซื้อสองอัน ลดได้ไหม","sue song an lot dai mai","ㄙㄨˊ ㄙㄨㄥˇ ㄢ ㄌㄛˊ ㄉㄞˋ ㄇㄞˇ"],
+["我要這個","เอาอันนี้","ao an ni","ㄠ ㄢ ㄋㄧˊ"],["我只是看看","ดูเฉยๆ","du choei choei","ㄉㄨ ㄑㄜㄧˇ ㄑㄜㄧˇ"],["有大一點的嗎？","มีไซส์ใหญ่กว่านี้ไหม","mi sai yai kwa ni mai","ㄇㄧ ㄙㄞ ㄧㄞˋ ㄍㄨㄚˋ ㄋㄧˊ ㄇㄞˇ"],["有別的顏色嗎？","มีสีอื่นไหม","mi si uen mai","ㄇㄧ ㄙㄧˇ ㄜㄣˋ ㄇㄞˇ"],
+["可以試穿嗎？","ลองได้ไหม","long dai mai","ㄌㄨㄥ ㄉㄞˋ ㄇㄞˇ"],["可以刷卡嗎？","จ่ายบัตรได้ไหม","jai bat dai mai","ㄐㄞˋ ㄅㄚˋ ㄉㄞˋ ㄇㄞˇ"],["請給我袋子","ขอถุงหน่อย","kho thung noi","ㄎㄛˇ ㄊㄨㄥˇ ㄋㄛㄧˋ"],["謝謝","ขอบคุณครับ / ค่ะ","khop khun khrap（男）/ kha（女）","ㄎㄛˋ ㄎㄨㄣ ㄎㄚˊ（男）／ㄎㄚˋ（女）"]
+];
+const WAY=[
+["我要去這裡","ไปที่นี่","pai thi ni","ㄅㄞ ㄊㄧˋ ㄋㄧˋ"],["怎麼去？","ไปยังไง","pai yang ngai","ㄅㄞ ㄧㄤ ㄤㄞ"],["走路會很遠嗎？","เดินไปไกลไหม","doen pai klai mai","ㄉㄜㄣ ㄅㄞ ㄍㄌㄞ ㄇㄞˇ"],["請在地圖上指給我看","ช่วยชี้ในแผนที่ให้หน่อย","chuai chi nai phaen thi hai noi","ㄑㄨㄞˋ ㄑㄧˊ ㄋㄞ ㄆㄝㄣˇ ㄊㄧˋ ㄏㄞˋ ㄋㄛㄧˋ"],
+["廁所在哪裡？","ห้องน้ำอยู่ที่ไหน","hong nam yu thi nai","ㄏㄨㄥˋ ㄋㄢˊ ㄧㄡˋ ㄊㄧˋ ㄋㄞˇ"],["捷運站在哪裡？","สถานีรถไฟฟ้าอยู่ที่ไหน","sathani rot fai fa yu thi nai","ㄙㄚ ㄊㄚˇ ㄋㄧ ㄌㄛˊ ㄈㄞ ㄈㄚˊ ㄧㄡˋ ㄊㄧˋ ㄋㄞˇ"],["碼頭在哪裡？","ท่าเรืออยู่ที่ไหน","tha ruea yu thi nai","ㄊㄚˋ ㄌㄨㄜ ㄧㄡˋ ㄊㄧˋ ㄋㄞˇ"],["7-Eleven 在哪裡？","เซเว่นอยู่ที่ไหน","sewen yu thi nai","ㄙㄟ ㄨㄣˋ ㄧㄡˋ ㄊㄧˋ ㄋㄞˇ"],
+["附近有藥局嗎？","แถวนี้มีร้านขายยาไหม","thaeo ni mi ran khai ya mai","ㄊㄝㄠˇ ㄋㄧˊ ㄇㄧ ㄌㄢˊ ㄎㄞˇ ㄧㄚ ㄇㄞˇ"],["直走","ตรงไป","trong pai","ㄉㄨㄥ ㄅㄞ"],["左轉","เลี้ยวซ้าย","liao sai","ㄌㄧㄠˊ ㄙㄞˊ"],["右轉","เลี้ยวขวา","liao khwa","ㄌㄧㄠˊ ㄎㄨㄚˇ"]
+];
+const SCN={food:["🗣️ 點餐小抄",PH],spa:["🗣️ 按摩用語",SPA],shop:["🗣️ 購物殺價",SHOP],way:["🗣️ 問路和找地點",WAY]},SCK="bkk-scene-v1";
+let scene=store.get(SCK,"food");if(!SCN[scene])scene="food";
+const showScene=k=>{scene=k;store.set(SCK,k);$("phrT").textContent=SCN[k][0];$("phr").innerHTML=phrHtml(SCN[k][1]);$("dishCard").hidden=k!=="food";
+ $("scene").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===k))};
+$("scene").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)showScene(b.dataset.s)});
+$("phr").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const p=SCN[scene][1][+b.dataset.i];big(p[1],p[0],p[3],true)});
+showScene(scene);
+const DISH=[
+["冬蔭功（酸辣蝦湯）","ต้มยำกุ้ง","Tom Yum Goong",2,"有蝦"],["椰汁雞湯","ต้มข่าไก่","Tom Kha Gai",1,"椰奶南薑，較溫和"],
+["泰式炒河粉","ผัดไทย","Pad Thai",0,"常附花生粉，可能有蝦"],["醬油炒寬粉","ผัดซีอิ๊ว","Pad See Ew",0,"甜醬油，不辣"],
+["打拋豬飯","ข้าวกะเพราหมู","Khao Kaprao Moo",3,"九層塔辣炒，可加煎蛋 ไข่ดาว"],["綠咖哩雞","แกงเขียวหวานไก่","Gaeng Khiao Wan Gai",2,"椰奶咖哩"],
+["瑪莎曼咖哩","แกงมัสมั่น","Massaman",1,"常用牛肉，有花生"],["青木瓜沙拉","ส้มตำ","Som Tam",3,"有花生；ส้มตำปู 有生醃蟹"],
+["泰式炒飯","ข้าวผัด","Khao Pad",0,""],["海南雞飯","ข้าวมันไก่","Khao Man Gai",0,""],
+["炒空心菜","ผักบุ้งไฟแดง","Pak Boong Fai Daeng",1,""],["檸檬蒸鱸魚","ปลากะพงนึ่งมะนาว","Pla Kapong Nueng Manao",2,"酸辣"],
+["咖哩炒蟹","ปูผัดผงกะหรี่","Pu Pad Pong Kari",0,"蛋汁咖哩，不辣"],["泰式煎蛋","ไข่เจียว","Khai Jiao",0,""],
+["涼拌冬粉","ยำวุ้นเส้น","Yum Woon Sen",3,"常有蝦和豬絞肉"],["船麵","ก๋วยเตี๋ยวเรือ","Kuay Teow Reua",2,"豬或牛肉，湯可能加豬血"],
+["烤豬肉串","หมูปิ้ง","Moo Ping",0,""],["生蝦沙拉","กุ้งแช่น้ำปลา","Kung Chae Nam Pla",3,"生食，長輩和腸胃敏感的人避開"],
+["芒果糯米飯","ข้าวเหนียวมะม่วง","Khao Niao Mamuang",0,"甜點"],["泰式奶茶","ชาเย็น","Cha Yen",0,"很甜，可說 หวานน้อย 少甜"],
+["椰子水","น้ำมะพร้าว","Nam Maphrao",0,""]
+];
+$("dish").innerHTML=DISH.map(d=>`<tr><td><b>${d[0]}</b><span class="ro">${d[2]}</span></td><td class="th" lang="th">${d[1]}</td><td class="chili" aria-label="辣度 ${d[3]}">${d[3]?"🌶".repeat(d[3]):"不辣"}</td><td class="n">${d[4]}</td></tr>`).join("");
+
+let sample=null,imgBlob=null,ctrl=null;
+const shrink=file=>new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error("no blob")),"image/jpeg",.85)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"))};im.src=url});
+$("pick").addEventListener("change",async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;$("aiMsg").textContent="處理照片中…";
+ try{imgBlob=await shrink(f);$("previewImg").src=URL.createObjectURL(imgBlob);$("preview").hidden=false;$("clearImg").hidden=false;$("aiMsg").textContent=""}catch(err){$("aiMsg").textContent="這張照片讀不到，換一張試試。"}});
+$("clearImg").addEventListener("click",()=>{imgBlob=null;$("preview").hidden=true;$("clearImg").hidden=true});
+const PROMPT=`你是曼谷旅遊的翻譯助理，翻給 8 位台灣旅客看，其中 4 位是 70 歲左右的長輩。
+如果內容是菜單，把它翻成繁體中文，每道菜寫一行，格式：
+中文菜名（菜單原文）｜價格（菜單有寫才寫）｜一句話說主要食材和做法｜辣度：不辣、小辣、辣或很辣｜注意：有牛肉、花生、海鮮、生食、內臟或血就寫出來，沒有就寫「無」
+看不清楚的字寫「看不清楚」，不要猜。只輸出清單，不要用 Markdown 符號或表格。
+最後另起一行寫：辣度與食材以店家為準，過敏或不吃牛肉請再跟店員確認。
+如果不是菜單（招牌、告示、包裝、說明、收據等），就把上面的文字逐段翻成繁體中文，最後用一句話說這是什麼、要注意什麼。`;
+$("go").addEventListener("click",async()=>{if(!sample)return;const text=$("menuText").value.trim();if(!imgBlob&&!text){$("aiMsg").textContent="先拍照或貼上文字。";return}
+ ctrl=new AbortController();$("go").disabled=true;$("stop").hidden=false;$("aiMsg").textContent="翻譯中…";$("out").hidden=false;$("out").textContent="";
+ const input=PROMPT+(text?"\n\n要翻譯的文字：\n"+text:"\n\n要翻譯的內容在附上的照片裡。");
+ try{const opts={signal:ctrl.signal,cache:false,onText:({text})=>{$("out").textContent=text}};if(imgBlob)opts.images=[imgBlob];const r=await sample(input,opts);
+  $("out").textContent=r.text||"沒有翻譯結果，換一張清楚一點的照片再試。";$("aiMsg").textContent=r.truncated?"內容太長，只翻了前面一部分，可以分段拍。":""}
+ catch(err){const c=err&&err.code;
+  if(c==="not_granted"){$("aiOn").hidden=true;$("aiOff").hidden=false}
+  else if(c==="rate_limited")$("aiMsg").textContent="用得太頻繁了，等一兩分鐘再按。";
+  else if(ctrl.signal.aborted)$("aiMsg").textContent="已停止。";
+  else $("aiMsg").textContent="這次沒有翻譯成功，可以再按一次。";
+  if(err&&err.text)$("out").textContent=err.text}
+ finally{$("go").disabled=false;$("stop").hidden=true;ctrl=null}});
+$("stop").addEventListener("click",()=>ctrl?.abort());
+/* ---------- 口說翻譯 ---------- */
+const VZ=`你是曼谷旅遊的口譯員。把下面這句中文翻成自然、有禮貌的泰文，讓泰國店員、司機或路人聽得懂。
+只輸出三行，不要其他文字：
+TH: 泰文（說話的人有男有女，句尾不要加 ครับ 或 ค่ะ）
+RO: 泰文的羅馬拼音
+ZH: 把你的泰文再翻回中文，讓說話的人確認意思`;
+const VT=`你是曼谷旅遊的口譯員。下面是泰國人說的話（語音辨識可能有錯字），翻成繁體中文給台灣旅客看。
+只輸出兩行，不要其他文字：
+ZH: 中文翻譯
+NOTE: 如果有聽不清楚、意思不確定，或提到金額、時間、地點，用一句話提醒；沒有就寫「無」`;
+let vCtrl=null,vLast=null;
+const pick=(t,k)=>{const m=t.match(new RegExp("^\\s*"+k+"\\s*[:：]\\s*(.*)$","mi"));return m?m[1].trim():""};
+const vTranslate=async(dir,text)=>{text=(text||"").trim();if(!text){$("vMsg").textContent="先說一句話或打字。";return}
+ if(!sample){$("vMsg").textContent="這裡不能翻譯，要在 Claude 裡打開這個頁面。";return}
+ vCtrl?.abort();vCtrl=new AbortController();const my=vCtrl;$("vMsg").textContent="翻譯中…";$("vZh").disabled=$("vTh").disabled=true;
+ try{const r=await sample((dir==="zh"?VZ:VT)+"\n\n"+text,{signal:my.signal,cache:false,modelTier:"quick"});const t=r.text||"";$("vRes").hidden=false;
+  if(dir==="zh"){const th=pick(t,"TH")||t.trim(),ro=pick(t,"RO"),back=pick(t,"ZH");vLast={th,zh:back||text,ro};$("vBig").lang="th";$("vBig").textContent=th;$("vSub").textContent=(ro?ro+"\n":"")+"意思："+(back||text);$("vActs").hidden=false;big(th,back||text,ro,true)}
+  else{const zh=pick(t,"ZH")||t.trim(),note=pick(t,"NOTE");vLast=null;$("vBig").lang="zh-Hant";$("vBig").textContent=zh;$("vSub").textContent="對方說："+text+(note&&note!=="無"?"\n⚠️ "+note:"");$("vActs").hidden=true}
+  $("vSub").style.whiteSpace="pre-wrap";$("vMsg").textContent=""}
+ catch(err){const c=err&&err.code;if(my.signal.aborted)return;
+  $("vMsg").textContent=c==="rate_limited"?"用得太頻繁了，等一兩分鐘再試。":c==="not_granted"?"你沒有同意讓這個頁面使用 Claude，所以不能翻譯。":"這次沒有翻譯成功，可以再試一次。"}
+ finally{if(vCtrl===my){vCtrl=null;$("vZh").disabled=$("vTh").disabled=false}}};
+$("vZh").addEventListener("click",()=>vTranslate("zh",$("vText").value));
+$("vTh").addEventListener("click",()=>vTranslate("th",$("vText").value));
+$("vShow").addEventListener("click",()=>{if(vLast)big(vLast.th,vLast.zh,vLast.ro,true)});
+/* dictation: the platform's speech-to-text, Chromium and the desktop app only */
+let dict=null,dDir=null,dText="",thOk=true;
+const micBtn=d=>$(d==="zh"?"micZh":"micTh");
+const micReset=()=>{["micZh","micTh"].forEach(id=>$(id).setAttribute("aria-pressed","false"));$("micZh").firstChild.textContent="🎤 我說中文";$("micTh").firstChild.textContent="🎤 對方說泰文"};
+const micEnd=reason=>{const dir=dDir;dDir=null;micReset();const text=dText.trim();
+ if(reason==="unavailable"&&dir==="th"&&!text){thOk=false;$("micTh").hidden=true;$("mic").style.gridTemplateColumns="1fr";$("heard").textContent="這裡聽不懂泰文語音，可以請對方用手機鍵盤的泰文語音輸入，或打字貼在下面。";return}
+ if(reason==="unavailable"&&!text){$("mic").hidden=true;$("heard").textContent="這個帳號或裝置不能用語音，請用打字。";return}
+ if(reason==="not_granted"){$("mic").hidden=true;$("heard").textContent="麥克風沒有開放，請用打字，或用手機鍵盤上的麥克風。";return}
+ if(reason==="rate_limited"){$("heard").textContent="語音暫時忙碌，稍等一下再按。";return}
+ if(reason==="upstream_error"&&!text){$("heard").textContent="沒有聽到聲音，再按一次試試。";return}
+ if(text&&dir){$("vText").value=text;$("heard").textContent=(dir==="zh"?"你說：":"對方說：")+text;vTranslate(dir,text)}else if(dir)$("heard").textContent="沒有聽到內容，再按一次試試。"};
+const micGo=dir=>{if(!dict)return;
+ if(dDir){dict.stop().catch(()=>{});return}
+ dDir=dir;dText="";$("heard").textContent=dir==="zh"?"聽你說中文中…說完再按一次":"請對方說泰文…說完再按一次";
+ micBtn(dir).setAttribute("aria-pressed","true");micBtn(dir).firstChild.textContent="⏹ 說完了";
+ const p=dir==="th"?dict.start({language:"th"}):dict.start();p.catch(e=>{if(dDir===dir)micEnd(e&&e.code)})};
+$("micZh").addEventListener("click",()=>micGo("zh"));$("micTh").addEventListener("click",()=>micGo("th"));
+const vReady=()=>{$("vOff").hidden=true;$("vOn").hidden=false};
+Promise.resolve(window.claude?.use?.("sample")).then(s=>{if(s)vReady()}).catch(()=>{});
+$("mic").hidden=true;
+Promise.resolve(window.claude?.use?.("dictation")).then(d=>{if(!d){$("heard").textContent="";$("vType").textContent="這個裝置不能直接用語音（Claude 手機 App 和 Safari 不支援），請用手機鍵盤上的麥克風說話，或直接打字：";return}
+ dict=d;$("mic").hidden=false;
+ d.onPartial(({text})=>{if(dDir&&text)$("heard").textContent=(dDir==="zh"?"你說：":"對方說：")+dText+text});
+ d.onFinal(({text})=>{if(!dDir)return;dText+=dText?text:text.replace(/^\s+/,"");$("heard").textContent=(dDir==="zh"?"你說：":"對方說：")+dText});
+ d.onState(({state,reason})=>{if(state==="idle"&&dDir)micEnd(reason)})}).catch(()=>{});
+Promise.resolve(window.claude?.use?.("sample")).then(async s=>{if(!s)return;sample=s;let img=false;try{img=!!(await s.limits?.())?.images}catch(e){}
+ $("aiOff").hidden=true;$("aiOn").hidden=false;if(!img){$("pickWrap").hidden=true;$("aiHint").textContent="把泰文或英文貼在下面，按「翻譯」。這裡暫時不能傳照片。第一次使用會先問你是否同意。"}}).catch(()=>{});
+
+/* ================= 景點 ================= */
+const PL=[
+{n:"大皇宮、玉佛寺",g:"Grand Palace Bangkok",k:"river",via:"搭昭披耶河橘旗船到 Tha Chang（N9）碼頭",o:["08:30","15:30"],e:"Grand Palace / Wat Phra Kaew",th:"พระบรมมหาราชวัง",h:"每天 8:30 開門，售票到 15:30",f:"500 泰銖（含玉佛寺、詩麗吉王后紡織博物館）",s:"約 2–3 小時",go:"搭昭披耶河橘旗船到 Tha Chang（N9）碼頭；或 MRT Sanam Chai 站轉公車",dress:"不能穿無袖、短版或透明上衣、短褲、破洞或緊身褲、迷你裙",el:"8:30 一開門就去，11 點後人多又熱；整區幾乎都在戶外，帶傘和水。偶爾因王室活動不開放，前一天看官網公告。"},
+{n:"臥佛寺",g:"Wat Pho Bangkok",k:"river",via:"搭昭披耶河船到 Tha Tien（N8）碼頭",o:["08:00","19:30"],e:"Wat Pho",th:"วัดโพธิ์",h:"每天 8:00–19:30（官網）",f:"300 泰銖，身高 120 公分以下免費",s:"約 1–1.5 小時",go:"在大皇宮南邊，走路約 10 分鐘；船到 Tha Tien（N8）碼頭",dress:"不穿短褲，進殿脫鞋",el:"寺內有泰式按摩學校，逛完可以讓長輩按摩休息。"},
+{n:"鄭王廟",g:"Wat Arun Bangkok",k:"river",via:"搭船到 Tha Tien（N8），再搭渡船過河",o:["08:30","18:00"],e:"Wat Arun",th:"วัดอรุณ",h:"每天 8:30–18:00，最後售票 17:40",f:"200 泰銖",s:"約 1 小時",go:"從臥佛寺旁的 Tha Tien 碼頭搭渡船過河，幾分鐘就到",dress:"遮肩、遮膝，門口可租圍巾",el:"塔的階梯很陡，長輩在下層拍照就好；傍晚光線最好看。"},
+{n:"金山寺",g:"Wat Saket Golden Mount Bangkok",k:"car",o:["07:30","19:00"],e:"Wat Saket / Golden Mount",th:"วัดสระเกศ",h:"每天 7:30–19:00",f:"100 泰銖",s:"約 1 小時",go:"在舊城區，從大皇宮搭車約 10 分鐘",dress:"遮肩、長褲或長裙",el:"要爬約 300 多階，坡度緩、中途有休息處；傍晚上去看夕陽比較涼。"},
+{n:"金佛寺",g:"Wat Traimit Bangkok",k:"rail",via:"搭 MRT 到 Hua Lamphong 站，走路約 5 分鐘",o:["08:00","17:00"],e:"Wat Traimit",th:"วัดไตรมิตร",h:"每天 8:00–17:00，博物館週一休",f:"金佛 100 泰銖，博物館另收 100 泰銖",s:"約 45 分鐘",go:"MRT Hua Lamphong 站，走路約 5 分鐘；旁邊就是唐人街",dress:"遮肩、長褲或長裙",el:"有電梯上樓，適合長輩；看完直接去唐人街耀華力路吃飯。"},
+{n:"恰圖恰週末市集",g:"Chatuchak Weekend Market Bangkok",k:"rail",via:"搭 MRT 到 Chatuchak Park 站，或 BTS 到 Mo Chit 站",o:["08:00","18:00"],days:[0,6],e:"Chatuchak Weekend Market",th:"ตลาดนัดจตุจักร",h:"只有週六、週日，大約 8:00–18:00",f:"免費",s:"約 2–3 小時",go:"MRT Chatuchak Park 站，或 BTS Mo Chit 站走路約 5 分鐘",dress:"輕便好走的鞋",el:"非常大又熱，約好集合點；扒手多，包包背在前面。這趟只有 3 月 14 日（日）碰得到。"},
+{n:"丹能莎朵水上市場",g:"Damnoen Saduak Floating Market",k:"far",o:["07:00","13:00"],e:"Damnoen Saduak Floating Market",th:"ตลาดน้ำดำเนินสะดวก",h:"每天約 7:00–13:00，9 點前最熱鬧",f:"入場免費，長尾船約 150–300 泰銖（先講好價錢和人數）",s:"半天（單程車程約 1.5–2 小時）",go:"離曼谷約 100 公里，8 人建議包 1 台 10 人座車，可和美功鐵道市場排同一天",dress:"帽子、防曬",el:"上下船會晃，請船家扶；船上日曬強。"},
+{n:"美功鐵道市場",g:"Maeklong Railway Market",k:"far",o:["07:00","16:00"],e:"Maeklong Railway Market",th:"ตลาดร่มหุบ",h:"市場約 7:00–16:00；火車進站約 8:30、11:10、14:30、17:40，出站約 6:20、9:00、11:30、15:30",f:"免費",s:"約 1 小時",go:"和丹能莎朵水上市場同方向，車程約 30 分鐘",dress:"好走的鞋",el:"火車時刻是 2023 年的表，常會變動，出發前請司機或飯店再確認；火車來時站進店家騎樓。"},
+{n:"安帕瓦水上市場",g:"Amphawa Floating Market",k:"far",o:["14:00","21:00"],days:[5,6,0],e:"Amphawa Floating Market",th:"ตลาดน้ำอัมพวา",h:"週五到週日 14:00–21:00",f:"免費",s:"半天",go:"離曼谷約 1.5 小時車程，適合包車傍晚去",dress:"防蚊液",el:"這趟碰得到的是 3 月 13 日（六，剛到不適合）和 3 月 19 日（五）。"},
+{n:"金湯普森之家",g:"Jim Thompson House Bangkok",k:"rail",via:"搭 BTS 到 National Stadium 站，走路約 5 分鐘",o:["09:00","18:00"],e:"Jim Thompson House",th:"บ้านจิม ทอมป์สัน",h:"每天 9:00–18:00",f:"250 泰銖",s:"約 1 小時",go:"BTS National Stadium 站，走路約 5 分鐘；附近就是 Siam 商圈",dress:"進屋要脫鞋",el:"有冷氣、行程短，適合安排在熱的中午前。"},
+{n:"Asiatique 河濱夜市",g:"Asiatique The Riverfront Bangkok",k:"rail",via:"搭 BTS 到 Saphan Taksin 站，轉免費接駁船",o:["16:00",null],e:"Asiatique The Riverfront",th:"เอเชียทีค",h:"每天 16:00 開始，晚上 6 點後比較熱鬧",f:"免費",s:"約 2 小時",go:"BTS Saphan Taksin 站轉免費接駁船",dress:"輕便",el:"晚上比較涼，有摩天輪和餐廳，適合全家一起逛。"},
+{n:"ICONSIAM 暹羅天地",g:"ICONSIAM Bangkok",k:"rail",via:"搭 BTS 金線到 Charoen Nakhon 站，或 Saphan Taksin 站轉免費接駁船",e:"ICONSIAM",th:"ไอคอนสยาม",h:"商場時間到官網確認",f:"免費",s:"約 2–3 小時",go:"BTS Saphan Taksin 站轉免費接駁船，或 BTS 金線 Charoen Nakhon 站",dress:"商場冷氣強，帶薄外套",el:"一樓室內水上市場美食區有冷氣，長輩吃飯逛街都舒服。"}
+];
+$("places").innerHTML=PL.map((p,i)=>`<article class="card place"><h3>${p.n}<small>${p.e}</small></h3>
+ <dl class="kv"><dt>開放</dt><dd>${p.h}</dd><dt>門票</dt><dd>${p.f}</dd><dt>停留</dt><dd>${p.s}</dd><dt>怎麼去</dt><dd>${p.go}</dd><dt>服裝</dt><dd>${p.dress}</dd></dl>
+ <div class="how" id="how-${i}" aria-live="off"></div>
+ <p class="elder">👵 ${p.el}</p><button class="thname" type="button" data-i="${i}">🚕 給司機看：<span lang="th">${p.th}</span></button></article>`).join("");
+$("places").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const p=PL[+b.dataset.i];big(p.th,p.n,"",true)});
+/* best way to go, by Bangkok time right now */
+const WD=["週日","週一","週二","週三","週四","週五","週六"];
+const bkkNow=()=>{const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Bangkok",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const g=t=>parts.find(x=>x.type===t)?.value;
+ const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));const h=+g("hour")%24,m=+g("minute");return{d,h,m,t:h*60+m,label:`${WD[d]} ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`}};
+const mins=s=>{const[a,b]=s.split(":");return +a*60+ +b};
+const openState=(p,n)=>{if(!p.o)return null;if(p.days&&!p.days.includes(n.d))return{on:false,txt:"今天沒開"};const a=mins(p.o[0]),b=p.o[1]?mins(p.o[1]):24*60;
+ if(n.t<a)return{on:false,txt:`還沒開，${p.o[0]} 開門`};if(n.t>=b)return{on:false,txt:"今天已經關了"};return{on:true,txt:p.o[1]?`開放中，到 ${p.o[1]}`:"開放中"}};
+const CAR8="8 個人要叫 2 台 Grab，或選大車。";
+const bestWay=(p,n)=>{const t=n.t,wk=n.d>=1&&n.d<=5;
+ const rush=wk&&((t>=420&&t<570)||(t>=990&&t<1170)),hot=t>=660&&t<900,boat=t>=420&&t<1110,rail=t>=360&&t<1410;
+ const car=(best,why)=>({mode:"driving",best,why:why+" "+CAR8});
+ if(p.k==="far")return car("包車或叫大車","離市區遠，大家坐同一台車最省事、也不用轉車。");
+ if(!rail)return car("叫 Grab 或計程車","這個時間捷運和船都沒有開。");
+ if(rush){if(p.k==="rail")return{mode:"transit",best:p.via,why:"現在是上下班尖峰，路上很塞，捷運最準時。"};
+  if(p.k==="river"&&boat)return{mode:"transit",best:p.via,why:"尖峰時段塞車，走水路比較快。"};
+  return car("叫 Grab，多預留時間","尖峰時段會塞車，這裡附近沒有捷運站。")}
+ if(hot)return car("叫 Grab 直接到門口","中午最熱，讓長輩少走路、少在外面等車或等船。");
+ if(p.k==="rail")return{mode:"transit",best:p.via,why:"不塞車又有冷氣，出站走一小段就到。"};
+ if(p.k==="river"&&boat)return{mode:"transit",best:p.via,why:"沿河過去不塞車，坐船也能看河景。"};
+ if(p.k==="river")return car("叫 Grab 或計程車","傍晚以後船班變少或收班，搭車比較穩。");
+ return car("叫 Grab 或計程車","附近沒有捷運站，搭車最方便。")};
+const gdir=(p,mode)=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.g)+"&travelmode="+mode;
+const renderHow=()=>{const n=bkkNow();$("clock").textContent=`🕒 下面的建議依照現在曼谷時間（${n.label}）安排，每分鐘自動更新。`;
+ PL.forEach((p,i)=>{const w=bestWay(p,n),st=openState(p,n),el=$("how-"+i);
+  el.innerHTML=`<div class="now"><span>🚦 現在最適合怎麼去</span>${st?`<span class="st ${st.on?"":"off"}">${st.txt}</span>`:""}</div><p class="best">${w.best}</p><p class="why">${w.why}</p><a href="${gdir(p,w.mode)}" target="_blank" rel="noopener">🗺️ Google 地圖路線導覽 ↗</a>`})};
+renderHow();setInterval(()=>{if(!$("p-go").hidden)renderHow()},60000);
+$("tab-go").addEventListener("click",renderHow);
+wirePhr($("phrGo"),[["請跳表","เปิดมิเตอร์ด้วย","poet mitoe duai","ㄅㄜˋ ㄇㄧ ㄊㄜˇ ㄉㄨㄞˋ"],["我要去這裡","ไปที่นี่","pai thi ni","ㄅㄞ ㄊㄧˋ ㄋㄧˋ"],["停這裡","จอดตรงนี้","jot trong ni","ㄐㄛˋ ㄉㄨㄥ ㄋㄧˊ"],["廁所在哪裡？","ห้องน้ำอยู่ที่ไหน","hong nam yu thi nai","ㄏㄨㄥˋ ㄋㄢˊ ㄧㄡˋ ㄊㄧˋ ㄋㄞˇ"],["太貴了，算便宜一點","แพงไป ลดหน่อยได้ไหม","phaeng pai lot noi dai mai","ㄆㄝㄥ ㄅㄞ ㄌㄛˊ ㄋㄛㄧˋ ㄉㄞˋ ㄇㄞˇ"]]);
+$("srcGo").innerHTML=srcHtml([["大皇宮官網：參觀須知","https://royalgrandpalace.th/en/visit/practical-information"],["臥佛寺官網","https://watpho.com/en/contact/plan"],["Your Thai Guide：曼谷景點門票一覽（第三方，2026 年 5 月）","https://yourthaiguide.com/bangkok-big-list-of-entry-fees"],["AirAsia：曼谷水上市場指南（第三方，2026）","https://www.airasia.com/blog/thailand/bangkok/must-visit-floating-markets-bangkok/"],["Train36：美功鐵道市場火車時刻（第三方，2023 年時刻）","https://train36.com/bangkok-train-market.html"],["Thaizer：恰圖恰週末市集（第三方）","https://www.thaizer.com/chatuchak-weekend-market-bangkok/"]]);
+
+/* ================= 行程 ================= */
+const DATES=["3/13（六）","3/14（日）","3/15（一）","3/16（二）","3/17（三）","3/18（四）","3/19（五）","3/20（六）"];
+const DEF=[
+{title:"抵達曼谷",items:[["下午","抵達蘇凡納布機場，入境、領行李"],["入境後","B 樓 SuperRich 橘標換一點泰銖、買網卡"],["傍晚","搭車到飯店（8 人叫 2 台 Grab 或預約大車）"],["20:00","飯店附近吃晚餐，早點休息"]]},
+{title:"恰圖恰週末市集、ICONSIAM",items:[["08:30","早餐"],["09:00","恰圖恰週末市集（趁早去，中午前離開）"],["12:30","午餐"],["14:00","回飯店休息、泳池"],["17:30","ICONSIAM 逛街，河岸晚餐"]]},
+{title:"大皇宮、臥佛寺、鄭王廟",items:[["08:00","出發（穿遮肩上衣、長褲或長裙）"],["08:30","大皇宮、玉佛寺"],["11:30","午餐"],["13:00","臥佛寺，可做泰式按摩"],["15:30","渡船到鄭王廟"],["17:30","回飯店，晚餐"]]},
+{title:"水上市場、鐵道市場",items:[["06:30","包車出發"],["08:30","丹能莎朵水上市場，坐長尾船"],["11:00","美功鐵道市場，看火車進出（時刻出發前再確認）"],["13:00","午餐"],["16:00","回曼谷，飯店休息"]]},
+{title:"金佛寺、唐人街",items:[["09:30","金佛寺"],["11:00","唐人街耀華力路午餐"],["14:00","回飯店休息"],["17:00","金山寺看夕陽（約 300 多階，量力而為）"],["19:00","晚餐"]]},
+{title:"自由日（可改大城一日遊）",items:[["09:00","睡飽一點，飯店早餐"],["10:30","泰式按摩或 Spa"],["13:00","午餐"],["15:00","自由活動；想去大城可改成包車一日遊"]]},
+{title:"Siam 購物、Asiatique",items:[["09:30","金湯普森之家"],["11:30","Siam 商圈午餐、逛街買伴手禮"],["15:00","回飯店休息"],["18:00","Asiatique 河濱夜市晚餐"],["21:30","整理行李，秤重 23 公斤"]]},
+{title:"回台灣",items:[["早上","早餐、整理行李"],["上午","退房"],["退房後","出發去機場（約 1 小時），起飛前 3 小時到"],["下午","搭機回台灣（時間看上面鎖住的航班資料）"]]}
+];
+const PK="bkk-plan-v1";
+const defDay=i=>({title:DEF[i].title,items:DEF[i].items.map(x=>({t:x[0],x:x[1]})),ts:0});
+let plan=store.get(PK,{})||{};
+const dayOf=i=>plan["d"+(i+1)]||defDay(i);
+const planCol=()=>db.collection("data/users/"+uid+"/lists/plan");
+/* route button between two stops */
+const SPOT=[...PL.map(p=>({k:p.n.split(/[、 ]/).concat(p.n.includes("恰圖恰")?["恰圖恰"]:[],p.n.includes("美功")?["美功"]:[],p.n.includes("丹能莎朵")?["丹能莎朵"]:[],p.n.includes("安帕瓦")?["安帕瓦"]:[],p.n.includes("金湯普森")?["金湯普森"]:[]).filter(w=>w.length>1),n:p.n.split(/[、 ]/)[0],g:p.g,p})),
+ {k:["蘇凡納布","機場"],n:"蘇凡納布機場",g:"Suvarnabhumi Airport"},{k:["耀華力","唐人街"],n:"唐人街",g:"Yaowarat Road Bangkok"},{k:["Siam"],n:"Siam 商圈",g:"Siam Paragon Bangkok"},{k:["大城"],n:"大城",g:"Ayutthaya Historical Park"}];
+const spotOf=x=>{let best=null,at=1e9;for(const s of SPOT)for(const w of s.k){const j=x.indexOf(w);if(j>=0&&j<at){at=j;best=s}}return best};
+const updLegs=i=>{const el=$("day-"+i);if(!el)return;const sl=[...el.querySelectorAll(".slot")].map(s=>s.querySelector("textarea").value);const n=bkkNow();
+ el.querySelectorAll("a[data-leg]").forEach(a=>{const k=+a.dataset.leg,from=spotOf(sl[k]||""),to=spotOf(sl[k+1]||"");
+  const q=new URLSearchParams({api:"1"});if(from)q.set("origin",from.g);if(to)q.set("destination",to.g);
+  let tip="";if(to&&to.p){const w=bestWay(to.p,n);q.set("travelmode",w.mode);tip=w.mode==="transit"?"現在建議搭捷運或船":"現在建議叫車"}
+  a.href="https://www.google.com/maps/dir/?"+q;
+  a.textContent=to?`🧭 ${from?from.n:"從你現在的位置"} → ${to.n} 路線`:"🧭 規劃到下一站的路線";
+  if(tip){const s=document.createElement("small");s.textContent="（"+tip+"）";a.append(s)}
+  a.setAttribute("aria-label",to?`在 Google 地圖看到 ${to.n} 的路線`:"在 Google 地圖輸入下一站，查路線")})};
+const fit=ta=>{if(!ta.offsetParent)return;ta.style.height="auto";ta.style.height=ta.scrollHeight+"px"};
+const renderDay=i=>{const d=dayOf(i),el=$("day-"+i);
+ el.innerHTML=`<header><span class="dn">第 ${i+1} 天</span><span class="dt">${DATES[i]}</span><input class="title" aria-label="第 ${i+1} 天標題" data-f="title"></header>
+ <div class="slots">${d.items.map((_,k)=>`<div class="slot" data-k="${k}"><input aria-label="時間" data-f="t" maxlength="12"><textarea rows="1" aria-label="內容" data-f="x"></textarea><button class="del" type="button" aria-label="刪除這一項" data-del="${k}">✕</button></div>${k<d.items.length-1?`<div class="leg"><a data-leg="${k}" target="_blank" rel="noopener"></a></div>`:""}`).join("")}</div>
+ <button class="btn add" type="button" data-add="1">＋ 新增一項</button>`;
+ el.querySelector("input.title").value=d.title;
+ el.querySelectorAll(".slot").forEach(s=>{const it=d.items[+s.dataset.k];s.querySelector("input").value=it.t;const ta=s.querySelector("textarea");ta.value=it.x;requestAnimationFrame(()=>fit(ta))});updLegs(i)};
+const renderPlan=()=>{$("days").innerHTML=DATES.map((_,i)=>`<article class="card day" id="day-${i}" data-i="${i}" aria-label="第 ${i+1} 天"></article>`).join("");DATES.forEach((_,i)=>renderDay(i))};
+renderPlan();
+/* one day at a time, swipe or pick */
+const DK="bkk-day-v1";let cur=Math.min(7,Math.max(0,+store.get(DK,0)||0));
+$("dchips").innerHTML=DATES.map((d,i)=>`<button type="button" data-d="${i}">第 ${i+1} 天<small>${d.replace(/（.*）/,"")}</small></button>`).join("");
+const markDay=i=>{cur=i;store.set(DK,i);$("dchips").querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current",k===i));$("dPrev").disabled=i===0;$("dNext").disabled=i===7;
+ const c=$("dchips").querySelector(`[data-d="${i}"]`);const box=$("dchips");if(c)box.scrollTo({left:c.offsetLeft-box.offsetLeft-box.clientWidth/2+c.clientWidth/2,behavior:"smooth"})};
+const goDay=(i,smooth=true)=>{i=Math.max(0,Math.min(7,i));const el=$("day-"+i);$("days").scrollTo({left:el.offsetLeft,behavior:smooth?"smooth":"auto"});markDay(i)};
+let sraf=0;$("days").addEventListener("scroll",()=>{cancelAnimationFrame(sraf);sraf=requestAnimationFrame(()=>{const box=$("days");const w=box.clientWidth+16;if(!w)return;const i=Math.max(0,Math.min(7,Math.round(box.scrollLeft/w)));if(i!==cur)markDay(i)})},{passive:true});
+$("dchips").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b)goDay(+b.dataset.d)});
+$("dPrev").addEventListener("click",()=>goDay(cur-1));$("dNext").addEventListener("click",()=>goDay(cur+1));
+$("days").addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight"){e.preventDefault();goDay(cur+1)}else if(e.key==="ArrowLeft"){e.preventDefault();goDay(cur-1)}});
+markDay(cur);
+const showCur=()=>requestAnimationFrame(()=>goDay(cur,false));
+window.__onPlan=()=>{DATES.forEach((_,i)=>updLegs(i));$("days").querySelectorAll("textarea").forEach(fit);showCur()};if(!$("p-plan").hidden)window.__onPlan();
+window.addEventListener("resize",()=>{if(!$("p-plan").hidden)goDay(cur,false)});
+const timers={};
+const saveDay=(i,now)=>{const key="d"+(i+1);store.set(PK,plan);if(!(db&&uid))return;clearTimeout(timers[key]);
+ const go=()=>{const d=plan[key];(d?planCol().doc(key).set(d):planCol().doc(key).delete()).catch(()=>{})};if(now)go();else timers[key]=setTimeout(go,800)};
+const readDay=i=>{const el=$("day-"+i);return{title:el.querySelector("input.title").value,items:[...el.querySelectorAll(".slot")].map(s=>({t:s.querySelector("input").value,x:s.querySelector("textarea").value})),ts:Date.now()}};
+$("days").addEventListener("input",e=>{const day=e.target.closest(".day");if(!day)return;if(e.target.tagName==="TEXTAREA")fit(e.target);const i=+day.dataset.i;plan["d"+(i+1)]=readDay(i);saveDay(i);if(e.target.tagName==="TEXTAREA")updLegs(i)});
+$("days").addEventListener("click",e=>{const day=e.target.closest(".day");if(!day)return;const i=+day.dataset.i;
+ const del=e.target.closest("[data-del]");const add=e.target.closest("[data-add]");if(!del&&!add)return;
+ const d=readDay(i);if(del)d.items.splice(+del.dataset.del,1);else d.items.push({t:"",x:""});plan["d"+(i+1)]=d;renderDay(i);saveDay(i,true);
+ if(add){const s=$("day-"+i).querySelectorAll(".slot");s[s.length-1]?.querySelector("input")?.focus()}else $("day-"+i).querySelector("[data-add]").focus()});
+let pArmed=0;
+$("planReset").addEventListener("click",()=>{const b=$("planReset");if(!pArmed){pArmed=1;b.textContent="再按一次，8 天全部換回建議版本";setTimeout(()=>{pArmed=0;b.textContent="恢復建議版本"},4000);return}
+ pArmed=0;b.textContent="恢復建議版本";const keys=Object.keys(plan);plan={};store.set(PK,plan);renderPlan();goDay(cur,false);if(db&&uid)keys.forEach(k=>planCol().doc(k).delete().catch(()=>{}))});
+
+/* ---------- sync to the viewer's Claude account ---------- */
+Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]).then(async([d,u])=>{
+ if(!d||!u)return;let id=null;try{id=await u.id()}catch(e){}if(!id)return;db=d;uid=id;
+ const local={...done};
+ col().onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;const next={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.on)next[s.id]=true});
+  for(const k in local){if(!next[k]){next[k]=true;col().doc(k).set({on:true}).catch(()=>{})}}for(const k in local)delete local[k];
+  done=next;saveLocal();update();$("save").textContent="勾選會存在你的 Claude 帳號，換手機或電腦也看得到。"},()=>{});
+ /* plan: read once, newer side wins per day */
+ let settled=false;const tm=setTimeout(()=>{settled=true},10000);
+ try{const snap=await planCol().get();if(settled)return;clearTimeout(tm);
+  const remote={};snap.docs.forEach(s=>{const v=s.data();if(v&&Array.isArray(v.items))remote[s.id]={title:String(v.title||""),items:v.items.map(x=>({t:String(x&&x.t||""),x:String(x&&x.x||"")})),ts:+v.ts||0}});
+  const changed=[];
+  for(let i=0;i<8;i++){const k="d"+(i+1),l=plan[k],r=remote[k];
+   if(r&&(!l||r.ts>=l.ts)){if(!l||JSON.stringify(l)!==JSON.stringify(r)){plan[k]=r;changed.push(i)}}
+   else if(l&&(!r||l.ts>r.ts)){planCol().doc(k).set(l).catch(()=>{})}}
+  store.set(PK,plan);
+  const act=document.activeElement;
+  changed.forEach(i=>{if(!$("day-"+i).contains(act))renderDay(i)});
+  $("planSave").textContent="修改會存在你的 Claude 帳號，換手機或電腦也看得到。";
+ }catch(e){clearTimeout(tm)}
+}).catch(()=>{});
+}
+</script>
+<script>
+/* ---------- 個人資料區：Google 登入 + Firestore ----------
+   誰能看、誰能改由 firestore.rules 在伺服器上決定，這裡只負責畫面。
+   FB 是 Firebase 的網頁設定，本來就會公開；不要在這裡放服務帳戶金鑰或任何密碼。 */
+(()=>{
+const FB={apiKey:"AIzaSyAGhbuOVUQCUDhMv8pBouivxo5TsiSMUMI",authDomain:"travel-itinerary-ab1fe.firebaseapp.com",projectId:"travel-itinerary-ab1fe",storageBucket:"travel-itinerary-ab1fe.firebasestorage.app",messagingSenderId:"218688951075",appId:"1:218688951075:web:82ffe140decfb11462b296"};
+const SDK="https://www.gstatic.com/firebasejs/13.5.1/";
+const $=id=>document.getElementById(id),LK="bkk-me-lock-v1";
+const KIND={flight:"航班",stay:"住宿",ticket:"票券",other:"其他"},FIELDS=["title","date","no","from","dep","to","arr","note"];
+let A=null,F=null,auth=null,db=null,user=null,open=false,busy=false,stops=[],mine=[],theirs=[],editing=null,sharing=null;
+const PART=900000,PPARTS=20,PMAX=PART/4*3*PPARTS,PNUM=5;
+let pics=new Map(),shown=new Set(),pick=null,todo=null,turn=0,loading=new Set();
+const msg=t=>{$("meMsg").textContent=t||""};
+const h=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const mail=()=>(user?.email||"").toLowerCase();
+$("meGo").addEventListener("click",()=>{$("tab-me").click();$("p-me").scrollIntoView({block:"start"})});
+
+const why=e=>{const c=String(e&&e.code||"");
+ if(/popup-closed|cancelled-popup/.test(c))return "登入視窗關掉了，還沒登入。";
+ if(/popup-blocked/.test(c))return "瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。";
+ if(/unauthorized-domain/.test(c))return "這個網址還沒加進 Firebase 的授權網域。";
+ if(/operation-not-allowed|configuration-not-found/.test(c))return "Firebase 還沒開啟 Google 登入。";
+ if(/permission-denied/.test(c))return "沒有權限。資料可能已經取消分享，或是資料庫規則還沒發布。";
+ if(/resource-exhausted/.test(c))return "今天的免費用量用完了，明天會恢復。";
+ if(c==="img/bad")return "這個檔案不是圖片，或是這個瀏覽器打不開。請改用 JPG、PNG，或直接截圖。";
+ if(c==="img/big")return "這張圖片超過 13.5 MB，為了不降畫質所以沒有存。";
+ if(/network|unavailable/.test(c))return "連不上網路，請稍後再試。";
+ return "沒有成功，請再試一次。"+(c?"（"+c+"）":"")};
+const slow=p=>{const t=setTimeout(()=>msg("還在等網路，先別關掉這個頁面。"),8000);return p.finally(()=>clearTimeout(t))};
+
+/* ---- Face ID：這台裝置的畫面鎖 ---- */
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const locks=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch(e){return {}}};
+const lockId=()=>user?locks()[user.uid]||null:null;
+const setLock=id=>{const l=locks();if(id)l[user.uid]=id;else delete l[user.uid];localStorage.setItem(LK,JSON.stringify(l))};
+let canLock=false;
+Promise.resolve(window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.()).then(v=>{canLock=!!v;paint()}).catch(()=>{});
+const passed=c=>!!c&&!!(new Uint8Array(c.response.authenticatorData)[32]&4);
+const bio=async fn=>{if(busy)return false;busy=true;msg("");try{return await fn()}catch(e){msg(e&&e.name==="NotAllowedError"?"沒有通過驗證，或是取消了。":"這個瀏覽器不能用 Face ID，請用 iPhone 的 Safari 打開。");return false}finally{busy=false}};
+const makeLock=()=>bio(async()=>{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"曼谷旅行"},user:{id:new TextEncoder().encode(user.uid).slice(0,64),name:"曼谷旅行畫面鎖 "+mail(),displayName:"曼谷旅行畫面鎖"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});setLock(b64(c.rawId));return true});
+const askLock=()=>bio(async()=>{const ok=passed(await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:un(lockId())}],userVerification:"required",timeout:60000}}));if(!ok)msg("沒有通過驗證。");return ok});
+
+/* ---- 畫面 ---- */
+const card=(d,own)=>{const x=d.data,box=h("div","card");
+ if(x.kind==="flight"){const t=h("div","ticket");t.append(h("small","",[x.title,x.date].filter(Boolean).join("　")),h("b","",[[x.from,x.dep].filter(Boolean).join(" "),[x.to,x.arr].filter(Boolean).join(" ")].filter(Boolean).join(" → ")||"航班"),h("span","no",x.no||""));box.append(t)}
+ else box.append(h("p","note",[KIND[x.kind]||"其他",x.date].filter(Boolean).join("　")),h("h3","",x.title));
+ if(x.note)box.append(h("p","menote",x.note));
+ const ids=x.images||[],see=h("button","btn",shown.has(d.id)?"收起圖片":"看圖片（"+ids.length+"）");
+ see.type="button";see.setAttribute("aria-label",see.textContent+" "+x.title);see.setAttribute("aria-expanded",shown.has(d.id));
+ see.addEventListener("click",()=>{if(shown.has(d.id))shown.delete(d.id);else shown.add(d.id);lists()});
+ if(ids.length&&shown.has(d.id))box.append(gallery(d,ids,own));
+ if(!own){if(ids.length)box.append(see);box.append(h("p","note",x.ownerEmail+" 分享給你"));return box}
+ box.append(h("p","note",x.shared.length?"已分享給 "+x.shared.join("、"):"只有你看得到"));
+ const row=h("div","mebtns"),bt=(t,c,f)=>{const b=h("button","btn "+c,t);b.type="button";b.setAttribute("aria-label",t+" "+x.title);b.addEventListener("click",()=>f(b));row.append(b)};
+ if(ids.length)row.append(see);
+ bt("編輯","",()=>edit(d));bt("分享","",()=>share(d));
+ bt("加圖片","",()=>{if(ids.length>=PNUM){msg("一筆最多放 "+PNUM+" 張圖片。");return}pick=d.id;$("mePick").value="";$("mePick").click()});
+ let armed=false;bt("刪除","warn",async b=>{if(!armed){armed=true;b.textContent="再按一次就刪除";setTimeout(()=>{armed=false;b.textContent="刪除"},4000);return}
+  try{await slow(dropItem(d));if(editing===d.id)closeForm();if(sharing===d.id)closeShare();msg("刪除了。")}catch(e){msg(why(e))}});
+ box.append(row);return box};
+/* 圖片：保留原檔內容，不縮小、不降畫質。PNG 只做無損壓縮，變小才採用；其他格式原封不動。
+   內容轉成 base64，切段存在 items/{id}/images/{圖}/parts/{0,1,2…}，全部存完才把編號寫進那筆資料的 images。
+   按「看圖片」才下載，拼回來後核對 SHA-256，不一致就不顯示。 */
+const kindOf=a=>{const s=String.fromCharCode(...a.subarray(0,12));
+ if(s.startsWith("\xff\xd8\xff"))return "image/jpeg";if(s.startsWith("\x89PNG\r\n\x1a\n"))return "image/png";if(s.startsWith("GIF8"))return "image/gif";
+ if(s.startsWith("RIFF")&&s.slice(8)==="WEBP")return "image/webp";if(/^ftyp(hei|hev|mif1|msf1)/.test(s.slice(4)))return "image/heic";return ""};
+const EXT={"image/jpeg":"jpg","image/png":"png","image/gif":"gif","image/webp":"webp","image/heic":"heic"};
+const sha=async a=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",a))].map(x=>x.toString(16).padStart(2,"0")).join("");
+const mb=n=>n>=1e6?(n/1e6).toFixed(1)+" MB":Math.max(1,Math.round(n/1000))+" KB";
+const to64=a=>{let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)};
+const from64=(s,out,at)=>{const b=atob(s);for(let i=0;i<b.length;i++)out[at+i]=b.charCodeAt(i);return at+b.length};
+/* PNG 無損壓縮：重新挑每一列的濾波方式再壓一次，像素和其他區塊（色彩描述檔等）都不動 */
+const zip=async(a,T)=>new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new T("deflate"))).arrayBuffer());
+const crc=(()=>{const t=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n});return a=>{let c=-1;for(let i=0;i<a.length;i++)c=t[(c^a[i])&255]^(c>>>8);return ~c>>>0}})();
+const paeth=(a,b,c)=>{const p=a+b-c,x=Math.abs(p-a),y=Math.abs(p-b),z=Math.abs(p-c);return x<=y&&x<=z?a:y<=z?b:c};
+const near=(f,a,b,c)=>f===1?a:f===2?b:f===3?(a+b)>>1:f===4?paeth(a,b,c):0;
+const unfilter=(r,st,h,bp)=>{const o=new Uint8Array(st*h);for(let y=0;y<h;y++){const f=r[y*(st+1)],s=y*(st+1)+1,d=y*st;if(f>4)throw 0;
+  for(let x=0;x<st;x++)o[d+x]=r[s+x]+near(f,x>=bp?o[d+x-bp]:0,y?o[d+x-st]:0,x>=bp&&y?o[d+x-st-bp]:0)}return o};
+const refilter=(p,st,h,bp)=>{const o=new Uint8Array((st+1)*h),row=[0,1,2,3,4].map(()=>new Uint8Array(st));for(let y=0;y<h;y++){const d=y*st;let best=0,low=Infinity;
+  for(let f=0;f<5;f++){let sum=0;const q=row[f];for(let x=0;x<st&&sum<low;x++){const v=q[x]=p[d+x]-near(f,x>=bp?p[d+x-bp]:0,y?p[d+x-st]:0,x>=bp&&y?p[d+x-st-bp]:0);const u=v&255;sum+=u<128?u:256-u}if(sum<low){low=sum;best=f}}
+  o[y*(st+1)]=best;o.set(row[best],y*(st+1)+1)}return o};
+const same=(a,b)=>{if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true};
+const squeeze=async a=>{try{if(!window.CompressionStream)return a;const v=new DataView(a.buffer,a.byteOffset,a.length),id=[];let i=8,s=0,e=0;
+  while(i<a.length){const n=v.getUint32(i),t=String.fromCharCode(...a.subarray(i+4,i+8));if(t==="IDAT"){if(!s)s=i;else if(e!==i)return a;id.push(a.subarray(i+8,i+8+n));e=i+12+n}i+=12+n}
+  if(!s||i!==a.length)return a;const W=v.getUint32(16),H=v.getUint32(20),bits=a[24]*({0:1,2:3,3:1,4:2,6:4}[a[25]]),st=Math.ceil(W*bits/8),bp=Math.max(1,bits>>3);
+  const raw=await zip(new Blob(id),DecompressionStream);if(a[28]||raw.length!==(st+1)*H)return a;
+  const px=unfilter(raw,st,H,bp),flat=new Uint8Array(raw.length);for(let y=0;y<H;y++)flat.set(px.subarray(y*st,(y+1)*st),y*(st+1)+1);
+  let z=null;for(const c of [raw,flat,refilter(px,st,H,bp)]){const b=await zip(c,CompressionStream);if(!z||b.length<z.length)z=b}
+  const size=s+12+z.length+a.length-e;if(size>=a.length||!same(unfilter(await zip(z,DecompressionStream),st,H,bp),px))return a;
+  const o=new Uint8Array(size),w=new DataView(o.buffer);o.set(a.subarray(0,s));w.setUint32(s,z.length);o.set([73,68,65,84],s+4);o.set(z,s+8);w.setUint32(s+8+z.length,crc(o.subarray(s+4,s+8+z.length)));o.set(a.subarray(e),s+12+z.length);return o}catch(x){return a}};
+
+const picKey=(d,i)=>d.id+"/"+i,picRef=(id,i)=>F.doc(db,"items",id,"images",i);
+const cut=(w,id,i,parts)=>{for(let n=0;n<parts;n++)w.delete(F.doc(db,"items",id,"images",i,"parts",String(n)));w.delete(picRef(id,i))};
+const unlink=(w,id,i)=>w.update(F.doc(db,"items",id),{images:F.arrayRemove(i),ownerEmail:mail(),updatedAt:F.serverTimestamp()});
+const dropPic=async(id,i,parts)=>{if(parts==null){const s=await F.getDoc(picRef(id,i));parts=s.exists()?s.data().parts:PPARTS}const w=F.writeBatch(db);unlink(w,id,i);cut(w,id,i,parts);await w.commit()};
+/* 整筆刪除：先清掉沒存完的，再把圖片的每一段和資料一起刪 */
+const dropItem=async d=>{const all=(await F.getDocs(F.collection(db,"items",d.id,"images"))).docs,ids=d.data.images||[],w=F.writeBatch(db);
+ for(const s of all)if(ids.includes(s.id))cut(w,d.id,s.id,s.data().parts);else await dropPic(d.id,s.id,s.data().parts);
+ w.delete(F.doc(db,"items",d.id));await w.commit()};
+/* 上傳到一半就關掉頁面會留下沒存完的段，畫面上看不到；下次加圖片時順便清掉 */
+const tidy=async d=>{for(const s of (await F.getDocs(F.collection(db,"items",d.id,"images"))).docs)if(!(d.data.images||[]).includes(s.id)&&Date.now()-(s.data().createdAt?.toMillis?.()??Date.now())>36e5)await dropPic(d.id,s.id,s.data().parts)};
+const gallery=(d,ids,own)=>{const g=h("div","mepics");ids.forEach((i,n)=>{const f=h("figure"),u=pics.get(picKey(d,i)),name=d.data.title+" 圖片 "+(n+1);
+  if(u){const im=h("img");im.alt=name;im.addEventListener("error",()=>im.replaceWith(h("p","note",u.type==="image/heic"?"這張是 iPhone 的 HEIC 原檔，這個瀏覽器不能顯示。請用 iPhone 的 Safari 打開，或下載原檔。":"這個瀏覽器不能顯示這張圖片，請下載原檔。")));im.src=u.url;
+   const a=h("a","","下載原檔（"+mb(u.size)+"）");a.href=u.url;a.download=name.replace(/[\\/:*?"<>|]/g,"_")+"."+EXT[u.type];f.append(im,a)}
+  else f.append(h("p","note",u===""?"這張圖片不完整，所以沒有顯示。":"圖片載入中…"));
+  if(own){let armed=false;const b=h("button","btn warn","刪除這張");b.type="button";b.setAttribute("aria-label","刪除 "+name);
+   b.addEventListener("click",async()=>{if(!armed){armed=true;b.textContent="再按一次就刪除";setTimeout(()=>{armed=false;b.textContent="刪除這張"},4000);return}
+    try{await slow(dropPic(d.id,i));msg("圖片刪除了。")}catch(e){msg(why(e))}});f.append(b)}
+  g.append(f)});return g};
+const readPic=async(id,i)=>{const m=await F.getDoc(picRef(id,i));if(!m.exists())return "";const x=m.data(),q=await F.getDocs(F.collection(db,"items",id,"images",i,"parts"));
+ try{const p=q.docs.map(s=>[Number(s.id),s.data().data]).sort((a,b)=>a[0]-b[0]);if(p.length!==x.parts||p.some((v,n)=>v[0]!==n))return "";
+  const a=new Uint8Array(x.size);let at=0;for(const v of p)at=from64(v[1],a,at);const type=kindOf(a);
+  if(at!==x.size||type!==x.type||await sha(a)!==x.hash)return "";return {url:URL.createObjectURL(new Blob([a],{type})),type,size:x.size}}catch(e){return ""}};
+const fetchPics=async d=>{const t=turn;for(const i of d.data.images||[]){const k=picKey(d,i);if(pics.has(k))continue;
+  try{const u=await slow(readPic(d.id,i));if(t!==turn||!shown.has(d.id)){if(u)URL.revokeObjectURL(u.url);return}pics.set(k,u)}catch(e){if(t!==turn)return;msg(why(e));return}
+  lists()}return t===turn};
+const dropPics=keep=>{for(const [k,u] of pics)if(!keep(k)){if(u)URL.revokeObjectURL(u.url);pics.delete(k)}};
+const savePic=async(id,f,label)=>{const err=c=>Object.assign(new Error(c),{code:c});if(f.size>6e7)throw err("img/big");
+ let a=new Uint8Array(await f.arrayBuffer());const type=kindOf(a),before=a.length;if(!type)throw err("img/bad");
+ if(type==="image/png"){msg("無損壓縮中…"+label);a=await squeeze(a)}
+ if(a.length>PMAX)throw err("img/big");
+ const ref=F.doc(F.collection(db,"items",id,"images")),step=PART/4*3,parts=Math.ceil(a.length/step);
+ try{await F.setDoc(ref,{type,size:a.length,parts,hash:await sha(a),createdAt:F.serverTimestamp()});
+  for(let n=0;n<parts;n++){msg("圖片上傳中…"+label+" "+Math.round(n/parts*100)+"%");await slow(F.setDoc(F.doc(db,"items",id,"images",ref.id,"parts",String(n)),{data:to64(a.subarray(n*step,(n+1)*step))}))}
+  await slow(F.updateDoc(F.doc(db,"items",id),{images:F.arrayUnion(ref.id),ownerEmail:mail(),updatedAt:F.serverTimestamp()}))
+ }catch(e){await dropPic(id,ref.id,parts).catch(()=>{});throw e}
+ return [before,a.length]};
+let sending=false;
+const send=async()=>{const d=todo&&mine.find(x=>x.id===todo.id);if(!d||sending)return;const {id,files}=todo,room=PNUM-(d.data.images||[]).length,go=files.slice(0,room);todo=null;sending=true;
+ let ok=0,was=0,now=0,bad="";
+ try{await tidy(d).catch(()=>{});for(const [n,f] of go.entries())try{const [b,a]=await savePic(id,f,"（"+(n+1)+"/"+go.length+"）");ok++;was+=b;now+=a}catch(e){bad=why(e)}}finally{sending=false}
+ msg([ok?"存了 "+ok+" 張圖片，畫質和原檔一樣，共 "+mb(now)+(now<was?"（無損壓縮省了 "+Math.max(1,Math.round((1-now/was)*100))+"%）":"")+"。":"",bad,files.length>room?"一筆最多 "+PNUM+" 張，多的沒有存。":""].filter(Boolean).join(" "))};
+$("mePick").addEventListener("change",()=>{const files=[...$("mePick").files];if(!pick||!files.length||!user)return;todo={id:pick,files,uid:user.uid};pick=null;
+ if(open)send();else msg("用 Face ID 打開後，圖片就會繼續存。")});
+const byDate=(a,b)=>(a.data.date||"9999").localeCompare(b.data.date||"9999")||(a.data.dep||"").localeCompare(b.data.dep||"")||a.data.title.localeCompare(b.data.title);
+const fill=(box,list,own,empty)=>box.replaceChildren(...(list.length?[...list].sort(byDate).map(d=>card(d,own)):[h("p","note",empty)]));
+const lists=()=>{const have=new Set([...mine,...theirs].flatMap(d=>(d.data.images||[]).map(i=>picKey(d,i))));dropPics(k=>have.has(k));[...mine,...theirs].forEach(d=>{if(shown.has(d.id)&&(d.data.images||[]).some(i=>!pics.has(picKey(d,i)))&&!loading.has(d.id)){const L=loading;L.add(d.id);fetchPics(d).then(ok=>{L.delete(d.id);if(ok)lists()})}});
+ fill($("meMine"),mine,true,"還沒有資料。");fill($("meTheirs"),theirs,false,"還沒有人分享給你。");
+ const s=mine.find(d=>d.id===sharing);if(s)who(s);else if(sharing)closeShare();if(todo)send()};
+const paint=()=>{const L=!!lockId();
+ $("meOut").hidden=!auth||!!user;$("meAcct").hidden=!user;$("meOpen").hidden=!user||!open;$("meEmail").textContent=user?mail():"";
+ $("meUnlock").hidden=!L||open;$("meLockNow").hidden=$("meLockOff").hidden=!L||!open;$("meLockOn").hidden=L||!canLock;
+ $("meLockTxt").textContent=L?(open?"離開這個畫面就會自動鎖上。":"這台裝置已經鎖上。"):(canLock?"建議開啟 Face ID 鎖，別人拿到你的手機也看不到這一區。電腦會用 Touch ID 或開機密碼。":"")};
+
+/* ---- 讀資料：兩個查詢都對應到規則允許的範圍 ---- */
+const stop=()=>{stops.forEach(f=>f());stops=[];turn++;dropPics(()=>false);shown.clear();loading=new Set();mine=[];theirs=[];$("meMine").replaceChildren();$("meTheirs").replaceChildren()};
+const start=()=>{stop();const c=F.collection(db,"items"),got=s=>s.docs.map(d=>({id:d.id,data:d.data()})),bad=e=>msg(why(e));
+ stops=[F.onSnapshot(F.query(c,F.where("owner","==",user.uid)),s=>{mine=got(s);lists()},bad),
+  F.onSnapshot(F.query(c,F.where("shared","array-contains",mail())),s=>{theirs=got(s).filter(d=>d.data.owner!==user.uid);lists()},bad)]};
+const setOpen=v=>{open=v;if(v)start();else stop();paint()};
+
+/* ---- 新增、編輯 ---- */
+const kind=()=>{const fl=$("f-kind").value==="flight";document.querySelectorAll("#meForm [data-fl]").forEach(e=>{e.hidden=!fl})};
+const closeForm=()=>{editing=null;$("meForm").hidden=true;$("meForm").reset()};
+const edit=d=>{closeShare();$("meForm").reset();editing=d?d.id:null;$("meFormT").textContent=d?"編輯":"新增一筆";if(d){$("f-kind").value=d.data.kind;FIELDS.forEach(k=>{$("f-"+k).value=d.data[k]||""})}kind();$("meForm").hidden=false;$("meForm").scrollIntoView({block:"nearest"});$("f-title").focus()};
+$("f-kind").addEventListener("change",kind);
+$("meAdd").addEventListener("click",()=>edit(null));
+$("meCancel").addEventListener("click",closeForm);
+let saving=false;
+$("meForm").addEventListener("submit",async e=>{e.preventDefault();if(saving||!user)return;const fl=$("f-kind").value==="flight",x={kind:$("f-kind").value};
+ FIELDS.forEach(k=>{x[k]=(!fl&&["no","from","dep","to","arr"].includes(k))?"":$("f-"+k).value.trim()});
+ if(!x.title){msg("先填名稱。");return}
+ x.ownerEmail=mail();x.updatedAt=F.serverTimestamp();saving=true;msg("儲存中…");
+ try{await slow(editing?F.updateDoc(F.doc(db,"items",editing),x):F.addDoc(F.collection(db,"items"),{...x,owner:user.uid,shared:[],images:[]}));closeForm();msg("存好了。")}catch(err){msg(why(err))}finally{saving=false}});
+
+/* ---- 分享 ---- */
+const closeShare=()=>{sharing=null;$("meShare").hidden=true;$("meShare").reset()};
+const put=(id,v)=>slow(F.updateDoc(F.doc(db,"items",id),{shared:v,ownerEmail:mail(),updatedAt:F.serverTimestamp()}));
+const who=d=>{$("meShareT").textContent="分享「"+d.data.title+"」";$("meWho").replaceChildren(...d.data.shared.map(m=>{const li=h("li"),b=h("button","btn","取消分享");b.type="button";b.setAttribute("aria-label","取消分享給 "+m);
+ b.addEventListener("click",async()=>{try{await put(d.id,F.arrayRemove(m));msg("已經取消分享給 "+m+"。")}catch(e){msg(why(e))}});li.append(h("span","",m),b);return li}))};
+const share=d=>{closeForm();$("meShare").reset();sharing=d.id;who(d);$("meShare").hidden=false;$("meShare").scrollIntoView({block:"nearest"});$("s-email").focus()};
+$("meShareX").addEventListener("click",closeShare);
+$("meShare").addEventListener("submit",async e=>{e.preventDefault();const m=$("s-email").value.trim().toLowerCase(),d=mine.find(x=>x.id===sharing);if(!d)return;
+ if(!/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(m)){msg("這個帳號看起來不完整，要像 name@gmail.com。");return}
+ if(m===mail()){msg("這是你自己的帳號。");return}
+ if(d.data.shared.includes(m)){msg("已經分享給這個帳號了。");return}
+ if(d.data.shared.length>=20){msg("一筆最多分享給 20 個帳號。");return}
+ try{await put(d.id,F.arrayUnion(m));$("s-email").value="";msg("分享給 "+m+" 了。")}catch(err){msg(why(err))}});
+
+/* ---- 登入、上鎖 ---- */
+$("meIn").addEventListener("click",()=>{if(!auth)return;msg("");const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});A.signInWithPopup(auth,p).catch(e=>msg(why(e)))});
+$("meBye").addEventListener("click",()=>A.signOut(auth).catch(e=>msg(why(e))));
+$("meUnlock").addEventListener("click",async()=>{if(await askLock())setOpen(true)});
+$("meLockOn").addEventListener("click",async()=>{if(await makeLock()){msg("鎖開好了，下次打開要掃臉或指紋。");paint()}});
+$("meLockNow").addEventListener("click",()=>setOpen(false));
+$("meLockOff").addEventListener("click",()=>{setLock(null);msg("這台裝置的鎖關掉了。");paint()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&open&&!busy&&lockId())setOpen(false)});
+
+const ua=navigator.userAgent;
+if(/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua)){$("meInApp").hidden=false;$("meIn").hidden=true;
+ if(/\bLine\//i.test(ua)){const u=new URL(location.href);u.searchParams.set("openExternalBrowser","1");$("meExt").href=u.href}else $("meExt").hidden=true}
+
+if(!FB){msg("這一區還沒開通，其他頁籤可以照常使用。");return}
+msg("連線中…");
+Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js"),import(SDK+"firebase-firestore.js")]).then(([P,a,f])=>{A=a;F=f;const app=P.initializeApp(FB);auth=A.getAuth(app);auth.languageCode="zh-TW";db=F.getFirestore(app);
+ A.onAuthStateChanged(auth,u=>{user=u;msg("");if(todo&&todo.uid!==u?.uid)todo=null;closeForm();closeShare();setOpen(!!u&&!lockId())})}).catch(()=>msg("登入功能載入不了，請確認網路後重新整理。其他頁籤可以照常使用。"));
+})();
+</script>
+</body>
+</html>
