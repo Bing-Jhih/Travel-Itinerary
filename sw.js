@@ -3,9 +3,9 @@
    - 翻譯引擎和文字辨識：用過就留著。
    - 只處理這個網站自己的檔案。Google 登入、Firestore 個人資料、匯率都是別的網域，完全不經過這裡、也不存。
    - 翻譯模型（translate/models/）由 translate/worker.js 自己下載和保存，這裡不會主動下載。 */
-const VERSION="3.6",APP="bkk-app-"+VERSION,ENG="bkk-eng-1";   /* 換了 translate/ 裡的引擎檔案才改 ENG */
+const VERSION="4.0",APP="bkk-app-"+VERSION,ENG="bkk-eng-1";   /* 換了 translate/ 裡的引擎檔案才改 ENG */
 const HOME=new URL("./",self.registration.scope).href;
-const SHELL=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"].map(f=>HOME+f);
+const SHELL=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","fonts/round.woff2","art/icons.webp","art/hero.webp","art/hero-dark.webp","art/trim.webp","art/motif.webp"].map(f=>HOME+f);
 self.addEventListener("install",e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll([HOME,...SHELL].map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^bkk-(app|eng)-/.test(k)&&k!==APP&&k!==ENG).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("message",e=>{if(e.data==="version")e.ports[0]?.postMessage(VERSION)});
