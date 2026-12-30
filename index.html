@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="3.5">
+<meta name="version" content="3.6">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b5c63">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#082b31">
 <meta name="mobile-web-app-capable" content="yes">
@@ -56,7 +56,23 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;font-weight:900
 .me input,.me select,.me textarea{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 .mewho{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .mewho li{display:flex;gap:10px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
-#meMsg:empty{display:none}
+#meMsg:empty,#mePadMsg:empty{display:none}
+.meways{display:grid;gap:10px;margin-top:10px}
+.meways .btn{min-height:64px;border-radius:16px;font-size:18px;font-weight:700;text-align:left;padding:10px 16px}
+.meways small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.mepad{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;text-align:center}
+.mepad h3{font-size:20px}#mePadMsg{font-size:17px;min-height:27px}
+.medots{display:flex;justify-content:center;gap:16px;margin:14px 0}
+.medots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--teal)}.medots i.on{background:var(--teal)}
+.mekeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:340px;margin:0 auto}
+.mekeys .btn{min-height:68px;border-radius:18px;font-size:28px;font-weight:700;padding:4px;touch-action:manipulation}.mekeys .btn:nth-child(10){font-size:18px}
+.megrid{position:relative;width:min(100%,330px);aspect-ratio:1;margin:12px auto;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.megrid button{border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;touch-action:none}
+.megrid button::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--panel);border:4px solid var(--teal)}
+.megrid button.on::before{background:var(--teal);box-shadow:0 0 0 9px color-mix(in srgb,var(--teal) 25%,transparent)}
+.megrid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.megrid polyline{fill:none;stroke:var(--teal);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.mepad .mebtns{justify-content:center}
 .mepics{display:grid;gap:12px;margin-top:10px}
 .mepics figure{margin:0;display:grid;gap:6px;justify-items:start}
 .mepics img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
@@ -493,7 +509,22 @@ ul.items{list-style:none;margin:0;padding:0}
     <div class="card" id="meAcct" hidden>
       <div class="mebar"><span>登入中：<b id="meEmail"></b></span><button class="btn" id="meBye" type="button">登出</button></div>
       <p class="note" id="meLockTxt"></p>
-      <div class="mebtns"><button class="btn pri" id="meUnlock" type="button">用 Face ID 打開</button><button class="btn" id="meLockOn" type="button">開啟 Face ID 鎖</button><button class="btn" id="meLockNow" type="button">現在鎖起來</button><button class="btn" id="meLockOff" type="button">關掉 Face ID 鎖</button></div>
+      <div class="mebtns"><button class="btn pri" id="meUnlock" type="button">用 Face ID 或指紋打開</button><button class="btn" id="meLockOn" type="button">設定解鎖方式</button><button class="btn" id="meLockNow" type="button">現在鎖起來</button><button class="btn" id="meLockOff" type="button">關掉鎖</button></div>
+      <div class="meways" id="meWays" hidden>
+        <button class="btn" id="meWayBio" type="button">Face ID 或指紋<small>用這支手機本來的臉部或指紋辨識</small></button>
+        <button class="btn" id="meWayPat" type="button">九宮格連線圖<small>用手指連 4 個以上的點</small></button>
+        <button class="btn" id="meWayPin" type="button">6 位數密碼<small>按數字鍵</small></button>
+        <p class="note">一次用一種，之後可以換。這是這台裝置的畫面鎖，每台裝置要各自設定。</p>
+      </div>
+      <div class="mepad" id="mePad" hidden>
+        <h3 id="mePadT"></h3>
+        <p id="mePadMsg" role="status"></p>
+        <div id="mePin" hidden><div class="medots" id="mePinDots" role="img"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mekeys" id="mePinKeys"></div></div>
+        <div id="mePat" hidden><div class="megrid" id="meGrid"><svg viewBox="0 0 300 300" aria-hidden="true"><polyline id="mePatLine" points=""/></svg></div>
+          <div class="mebtns"><button class="btn" id="mePatClr" type="button">重畫</button><button class="btn pri" id="mePatOk" type="button">完成</button></div></div>
+        <div class="mebtns"><button class="btn" id="mePadX" type="button">取消</button></div>
+      </div>
+      <div class="mebtns"><button class="btn" id="meForgot" type="button" hidden>忘記了，用 Google 重新確認</button></div>
     </div>
     <input id="mePick" type="file" accept="image/*" multiple hidden aria-label="選擇圖片">
     <div id="meOpen" class="melist" hidden>
@@ -540,7 +571,7 @@ ul.items{list-style:none;margin:0;padding:0}
   <ul class="pwn">
     <li>沒網路也能看行李、單字、景點和行程。開源翻譯要先在翻譯頁下載；離線時「說話」不一定能用，可以改用打字。</li>
     <li>匯率更新、「我的」、Gemini、ChatGPT 和 Claude 還是要有網路。</li>
-    <li>主畫面版和瀏覽器的資料是分開的。行李勾選、改過的行程和 Face ID 鎖不會帶過去，請固定用同一個。</li>
+    <li>主畫面版和瀏覽器的資料是分開的。行李勾選、改過的行程和畫面鎖不會帶過去，請固定用同一個。</li>
   </ul>
   <button class="btn" type="button" id="pwX">關閉</button>
 </dialog>
@@ -1056,6 +1087,7 @@ $("meGo").addEventListener("click",()=>{$("tab-me").click();$("p-me").scrollInto
 
 const why=e=>{const c=String(e&&e.code||"");
  if(/popup-closed|cancelled-popup/.test(c))return "登入視窗關掉了，還沒登入。";
+ if(/user-mismatch/.test(c))return "剛才選的是別的 Google 帳號，請選目前登入的這一個。";
  if(/popup-blocked/.test(c))return "瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。";
  if(/unauthorized-domain/.test(c))return "這個網址還沒加進 Firebase 的授權網域。";
  if(/operation-not-allowed|configuration-not-found/.test(c))return "Firebase 還沒開啟 Google 登入。";
@@ -1067,17 +1099,69 @@ const why=e=>{const c=String(e&&e.code||"");
  return "沒有成功，請再試一次。"+(c?"（"+c+"）":"")};
 const slow=p=>{const t=setTimeout(()=>msg("還在等網路，先別關掉這個頁面。"),8000);return p.finally(()=>clearTimeout(t))};
 
-/* ---- Face ID：這台裝置的畫面鎖 ---- */
+/* ---- 畫面鎖：每台裝置、每個帳號各一把，只擋住這一區的畫面，不是把資料加密 ----
+   Face ID、指紋由裝置驗證（WebAuthn），網頁拿不到臉或指紋的資料。
+   九宮格和 6 位數密碼不存原文，只在這台裝置存加鹽的 PBKDF2 結果；連錯 5 次要等，10 次就要用 Google 重新確認。 */
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const WAYS={bio:"Face ID 或指紋",pat:"九宮格連線圖",pin:"6 位數密碼"},TRY=5,TRYMAX=10,WAIT=[30,60,120,300,900],ROUNDS=600000;
 const locks=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch(e){return {}}};
-const lockId=()=>user?locks()[user.uid]||null:null;
-const setLock=id=>{const l=locks();if(id)l[user.uid]=id;else delete l[user.uid];localStorage.setItem(LK,JSON.stringify(l))};
-let canLock=false;
+const lock=()=>{const r=user?locks()[user.uid]:null;return !r?null:typeof r==="string"?{t:"bio",id:r}:r};   /* 舊版只存 Face ID 的編號 */
+const setLock=r=>{const l=locks();if(r)l[user.uid]=r;else delete l[user.uid];localStorage.setItem(LK,JSON.stringify(l))};
+let canLock=false,ways=false,pad=null,padT=0;
 Promise.resolve(window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.()).then(v=>{canLock=!!v;paint()}).catch(()=>{});
 const passed=c=>!!c&&!!(new Uint8Array(c.response.authenticatorData)[32]&4);
-const bio=async fn=>{if(busy)return false;busy=true;msg("");try{return await fn()}catch(e){msg(e&&e.name==="NotAllowedError"?"沒有通過驗證，或是取消了。":"這個瀏覽器不能用 Face ID，請用 iPhone 的 Safari 打開。");return false}finally{busy=false}};
-const makeLock=()=>bio(async()=>{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"曼谷旅行"},user:{id:new TextEncoder().encode(user.uid).slice(0,64),name:"曼谷旅行畫面鎖 "+mail(),displayName:"曼谷旅行畫面鎖"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});setLock(b64(c.rawId));return true});
-const askLock=()=>bio(async()=>{const ok=passed(await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:un(lockId())}],userVerification:"required",timeout:60000}}));if(!ok)msg("沒有通過驗證。");return ok});
+const bio=async fn=>{if(busy)return false;busy=true;msg("");try{return await fn()}catch(e){msg(e&&e.name==="NotAllowedError"?"沒有通過驗證，或是取消了。":"這個瀏覽器不能用 Face ID 或指紋，請改用九宮格或 6 位數密碼。");return false}finally{busy=false}};
+const makeLock=()=>bio(async()=>{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"曼谷旅行"},user:{id:new TextEncoder().encode(user.uid).slice(0,64),name:"曼谷旅行畫面鎖 "+mail(),displayName:"曼谷旅行畫面鎖"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});setLock({t:"bio",id:b64(c.rawId)});return true});
+const askLock=()=>bio(async()=>{const ok=passed(await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:un(lock().id)}],userVerification:"required",timeout:60000}}));if(!ok)msg("沒有通過驗證。");return ok});
+
+/* 九宮格和數字鍵盤共用：mode 是 open（解鎖）、new（第一次輸入）、again（再輸入一次） */
+const digest=async(t,v,salt,n)=>b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:n},await crypto.subtle.importKey("raw",new TextEncoder().encode(t+":"+v),"PBKDF2",false,["deriveBits"]),256));
+const same2=(a,b)=>{let d=a.length^b.length;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^(b.charCodeAt(i)||0);return !d};
+const say=t=>{$("mePadMsg").textContent=t||""};
+const left=()=>{const r=lock();return pad?.mode==="open"&&r?Math.min(900,Math.ceil(((r.until||0)-Date.now())/1000)):0};
+const out=()=>pad?.mode==="open"&&(lock()?.fails||0)>=TRYMAX;
+const ASK={pin:{open:"輸入 6 位數密碼",new:"設定 6 位數密碼",again:"再輸入一次"},pat:{open:"畫出你的九宮格圖形",new:"設定九宮格圖形",again:"再畫一次"}};
+const HOW={pin:"不要用生日或 123456。",pat:"按住圓點滑過去，至少連 4 個。也可以一個一個點，再按「完成」。"};
+const draw=()=>{if(!pad)return;const n=pad.v.length,off=pad.work||left()>0||out();$("mePadT").textContent=ASK[pad.t][pad.mode];$("mePin").hidden=pad.t!=="pin";$("mePat").hidden=pad.t!=="pat";$("mePadX").hidden=pad.mode==="open";$("meForgot").hidden=pad.mode!=="open";
+ $("mePinDots").setAttribute("aria-label","已輸入 "+(pad.t==="pin"?n:0)+" 位，共 6 位");[...$("mePinDots").children].forEach((e,i)=>e.classList.toggle("on",i<n));
+ document.querySelectorAll("#mePin button,#meGrid button,#mePatClr").forEach(b=>{b.disabled=off});$("mePatOk").disabled=off||n<4;
+ [...$("meGrid").querySelectorAll("button")].forEach((b,i)=>{b.classList.toggle("on",pad.t==="pat"&&pad.v.includes(i));b.setAttribute("aria-pressed",pad.v.includes(i))});
+ $("mePatLine").setAttribute("points",pad.t==="pat"?pad.v.map(i=>(i%3*100+50)+","+(Math.floor(i/3)*100+50)).join(" "):"")};
+const wait=()=>{clearTimeout(padT);if(!pad)return;if(out())say("連錯 10 次了。請按下面的「忘記了」，用 Google 重新確認是你本人。");else{const s=left();if(s>0){say("連錯太多次，請等 "+(s>=60?Math.floor(s/60)+" 分 ":"")+s%60+" 秒再試。");padT=setTimeout(()=>{if(pad&&left()<=0)say("可以再試了。");wait()},1000)}}draw()};
+const padOn=(t,mode,first,text)=>{pad={t,mode,first,v:[],work:false};$("mePad").hidden=false;say(text??(mode==="new"?HOW[t]:""));wait()};
+const padOff=()=>{clearTimeout(padT);pad=null;$("mePad").hidden=true;say("")};
+const weak=v=>/^(\d)\1+$/.test(v)||"01234567890".includes(v)||"09876543210".includes(v);
+const enter=async()=>{const p=pad,v=p.v.join(""),uid=user?.uid;if(!p||p.work||!uid||left()>0||out())return;
+ if(p.mode==="new"){if(p.t==="pin"&&weak(v))return padOn("pin","new",null,"這組太好猜了，請換一組。");return padOn(p.t,"again",v,"為了確認沒有按錯，請再來一次。")}
+ if(p.mode==="again"&&v!==p.first)return padOn(p.t,"new",null,"兩次不一樣，請重新設定。");
+ p.work=true;draw();
+ try{if(p.mode==="again"){const salt=rnd(16),hash=await digest(p.t,v,salt,ROUNDS);if(pad!==p||user?.uid!==uid)return;setLock({t:p.t,salt:b64(salt),n:ROUNDS,hash,fails:0,until:0});padOff();ways=false;msg("鎖開好了，下次用"+WAYS[p.t]+"打開。");paint();return}
+  /* 先記一次錯再比對，中途關掉頁面也不能多試 */
+  const r=lock(),fails=(r.fails||0)+1;setLock({...r,fails,until:fails>=TRY?Date.now()+WAIT[Math.min(fails-TRY,WAIT.length-1)]*1000:0});
+  const ok=same2(await digest(r.t,v,un(r.salt),r.n),r.hash);if(user?.uid!==uid)return;
+  if(ok){setLock({...r,fails:0,until:0});if(pad!==p)return;if(document.hidden)return padOn(p.t,"open");msg("");setOpen(true);return}
+  if(pad===p)padOn(p.t,"open",null,fails<TRY?"不對，再錯 "+(TRY-fails)+" 次就要等一下。":"")
+ }catch(e){if(pad===p)padOn(p.t,p.mode==="open"?"open":"new",null,"這個瀏覽器不能保存或檢查設定，請改用 Safari 或 Chrome。")}};
+
+for(const k of ["1","2","3","4","5","6","7","8","9","清除","0","⌫"]){const b=h("button","btn",k);b.type="button";if(k==="⌫")b.setAttribute("aria-label","刪掉一位");b.addEventListener("click",()=>key(k));$("mePinKeys").append(b)}
+const key=k=>{if(!pad||pad.t!=="pin"||pad.work||left()>0||out())return;if(k==="清除")pad.v=[];else if(k==="⌫")pad.v.pop();else if(pad.v.length<6)pad.v.push(k);draw();if(pad.v.length===6)enter()};
+document.addEventListener("keydown",e=>{if(pad?.t!=="pin"||$("p-me").hidden||$("meAcct").hidden||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==="Backspace"){e.preventDefault();key("⌫")}});
+
+/* 九宮格：滑過去或逐點點選都可以；跨過中間的點會自動連上 */
+for(let i=0;i<9;i++){const b=h("button");b.type="button";b.setAttribute("aria-label","第 "+(Math.floor(i/3)+1)+" 排第 "+(i%3+1)+" 個點");b.addEventListener("click",e=>{if(e.detail===0&&dotOn(i))draw()});$("meGrid").append(b)}
+const dotOn=i=>{if(!pad||pad.t!=="pat"||pad.work||left()>0||out()||pad.v.includes(i))return false;const l=pad.v.at(-1);if(l!=null){const m=(l+i)/2,dr=Math.abs(Math.floor(l/3)-Math.floor(i/3)),dc=Math.abs(l%3-i%3);if(dr%2===0&&dc%2===0&&!pad.v.includes(m))pad.v.push(m)}pad.v.push(i);return true};
+let drag=null;
+const spot=(e,near)=>{const r=$("meGrid").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*3,y=(e.clientY-r.top)/r.height*3,c=Math.floor(x),w=Math.floor(y);if(c<0||c>2||w<0||w>2||Math.hypot(x-c-.5,y-w-.5)>near)return -1;return w*3+c};
+$("meGrid").addEventListener("pointerdown",e=>{if(!pad||e.button>0||drag)return;const i=spot(e,.72);if(i<0)return;e.preventDefault();drag={id:e.pointerId,n:0};try{$("meGrid").setPointerCapture(e.pointerId)}catch(x){}if(dotOn(i))draw()});
+$("meGrid").addEventListener("pointermove",e=>{if(!pad||drag?.id!==e.pointerId)return;for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const i=spot(p,.4);if(i>=0&&dotOn(i)){drag.n++;draw()}}});
+$("meGrid").addEventListener("pointerup",e=>{if(drag?.id!==e.pointerId)return;const n=drag.n;drag=null;if(!pad||!n)return;if(pad.v.length>=4)enter();else{pad.v=[];draw();say("至少要連 4 個點，請再畫一次。")}});
+$("meGrid").addEventListener("pointercancel",e=>{if(drag?.id!==e.pointerId)return;drag=null;if(pad){pad.v=[];draw()}});
+$("mePatClr").addEventListener("click",()=>{if(pad){pad.v=[];draw()}});
+$("mePatOk").addEventListener("click",()=>{if(pad?.v.length>=4)enter()});
+$("mePadX").addEventListener("click",()=>{padOff();paint()});
+/* 忘記了：用同一個 Google 帳號重新確認，只拿掉這台裝置的鎖，資料都還在 */
+$("meForgot").addEventListener("click",()=>{if(!user||open)return;msg("");const uid=user.uid,p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account",login_hint:mail()});
+ A.reauthenticateWithPopup(user,p).then(()=>{if(user?.uid!==uid)return;setLock(null);padOff();ways=true;setOpen(true);msg("確認是你本人了，資料都還在。請重新選一種解鎖方式。")}).catch(e=>msg(why(e)))});
 
 /* ---- 畫面 ---- */
 const card=(d,own)=>{const x=d.data,box=h("div","card");
@@ -1170,16 +1254,18 @@ const send=async()=>{const d=todo&&mine.find(x=>x.id===todo.id);if(!d||sending)r
  try{await tidy(d).catch(()=>{});for(const [n,f] of go.entries())try{const [b,a]=await savePic(id,f,"（"+(n+1)+"/"+go.length+"）");ok++;was+=b;now+=a}catch(e){bad=why(e)}}finally{sending=false}
  msg([ok?"存了 "+ok+" 張圖片，畫質和原檔一樣，共 "+mb(now)+(now<was?"（無損壓縮省了 "+Math.max(1,Math.round((1-now/was)*100))+"%）":"")+"。":"",bad,files.length>room?"一筆最多 "+PNUM+" 張，多的沒有存。":""].filter(Boolean).join(" "))};
 $("mePick").addEventListener("change",()=>{const files=[...$("mePick").files];if(!pick||!files.length||!user)return;todo={id:pick,files,uid:user.uid};pick=null;
- if(open)send();else msg("用 Face ID 打開後，圖片就會繼續存。")});
+ if(open)send();else msg("解鎖後，圖片就會繼續存。")});
 const byDate=(a,b)=>(a.data.date||"9999").localeCompare(b.data.date||"9999")||(a.data.dep||"").localeCompare(b.data.dep||"")||a.data.title.localeCompare(b.data.title);
 const fill=(box,list,own,empty)=>box.replaceChildren(...(list.length?[...list].sort(byDate).map(d=>card(d,own)):[h("p","note",empty)]));
 const lists=()=>{const have=new Set([...mine,...theirs].flatMap(d=>(d.data.images||[]).map(i=>picKey(d,i))));dropPics(k=>have.has(k));[...mine,...theirs].forEach(d=>{if(shown.has(d.id)&&(d.data.images||[]).some(i=>!pics.has(picKey(d,i)))&&!loading.has(d.id)){const L=loading;L.add(d.id);fetchPics(d).then(ok=>{L.delete(d.id);if(ok)lists()})}});
  fill($("meMine"),mine,true,"還沒有資料。");fill($("meTheirs"),theirs,false,"還沒有人分享給你。");
  const s=mine.find(d=>d.id===sharing);if(s)who(s);else if(sharing)closeShare();if(todo)send()};
-const paint=()=>{const L=!!lockId();
+const paint=()=>{const r=lock(),L=!!r,shut=!!user&&L&&!open;if(!user||shut)ways=false;
  $("meOut").hidden=!auth||!!user;$("meAcct").hidden=!user;$("meOpen").hidden=!user||!open;$("meEmail").textContent=user?mail():"";
- $("meUnlock").hidden=!L||open;$("meLockNow").hidden=$("meLockOff").hidden=!L||!open;$("meLockOn").hidden=L||!canLock;
- $("meLockTxt").textContent=L?(open?"離開這個畫面就會自動鎖上。":"這台裝置已經鎖上。"):(canLock?"建議開啟 Face ID 鎖，別人拿到你的手機也看不到這一區。電腦會用 Touch ID 或開機密碼。":"")};
+ if(shut&&r.t!=="bio"){if(pad?.mode!=="open"||pad.t!==r.t)padOn(r.t,"open")}else if(pad&&(!user||shut||pad.mode==="open"))padOff();
+ $("meUnlock").hidden=!shut||r.t!=="bio";$("meForgot").hidden=!shut;$("meLockNow").hidden=$("meLockOff").hidden=!L||!open;
+ $("meLockOn").hidden=!user||!open||ways||!!pad;$("meLockOn").textContent=L?"換解鎖方式":"設定解鎖方式";$("meLockOn").classList.toggle("pri",!L);$("meWays").hidden=!ways||!!pad;$("meWayBio").hidden=!canLock;
+ $("meLockTxt").textContent=L?(open?"已用"+WAYS[r.t]+"上鎖，離開這個畫面就會自動鎖上。":"這台裝置已經鎖上。"):"建議設定解鎖方式，別人拿到你的手機就看不到這一區。可以用 Face ID、指紋、九宮格或 6 位數密碼。"};
 
 /* ---- 讀資料：兩個查詢都對應到規則允許的範圍 ---- */
 const stop=()=>{stops.forEach(f=>f());stops=[];turn++;dropPics(()=>false);shown.clear();loading=new Set();mine=[];theirs=[];$("meMine").replaceChildren();$("meTheirs").replaceChildren()};
@@ -1220,10 +1306,13 @@ $("meShare").addEventListener("submit",async e=>{e.preventDefault();const m=$("s
 $("meIn").addEventListener("click",()=>{if(!auth)return;msg("");const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});A.signInWithPopup(auth,p).catch(e=>msg(why(e)))});
 $("meBye").addEventListener("click",()=>A.signOut(auth).catch(e=>msg(why(e))));
 $("meUnlock").addEventListener("click",async()=>{if(await askLock())setOpen(true)});
-$("meLockOn").addEventListener("click",async()=>{if(await makeLock()){msg("鎖開好了，下次打開要掃臉或指紋。");paint()}});
+$("meLockOn").addEventListener("click",()=>{ways=true;msg("");paint()});
+$("meWayBio").addEventListener("click",async()=>{if(await makeLock()){ways=false;msg("鎖開好了，下次用 Face ID 或指紋打開。");paint()}});
+$("meWayPat").addEventListener("click",()=>{msg("");padOn("pat","new");paint()});
+$("meWayPin").addEventListener("click",()=>{msg("");padOn("pin","new");paint()});
 $("meLockNow").addEventListener("click",()=>setOpen(false));
 $("meLockOff").addEventListener("click",()=>{setLock(null);msg("這台裝置的鎖關掉了。");paint()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&open&&!busy&&lockId())setOpen(false)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&open&&!busy&&lock())setOpen(false)});
 
 const ua=navigator.userAgent;
 $("mePwa").hidden=!(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches);
@@ -1233,7 +1322,7 @@ if(/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua)){$("meInApp").hidden=
 if(!FB){msg("這一區還沒開通，其他頁籤可以照常使用。");return}
 msg("連線中…");
 Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js"),import(SDK+"firebase-firestore.js")]).then(([P,a,f])=>{A=a;F=f;const app=P.initializeApp(FB);auth=A.getAuth(app);auth.languageCode="zh-TW";db=F.getFirestore(app);
- A.onAuthStateChanged(auth,u=>{user=u;msg("");if(todo&&todo.uid!==u?.uid)todo=null;closeForm();closeShare();setOpen(!!u&&!lockId())})}).catch(()=>msg("登入功能載入不了，請確認網路後重新整理。其他頁籤可以照常使用。"));
+ A.onAuthStateChanged(auth,u=>{user=u;msg("");if(todo&&todo.uid!==u?.uid)todo=null;closeForm();closeShare();ways=false;padOff();setOpen(!!u&&!lock())})}).catch(()=>msg("登入功能載入不了，請確認網路後重新整理。其他頁籤可以照常使用。"));
 })();
 </script>
 </body>

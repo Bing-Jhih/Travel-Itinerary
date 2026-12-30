@@ -3,7 +3,7 @@
    - 翻譯引擎和文字辨識：用過就留著。
    - 只處理這個網站自己的檔案。Google 登入、Firestore 個人資料、匯率都是別的網域，完全不經過這裡、也不存。
    - 翻譯模型（translate/models/）由 translate/worker.js 自己下載和保存，這裡不會主動下載。 */
-const VERSION="3.5",APP="bkk-app-"+VERSION,ENG="bkk-eng-1";   /* 換了 translate/ 裡的引擎檔案才改 ENG */
+const VERSION="3.6",APP="bkk-app-"+VERSION,ENG="bkk-eng-1";   /* 換了 translate/ 裡的引擎檔案才改 ENG */
 const HOME=new URL("./",self.registration.scope).href;
 const SHELL=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"].map(f=>HOME+f);
 self.addEventListener("install",e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll([HOME,...SHELL].map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
