@@ -277,17 +277,26 @@ ul.items{list-style:none;margin:0;padding:0}
 <!-- 換匯 -->
 <section class="band" role="tabpanel" id="p-fx" aria-labelledby="tab-fx" hidden>
   <div class="lead"><h2>在哪裡換泰銖最划算</h2><p>曼谷市區的民間換匯所通常比機場和銀行划算。每天匯率都會變，出門前點各家「看今天匯率」比較一下。</p></div>
-  <div class="alert"><b>匯率不是即時的</b><p>這個頁面沒辦法自動抓匯率。下面的參考價是 2026 年 12 月 13 日查到的，出發時一定不一樣，請以各家官網或櫃台牌價為準。</p></div>
+  <div class="card calc" id="fxToday" aria-live="polite">
+    <h3>每日國際匯率</h3>
+    <p class="big" id="fxAuto">讀取中…</p>
+    <p class="note" id="fxWhen"></p>
+    <p class="note">這是國際中間價，不是換匯所的現鈔牌價，實際換到的會比較少。12 月 13 日那天，下面三家的牌價比中間價低約 0.6% 到 2%。</p>
+    <p class="note">匯率來源：<a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>，彙整各國央行公布的匯率，打開頁面時自動更新。</p>
+  </div>
   <div class="card calc">
     <h3>台幣換泰銖試算</h3>
-    <p class="note">「匯率」填牌價上新台幣（TWD）的「買入 Buying」價，也就是 1 台幣可換幾泰銖。</p>
-    <div class="ref" aria-label="參考匯率"><span>SuperRich 綠標 <b>1.02</b></span><span>VASU <b>1.01</b></span><span>X-ONE <b>1.005</b></span><span style="background:transparent;color:var(--soft)">2026/12/13 官網</span></div>
+    <p class="note">「匯率」會自動帶入最新的國際中間價。到了換匯所，改填牌價上新台幣（TWD）的「買入 Buying」價，也就是 1 台幣可換幾泰銖，算出來才準。</p>
+    <p class="note">12 月 13 日查到的牌價，不是今天的，出發前請看各家官網：</p>
+    <div class="ref" aria-label="2026 年 12 月 13 日的參考牌價"><span>SuperRich 綠標 <b>1.02</b></span><span>VASU <b>1.01</b></span><span>X-ONE <b>1.005</b></span><span style="background:transparent;color:var(--soft)">2026/12/13 官網</span></div>
     <div class="row">
-      <div class="field"><label for="fxRate">匯率</label><input id="fxRate" type="number" inputmode="decimal" step="0.001" min="0" value="1.02"></div>
+      <div class="field"><label for="fxRate">匯率</label><input id="fxRate" type="number" inputmode="decimal" step="0.0001" min="0" value="1.02"></div>
       <div class="field"><label for="fxTwd">換多少台幣</label><input id="fxTwd" type="number" inputmode="numeric" min="0" step="1000" value="20000"></div>
       <div class="field"><label for="fxThb">或：想要的泰銖</label><input id="fxThb" type="number" inputmode="numeric" min="0" step="1000" placeholder="20000"></div>
     </div>
     <p class="big" id="fxOut"></p>
+    <p class="note" id="fxKind"></p>
+    <button class="btn" type="button" id="fxReset" hidden>改用每日國際匯率</button>
   </div>
   <div class="card" style="max-width:1180px;margin:16px auto 0"><h3>🗺️ 換匯所在哪裡</h3>
     <p class="note">這個頁面不能直接嵌入 Google 地圖，按下面的按鈕會在 Google 地圖開啟。每間換匯所的地址也都可以點，直接開導航。</p>
@@ -576,19 +585,40 @@ $("shops").innerHTML=SHOPS.map(s=>`<article class="card"><h3>${s.n}</h3><p class
  $("mapAll").innerHTML=`<a href="${all}" target="_blank" rel="noopener">在 Google 地圖看市區 ${city.length} 間的位置 ↗</a>`+city.map(x=>`<a href="${gmap(x.q)}" target="_blank" rel="noopener">${x.n.replace(/（.*）/,"")} ↗</a>`).join("")}
 $("srcFx").innerHTML=srcHtml([["SuperRich Thailand 官網匯率","https://www.superrichthailand.com/exchange-rate"],["VASU Exchange 官網","https://www.vasuexchange.co.th"],["X-ONE Currency 官網","https://www.x-one.co.th"],["Funliday：2026 曼谷換錢攻略（第三方）","https://www.funliday.com/posts/?p=140508"],["Thaiest：蘇凡納布機場 SuperRich（第三方）","https://thaiest.com/en/blog/super-rich-suvarnabhumi-airport-exchange-rates"]]);
 const FXK="bkk-fx-v1";
-const fxSaved=store.get(FXK,null);if(fxSaved){if(fxSaved.r)$("fxRate").value=fxSaved.r;if(fxSaved.t!=null)$("fxTwd").value=fxSaved.t}
+/* m=使用者自己填過匯率。舊版沒有 m，且會把預設的 1.02 也存起來，所以 1.02 不算自己填的 */
+const fxSaved=store.get(FXK,null);let fxMine=false;
+if(fxSaved){fxMine=!!fxSaved.r&&(fxSaved.m==null?fxSaved.r!=="1.02":!!fxSaved.m);if(fxMine)$("fxRate").value=fxSaved.r;if(fxSaved.t!=null)$("fxTwd").value=fxSaved.t}
+/* 每日匯率：直接讀 Frankfurter（免金鑰、開放 CORS、允許快取）。抓不到就沿用這台裝置上次的值並標日期 */
+const FXA="bkk-fx-auto-v1",FXURL="https://api.frankfurter.dev/v2/rate/TWD/THB";
+const fxOk=d=>!!d&&d.base==="TWD"&&d.quote==="THB"&&typeof d.rate==="number"&&d.rate>.3&&d.rate<3&&/^\d{4}-\d\d-\d\d$/.test(d.date);
+let fxDay=store.get(FXA,null),fxBusy=false,fxFail=false;if(!fxOk(fxDay))fxDay=null;
+const fxDate=s=>{const [y,m,d]=s.split("-");return `${+y} 年 ${+m} 月 ${+d} 日`};
 const fmt=n=>Math.round(n).toLocaleString("zh-TW");
 let fxMode="twd";
 const fx=()=>{const r=parseFloat($("fxRate").value);const out=$("fxOut");if(!(r>0)){out.textContent="請先填匯率";return}
  if(fxMode==="thb"){const b=parseFloat($("fxThb").value);out.textContent=b>0?`要 ${fmt(b)} 泰銖，大約準備 ${fmt(Math.ceil(b/r))} 台幣`:""}
  else{const t=parseFloat($("fxTwd").value);out.textContent=t>0?`${fmt(t)} 台幣 ≈ ${fmt(t*r)} 泰銖`:""}
- store.set(FXK,{r:$("fxRate").value,t:$("fxTwd").value})};
+ store.set(FXK,{r:$("fxRate").value,t:$("fxTwd").value,m:fxMine})};
 const sz=el=>{el.style.width=`calc(${Math.max(String(el.value||el.placeholder).length,4)+1}ch + 22px)`};
 ["fxRate","fxTwd","fxThb"].forEach(id=>{const el=$(id);sz(el);el.addEventListener("input",()=>sz(el))});
-$("fxRate").addEventListener("input",fx);
+const fxShow=()=>{
+ $("fxAuto").textContent=fxDay?`1 台幣 ≈ ${fxDay.rate.toFixed(4)} 泰銖`:fxFail?"現在抓不到匯率":"讀取中…";
+ $("fxWhen").textContent=fxDay?(fxFail?`抓不到最新的匯率，這是 ${fxDate(fxDay.date)}的。`:`${fxDate(fxDay.date)}的匯率`):fxFail?"連上網路後再打開這一頁就會更新。下面先用 12 月 13 日的參考價試算。":"";
+ if(!fxMine){$("fxRate").value=fxDay?fxDay.rate:"1.02";sz($("fxRate"))}
+ $("fxKind").textContent=fxMine?"用你自己填的匯率計算。":fxDay?`用 ${fxDate(fxDay.date)}的國際中間價計算，換匯所實際會少一點。`:"用 12 月 13 日的 SuperRich 綠標參考價計算。";
+ $("fxReset").hidden=!(fxMine&&fxDay);fx()};
+const fxPull=async()=>{if(fxBusy||(!fxFail&&fxDay&&Date.now()-fxDay.at>=0&&Date.now()-fxDay.at<36e5))return;fxBusy=true;
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),1e4);
+ try{const res=await fetch(FXURL,{signal:c.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(!res.ok)throw 0;const d=await res.json();if(!fxOk(d))throw 0;
+  fxDay={base:"TWD",quote:"THB",rate:d.rate,date:d.date,at:Date.now()};fxFail=false;store.set(FXA,fxDay)}
+ catch(e){fxFail=true}
+ clearTimeout(t);fxBusy=false;fxShow()};
+$("fxRate").addEventListener("input",()=>{fxMine=$("fxRate").value!=="";$("fxKind").textContent=fxMine?"用你自己填的匯率計算。":"";$("fxReset").hidden=!fxDay;fx()});
+$("fxReset").addEventListener("click",()=>{fxMine=false;fxShow()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)fxPull()});window.addEventListener("online",fxPull);
 $("fxTwd").addEventListener("input",()=>{fxMode="twd";$("fxThb").value="";sz($("fxThb"));fx()});
 $("fxThb").addEventListener("input",()=>{fxMode="thb";fx()});
-fx();
+fxShow();fxPull();
 
 /* ================= 菜單 ================= */
 const PH=[
